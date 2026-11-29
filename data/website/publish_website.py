@@ -44,6 +44,8 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
+from celestial_feeds import collect_planets_and_small_bodies
+
 BUCKET = "trilogy_public_models"
 PUBLIC_HOST = "https://storage.googleapis.com"
 SOURCE_PREFIX = "duckdb/launch_report"
@@ -68,6 +70,10 @@ PARQUET_FILES = (
     "sites.parquet",
     "platform_info.parquet",
     "satcat_three.parquet",
+    "worlds.parquet",
+    "deepcat.parquet",
+    "landercat.parquet",
+    "small_bodies.parquet",
 )
 
 PARQUET_DESCRIPTIONS = {
@@ -80,6 +86,10 @@ PARQUET_DESCRIPTIONS = {
     "sites.parquet": "Fixed terrestrial and extraterrestrial launch sites with geographic coordinates and operational dates.",
     "platform_info.parquet": "Mobile sea, submarine, and airborne launch platforms.",
     "satcat_three.parquet": "General Catalog of Artificial Space Objects (payloads, rocket stages, components, and tracked debris).",
+    "worlds.parquet": "GCAT Worlds catalog: Sun, planets, moons, dwarf planets, Lagrange points, and spacecraft-visited small bodies.",
+    "deepcat.parquet": "GCAT Deep Space Catalog: planetary orbiters, flyby probes, and heliocentric spacecraft beyond Earth orbit.",
+    "landercat.parquet": "GCAT Lander Catalog: lunar, planetary, and small-body surface landers, rovers, and impactors.",
+    "small_bodies.parquet": "NASA JPL Small-Body Database (~1.59M catalogued asteroids, TNOs, dwarf planets, and comets with orbital & physical data).",
 }
 
 ORBIT_REGIME_LABELS = {
@@ -539,6 +549,10 @@ def connect_and_register(sources: dict[str, tuple[int, int]]):
         "sites": "sites.parquet",
         "platform_info": "platform_info.parquet",
         "satcat": "satcat_three.parquet",
+        "worlds": "worlds.parquet",
+        "deepcat": "deepcat.parquet",
+        "landercat": "landercat.parquet",
+        "small_bodies": "small_bodies.parquet",
     }
     for view, fname in views.items():
         gen, _ = sources[fname]
@@ -570,12 +584,22 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         "sites.parquet": "sites",
         "platform_info.parquet": "platform_info",
         "satcat_three.parquet": "satcat",
+        "worlds.parquet": "worlds",
+        "deepcat.parquet": "deepcat",
+        "landercat.parquet": "landercat",
+        "small_bodies.parquet": "small_bodies",
     }
     latest_data_update = started
     for fname in PARQUET_FILES:
         v = view_by_file[fname]
         gen, size_bytes = sources[fname]
-        ts_col = "data_update_date" if v == "satcat" else "data_updated_through"
+        ts_col = (
+            "data_update_date"
+            if v == "satcat"
+            else "sbdb_updated_through"
+            if v == "small_bodies"
+            else "data_updated_through"
+        )
         row_count, updated_str = con.execute(
             f"SELECT count(*), max({ts_col})::VARCHAR FROM {v}"
         ).fetchone()
@@ -1680,13 +1704,33 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         if o["jcat"] not in {x["jcat"] for x in featured_objects_list}:
             featured_objects_list.append(o)
 
+    log("aggregating planets, landers, deep space & JPL small bodies ...")
+    planets, small_bodies_summary = collect_planets_and_small_bodies(
+        con, slugify, org_meta, org_slug_by_code, object_stats
+    )
+
+    featured_planets = [
+        {
+            "slug": p["slug"],
+            "name": p["name"],
+            "category": p["category"],
+            "radius_km": p["radius_km"],
+            "semi_major_axis_au": p["semi_major_axis_au"],
+            "moon_count": p["moon_count"],
+            "lander_count": p["lander_count"],
+            "orb_period_days": p["orb_period_days"],
+        }
+        for p in planets
+        if p["world_type"] == "P"
+    ]
+
     homepage = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": started,
         "data_updated_through": latest_data_update,
         "source": {
-            "name": "General Catalog of Artificial Space Objects (GCAT)",
-            "author": "Jonathan C. McDowell",
+            "name": "GCAT + NASA/JPL Small-Body Database",
+            "author": "Jonathan C. McDowell & NASA/JPL SSD",
             "url": "https://planet4589.org/space/gcat",
         },
         "stats": {
@@ -1712,12 +1756,25 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
             "objects_in_orbit": object_stats["objects_in_orbit"],
             "active_payloads": object_stats["active_payloads"],
             "deep_space_objects": object_stats["deep_space_objects"],
+            "total_worlds": len(planets),
+            "planet_count": len(featured_planets),
+            "moon_count": sum(1 for p in planets if p["category"] == "Moon"),
+            "total_landers": small_bodies_summary["total_landers"],
+            "total_deep_space_craft": small_bodies_summary["total_deep_space_craft"],
+            "total_small_bodies": small_bodies_summary["total"],
+            "numbered_asteroids": small_bodies_summary["numbered_asteroids"],
+            "unnumbered_asteroids": small_bodies_summary["unnumbered_asteroids"],
+            "total_comets": small_bodies_summary["comets"],
+            "neo_count": small_bodies_summary["neos"],
+            "pha_count": small_bodies_summary["phas"],
         },
         "launches_by_year": launches_by_year,
         "orbit_breakdown": orbit_breakdown,
         "propellant_breakdown": propellant_breakdown,
+        "small_body_classes": small_bodies_summary["orbit_classes"][:12],
         "site_coordinates": site_coordinates,
         "featured": {
+            "planets": featured_planets,
             "rockets": [
                 {
                     "slug": r["slug"],
@@ -1798,6 +1855,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         "sites": sites,
         "objects": objects,
         "object_stats": object_stats,
+        "planets": planets,
+        "small_bodies": small_bodies_summary,
     }
     return homepage, catalogues
 
@@ -1815,6 +1874,8 @@ def build_catalogue_index(catalogues: dict, revision: str) -> dict:
             "organizations": len(catalogues["organizations"]),
             "sites": len(catalogues["sites"]),
             "objects": len(catalogues["objects"]),
+            "planets": len(catalogues["planets"]),
+            "small_bodies": catalogues["small_bodies"]["total"],
         },
         "rockets": [
             {
@@ -1910,6 +1971,31 @@ def build_catalogue_index(catalogues: dict, revision: str) -> dict:
             for o in catalogues["objects"]
         ],
         "object_stats": catalogues["object_stats"],
+        "planets": [
+            {
+                "rank": p["rank"],
+                "slug": p["slug"],
+                "id_name": p["id_name"],
+                "name": p["name"],
+                "world_type": p["world_type"],
+                "category": p["category"],
+                "primary_body": p["primary_body"],
+                "primary_slug": p["primary_slug"],
+                "radius_km": p["radius_km"],
+                "mass_kg": p["mass_kg"],
+                "semi_major_axis_au": p["semi_major_axis_au"],
+                "semi_major_axis_km": p["semi_major_axis_km"],
+                "eccentricity": p["eccentricity"],
+                "inclination_deg": p["inclination_deg"],
+                "orb_period_days": p["orb_period_days"],
+                "rot_period_days": p["rot_period_days"],
+                "moon_count": p["moon_count"],
+                "lander_count": p["lander_count"],
+                "deep_space_count": p["deep_space_count"],
+            }
+            for p in catalogues["planets"]
+        ],
+        "small_bodies": catalogues["small_bodies"],
     }
 
 
@@ -1936,12 +2022,17 @@ def validate(homepage: dict, catalogues: dict) -> None:
         ("organizations", 150),
         ("sites", 50),
         ("objects", 200),
+        ("planets", 80),
     ):
         rows = catalogues.get(section) or []
         check(len(rows) >= minimum, f"{section}: only {len(rows)} rows (expected >= {minimum})")
         slugs = [r.get("slug") for r in rows]
         check(len(slugs) == len(set(slugs)), f"{section}: duplicate slugs")
         check(all(isinstance(sl, str) and SLUG_RE.fullmatch(sl) for sl in slugs), f"{section}: invalid slug")
+
+    sb = catalogues.get("small_bodies") or {}
+    check(sb.get("total", 0) >= 1_000_000, f"small_bodies total too low: {sb.get('total')}")
+    check(len(sb.get("notable") or []) >= 100, "too few notable small bodies")
 
     if problems:
         raise PublishError("validation failed: " + "; ".join(problems))
@@ -1979,7 +2070,7 @@ def main(argv: list[str] | None = None) -> int:
                 **({"object_stats": catalogues["object_stats"]} if section == "objects" else {}),
             }
         )
-        for section in ("rockets", "engines", "organizations", "sites", "objects")
+        for section in ("rockets", "engines", "organizations", "sites", "objects", "planets", "small_bodies")
     }
     revision_hasher = hashlib.sha256()
     for section in sorted(section_blobs):
