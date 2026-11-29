@@ -1,0 +1,96 @@
+import etl;
+
+# GCAT Worlds Catalog — natural solar system bodies (Sun, planets, moons,
+# dwarf planets, spacecraft-visited small bodies) plus dynamical reference
+# points (Lagrange points and barycenters).
+# Reference: https://planet4589.org/space/gcat/web/worlds/index.html
+
+key id_name string; # GCAT world identifier (e.g. '010' Sun, '399' Earth, '004' Mars, '(1)' Ceres)
+key name string; # Canonical world name (composite with id_name handles binary systems like (617) Patroclus / Patroclus-Menoetius)
+property <id_name, name>.id_type string; # GCAT identifier namespace (P, S, A, C, D)
+property <id_name, name>.alt_name string; # Alternate or Roman numeral designation (e.g. 'Sol III')
+property <id_name, name>.radius_km float; # Mean or equatorial radius in km
+property <id_name, name>.polar_radius_km float; # Polar radius in km
+property <id_name, name>.mass_kg float; # Mass in kilograms (normalized from GCAT 10^15 kg scale)
+property <id_name, name>.semi_major_axis_km float; # Representative semi-major axis in km
+property <id_name, name>.periapsis_km float; # Representative periapsis in km
+property <id_name, name>.eccentricity float; # Representative orbital eccentricity
+property <id_name, name>.inclination_deg float; # Representative orbital inclination in degrees
+property <id_name, name>.node_deg float; # Longitude of ascending node in degrees
+property <id_name, name>.periapsis_arg_deg float; # Argument of periapsis in degrees
+property <id_name, name>.mean_anomaly_deg float; # Mean anomaly in degrees
+property <id_name, name>.epoch string; # Representative orbital epoch string
+property <id_name, name>.rot_period_days float; # Sidereal rotation period in days
+property <id_name, name>.orb_period_days float; # Orbital period in days (normalized from days / yr)
+property <id_name, name>.ephemeris string; # JPL / reference ephemeris identifier
+property <id_name, name>.world_type string; # GCAT WType code (*, P, W, M, A, AS, C, CP, DL, DB)
+property <id_name, name>.primary_body string; # Parent body name (e.g. 'Earth', 'Mars', 'Jupiter', 'Saturn')
+property <id_name, name>.jpl_spk_id int; # Derived NAIF / JPL SPK-ID crosswalk to JPL SBDB
+
+property <id_name, name>.world_type_label <- CASE
+    WHEN world_type = '*' THEN 'Star'
+    WHEN world_type = 'P' THEN 'Planet'
+    WHEN world_type = 'W' THEN 'Major World / Dwarf Planet'
+    WHEN world_type = 'M' THEN 'Moon'
+    WHEN world_type = 'A' THEN 'Asteroid'
+    WHEN world_type = 'AS' THEN 'Asteroid Moon'
+    WHEN world_type IN ('C', 'CP') THEN 'Comet'
+    WHEN world_type = 'DL' THEN 'Lagrange Point'
+    WHEN world_type = 'DB' THEN 'Barycenter'
+    ELSE 'Small Body'
+END;
+
+root datasource worlds_raw (
+    IDT: ?id_type,
+    IDName: id_name,
+    Name: name,
+    AltName: ?alt_name,
+    RadiusKm: ?radius_km,
+    PolarRadiusKm: ?polar_radius_km,
+    MassKg: ?mass_kg,
+    SemiMajorAxisKm: ?semi_major_axis_km,
+    PeriapsisKm: ?periapsis_km,
+    Ecc: ?eccentricity,
+    Inc: ?inclination_deg,
+    Node: ?node_deg,
+    Peri: ?periapsis_arg_deg,
+    M: ?mean_anomaly_deg,
+    Epoch: ?epoch,
+    RotPeriodDays: ?rot_period_days,
+    OrbPeriodDays: ?orb_period_days,
+    Ephemeris: ?ephemeris,
+    WType: ?world_type,
+    Primary: ?primary_body,
+    JplSpkId: ?jpl_spk_id
+)
+grain (id_name, name)
+file `ingest_worlds.py`
+;
+
+datasource worlds (
+    ?id_type,
+    id_name,
+    name,
+    ?alt_name,
+    ?radius_km,
+    ?polar_radius_km,
+    ?mass_kg,
+    ?semi_major_axis_km,
+    ?periapsis_km,
+    ?eccentricity,
+    ?inclination_deg,
+    ?node_deg,
+    ?periapsis_arg_deg,
+    ?mean_anomaly_deg,
+    ?epoch,
+    ?rot_period_days,
+    ?orb_period_days,
+    ?ephemeris,
+    ?world_type,
+    ?primary_body,
+    ?jpl_spk_id,
+    ~data_updated_through
+)
+grain (id_name, name)
+file `https://storage.googleapis.com/trilogy_public_models/duckdb/launch_report/worlds.parquet`:`gcs://trilogy_public_models/duckdb/launch_report/worlds.parquet`
+freshness by data_updated_through;

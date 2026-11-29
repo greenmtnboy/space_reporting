@@ -1,0 +1,13 @@
+# Unified solar-system semantic layer combining:
+# - GCAT Worlds (Sun, planets, moons, dwarf planets, Lagrange points, barycenters)
+# - GCAT Deep Space & Lander catalogs (planetary orbiters, probes, landers, rovers)
+# - NASA JPL Small-Body Database (~1.59M asteroids, TNOs, dwarf planets, and comets)
+
+import worlds as world;
+import deep_space as deep_space;
+import small_bodies as sbdb;
+
+# Crosswalk GCAT Worlds to JPL SBDB via NAIF/JPL SPK-ID (e.g. Ceres 20000001,
+# Vesta 20000004, Pluto, Bennu, Eros) and link landers/orbiters to world names.
+merge world.jpl_spk_id into ?sbdb.spkid;
+merge deep_space.world into ?world.name;

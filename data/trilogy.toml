@@ -57,8 +57,21 @@ operation = "refresh"
 # job would build nothing and report `up_to_date`.
 entrypoint = "."
 # A fully stale rebuild re-downloads every GCAT table; the common case is a
-# fast "already fresh" exit.
+# fast "already fresh" exit. 4 GiB gives headroom for the 1.59M-row JPL SBDB
+# small_bodies refresh if it triggers on the same tick.
 timeout_seconds = 1800
+memory_mb = 4096
+
+[[cloud.job]]
+key = "refresh-small-bodies"
+name = "space-small-bodies"
+operation = "refresh"
+# Dedicated midday UTC schedule shortly after NASA JPL publishes its daily
+# ELEMENTS.NUMBR.gz / ELEMENTS.UNNUM.gz / ELEMENTS.COMET bulk catalogs (~10:33 UTC).
+entrypoint = "raw/small_bodies.preql"
+schedule = "0 0 12 * * *"
+timeout_seconds = 1800
+memory_mb = 4096
 
 [[cloud.job]]
 key = "core"
