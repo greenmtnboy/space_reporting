@@ -1,0 +1,9 @@
+# Publishes the space_reporting_website JSON feeds to GCS, run by the
+# `publish-website` [[cloud.job]] in trilogy.toml after the daily GCAT refresh.
+#
+# There is nothing to model: the feeds are JSON aggregates, not datasources,
+# and website/publish_website.py builds, validates and uploads them atomically.
+# This file sits at the root of data/ so relative call resolution matches
+# trilogy-cloud.
+
+call `./website/publish_website.py`;

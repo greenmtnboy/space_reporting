@@ -20,6 +20,7 @@ enable_python_datasources = true
 # auto-fix routine picks up; see README "Failure handling".
 [dependencies]
 "on_failure.preql" = { after = ["refresh.preql"], when = "failed" }
+"website_feeds.preql" = { after = ["refresh.preql"], when = "always" }
 
 # How these jobs deploy to trilogy-cloud (`trilogy cloud sync`, see
 # .github/workflows/cloud-sync.yml). One [[cloud.job]] entry per job; the
@@ -78,6 +79,13 @@ key = "engine"
 name = "space-engine"
 operation = "run"
 entrypoint = "engine_data.preql"
+timeout_seconds = 900
+
+[[cloud.job]]
+key = "publish-website"
+name = "space-website-feeds"
+operation = "run"
+entrypoint = "website_feeds.preql"
 timeout_seconds = 900
 
 [[cloud.job]]
