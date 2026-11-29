@@ -1,0 +1,159 @@
+import etl;
+
+# GCAT Deep Space Catalog (deepcat.tsv) and Planetary Lander Catalog (landercat.tsv).
+# Provides spacecraft orbiters, flyby probes, landers, rovers, and impactors
+# across the Moon, Mars, Venus, outer planets, asteroids, and comets.
+
+key deep_jcat string; # GCAT deep-space identifier (e.g. D00002 Luna-1)
+property deep_jcat.satcat string;
+property deep_jcat.launch_tag string;
+property deep_jcat.piece string;
+property deep_jcat.type string;
+property deep_jcat.name string;
+property deep_jcat.pl_name string;
+property deep_jcat._launch_date string;
+property deep_jcat.launch_date <- @extract_date(_launch_date);
+property deep_jcat.parent string;
+property deep_jcat.primary_body string;
+property deep_jcat.status string;
+property deep_jcat.dest string;
+property deep_jcat.owner string;
+property deep_jcat.state string;
+property deep_jcat.manufacturer string;
+property deep_jcat.bus string;
+property deep_jcat.mass float;
+property deep_jcat.dry_mass float;
+property deep_jcat.perigee int;
+property deep_jcat.apogee float;
+property deep_jcat.inc float;
+property deep_jcat.op_orbit string;
+property deep_jcat.alt_names string;
+
+root datasource deepcat_raw (
+    JCAT: deep_jcat,
+    Satcat: ?satcat,
+    Launch_Tag: ?launch_tag,
+    Piece: ?piece,
+    Type: ?type,
+    Name: ?name,
+    PLName: ?pl_name,
+    LDate: ?_launch_date,
+    Parent: ?parent,
+    Primary: ?primary_body,
+    Status: ?status,
+    Dest: ?dest,
+    Owner: ?owner,
+    State: ?state,
+    Manufacturer: ?manufacturer,
+    Bus: ?bus,
+    Mass: ?mass,
+    DryMass: ?dry_mass,
+    Perigee: ?perigee,
+    Apogee: ?apogee,
+    Inc: ?inc,
+    OpOrbit: ?op_orbit,
+    AltNames: ?alt_names
+)
+grain (deep_jcat)
+file `ingest_deepcat.py`
+;
+
+datasource deepcat (
+    deep_jcat,
+    ?satcat,
+    ?launch_tag,
+    ?piece,
+    ?type,
+    ?name,
+    ?pl_name,
+    ?launch_date,
+    ?parent,
+    ?primary_body,
+    ?status,
+    ?dest,
+    ?owner,
+    ?state,
+    ?manufacturer,
+    ?bus,
+    ?mass,
+    ?dry_mass,
+    ?perigee,
+    ?apogee,
+    ?inc,
+    ?op_orbit,
+    ?alt_names,
+    ~data_updated_through
+)
+grain (deep_jcat)
+file `https://storage.googleapis.com/trilogy_public_models/duckdb/launch_report/deepcat.parquet`:`gcs://trilogy_public_models/duckdb/launch_report/deepcat.parquet`
+freshness by data_updated_through;
+
+
+# Planetary, lunar, and small-body landers, rovers, and impactors
+# Composite grain (lander_jcat, land_datetime) preserves multi-touchdown missions
+# such as Hayabusa (Itokawa), Philae (67P Agilkia/Abydos), and Hayabusa-2 (Ryugu).
+key lander_jcat string; # GCAT JCAT for the landing / impacting craft
+key land_datetime string; # Raw GCAT touchdown timestamp string (disambiguates multi-touchdown craft)
+property <lander_jcat, land_datetime>.lander_piece string;
+property <lander_jcat, land_datetime>.lander_name string;
+property <lander_jcat, land_datetime>.lander_owner string;
+property <lander_jcat, land_datetime>.lander_state string;
+property <lander_jcat, land_datetime>.world string; # Target world name (e.g. 'Luna', 'Mars', 'Venus', 'Titan')
+property <lander_jcat, land_datetime>.longitude float; # Surface longitude in degrees
+property <lander_jcat, land_datetime>.latitude float; # Surface latitude in degrees
+property <lander_jcat, land_datetime>.lander_type string; # LType (L=Lander, I=Impactor, R=Rocket body, C=Component, etc.)
+property <lander_jcat, land_datetime>.lander_status string;
+property <lander_jcat, land_datetime>._lander_launch_date string;
+property <lander_jcat, land_datetime>.lander_launch_date <- @extract_date(_lander_launch_date);
+property <lander_jcat, land_datetime>.land_date <- @extract_date(land_datetime);
+property <lander_jcat, land_datetime>._off_date string;
+property <lander_jcat, land_datetime>.off_date <- @extract_date(_off_date);
+property <lander_jcat, land_datetime>.duration_days float; # Surface operating duration in days
+property <lander_jcat, land_datetime>.landing_site string; # Named surface landing site
+property <lander_jcat, land_datetime>.comment string;
+
+root datasource landercat_raw (
+    JCAT: lander_jcat,
+    Piece: ?lander_piece,
+    Name: ?lander_name,
+    Owner: ?lander_owner,
+    State: ?lander_state,
+    World: ?world,
+    Lon: ?longitude,
+    Lat: ?latitude,
+    LType: ?lander_type,
+    Status: ?lander_status,
+    LaunchDate: ?_lander_launch_date,
+    LandDate: land_datetime,
+    OffDate: ?_off_date,
+    Dur: ?duration_days,
+    LSite: ?landing_site,
+    Comment: ?comment
+)
+grain (lander_jcat, land_datetime)
+file `ingest_landercat.py`
+;
+
+datasource landercat (
+    lander_jcat,
+    land_datetime,
+    ?lander_piece,
+    ?lander_name,
+    ?lander_owner,
+    ?lander_state,
+    ?world,
+    ?longitude,
+    ?latitude,
+    ?lander_type,
+    ?lander_status,
+    ?lander_launch_date,
+    ?land_date,
+    ?off_date,
+    ?duration_days,
+    ?landing_site,
+    ?comment,
+    ~data_updated_through
+)
+grain (lander_jcat, land_datetime)
+file `https://storage.googleapis.com/trilogy_public_models/duckdb/launch_report/landercat.parquet`:`gcs://trilogy_public_models/duckdb/launch_report/landercat.parquet`
+freshness by data_updated_through;

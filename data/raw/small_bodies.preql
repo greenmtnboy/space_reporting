@@ -1,0 +1,152 @@
+# NASA JPL Small-Body Database (SBDB) — catalogued asteroids, dwarf planets,
+# trans-Neptunian objects, and comets (~1.59M records).
+# Public domain: https://ssd.jpl.nasa.gov/
+
+property <*>.sbdb_updated_through datetime;
+
+root datasource sbdb_update_info (
+    sbdb_update_date: sbdb_updated_through
+)
+file `ingest_sbdb_update_date.py`
+;
+
+key pdes string; # Primary designation (unique across numbered/unnumbered asteroids and comets)
+property pdes.spkid int; # NAIF / JPL SPK-ID (deterministic 20000000+N for numbered asteroids; API SPK-ID for comets and enriched unnumbered bodies)
+property pdes.name string; # IAU proper name when assigned (e.g. 'Ceres', 'Bennu', 'Halley')
+property pdes.full_name string; # Full JPL designation and name
+property pdes.kind string; # 'a' = asteroid / TNO / dwarf planet, 'c' = comet
+property pdes.is_numbered bool; # Whether the body has received a permanent minor-planet or periodic comet number
+property pdes.orbit_class string; # JPL orbit class code (MBA, APO, ATE, AMO, IEO, MCA, IMB, OMB, TJN, CEN, TNO, JFc, HTC, etc.)
+property pdes.neo bool; # Near-Earth Object flag (perihelion q <= 1.3 AU)
+property pdes.pha bool; # Potentially Hazardous Asteroid flag
+property pdes.semi_major_axis_au float; # Semimajor axis a (AU)
+property pdes.eccentricity float; # Orbital eccentricity e
+property pdes.inclination_deg float; # Inclination i (deg, ecliptic J2000)
+property pdes.asc_node_deg float; # Longitude of ascending node om (deg)
+property pdes.arg_perihelion_deg float; # Argument of perihelion w (deg)
+property pdes.mean_anomaly_deg float; # Mean anomaly M at epoch (deg)
+property pdes.perihelion_au float; # Perihelion distance q (AU)
+property pdes.aphelion_au float; # Aphelion distance Q / ad (AU)
+property pdes.period_years float; # Sidereal orbital period (Julian years)
+property pdes.epoch_jd float; # Reference osculating epoch (Julian Date)
+property pdes.h_mag float; # Absolute visual magnitude H
+property pdes.g_slope float; # Magnitude slope parameter G
+property pdes.diameter_km float; # Estimated mean diameter (km)
+property pdes.albedo float; # Geometric albedo
+property pdes.rot_period_h float; # Sidereal rotation period (hours)
+property pdes.spec_smass string; # SMASSII spectral taxonomic class
+property pdes.spec_tholen string; # Tholen spectral taxonomic class
+property pdes.moid_au float; # Earth Minimum Orbit Intersection Distance (AU)
+property pdes.first_obs string; # Date of first recorded observation (YYYY-MM-DD)
+property pdes.last_obs string; # Date of most recent observation (YYYY-MM-DD)
+property pdes.n_obs_used int; # Number of astrometric observations used in orbital solution
+property pdes.condition_code string; # MPC/JPL orbit uncertainty condition code (0 = best, 9 = highest uncertainty)
+property pdes.orbit_ref string; # JPL orbital solution reference
+
+property pdes.kind_label <- CASE
+    WHEN kind = 'a' THEN 'Asteroid'
+    WHEN kind = 'c' THEN 'Comet'
+    ELSE kind
+END;
+
+property pdes.orbit_class_label <- CASE
+    WHEN orbit_class = 'IEO' THEN 'Atira (Interior Earth)'
+    WHEN orbit_class = 'ATE' THEN 'Aten (Near-Earth)'
+    WHEN orbit_class = 'APO' THEN 'Apollo (Near-Earth)'
+    WHEN orbit_class = 'AMO' THEN 'Amor (Near-Earth)'
+    WHEN orbit_class = 'MCA' THEN 'Mars-Crossing'
+    WHEN orbit_class = 'IMB' THEN 'Inner Main Belt'
+    WHEN orbit_class = 'MBA' THEN 'Main Belt Asteroid'
+    WHEN orbit_class = 'OMB' THEN 'Outer Main Belt'
+    WHEN orbit_class = 'TJN' THEN 'Jupiter Trojan'
+    WHEN orbit_class = 'CEN' THEN 'Centaur'
+    WHEN orbit_class = 'TNO' THEN 'Trans-Neptunian Object'
+    WHEN orbit_class = 'JFc' THEN 'Jupiter-Family Comet'
+    WHEN orbit_class = 'JFC' THEN 'Jupiter-Family Comet'
+    WHEN orbit_class = 'HTC' THEN 'Halley-Type Comet'
+    WHEN orbit_class = 'ETc' THEN 'Encke-Type Comet'
+    WHEN orbit_class = 'CTc' THEN 'Chiron-Type Comet'
+    WHEN orbit_class = 'HYP' THEN 'Hyperbolic Comet'
+    WHEN orbit_class = 'PAR' THEN 'Parabolic Comet'
+    WHEN orbit_class = 'COM' THEN 'Comet'
+    ELSE orbit_class
+END;
+
+metric small_body_count <- count(pdes);
+
+root datasource small_bodies_raw (
+    spkid: ?spkid,
+    pdes: pdes,
+    name: ?name,
+    full_name: full_name,
+    kind: kind,
+    is_numbered: is_numbered,
+    orbit_class: orbit_class,
+    neo: neo,
+    pha: pha,
+    a: ?semi_major_axis_au,
+    e: ?eccentricity,
+    i: ?inclination_deg,
+    om: ?asc_node_deg,
+    w: ?arg_perihelion_deg,
+    ma: ?mean_anomaly_deg,
+    q: ?perihelion_au,
+    ad: ?aphelion_au,
+    per_y: ?period_years,
+    epoch_jd: ?epoch_jd,
+    h_mag: ?h_mag,
+    g_slope: ?g_slope,
+    diameter_km: ?diameter_km,
+    albedo: ?albedo,
+    rot_per_h: ?rot_period_h,
+    spec_smass: ?spec_smass,
+    spec_tholen: ?spec_tholen,
+    moid_au: ?moid_au,
+    first_obs: ?first_obs,
+    last_obs: ?last_obs,
+    n_obs_used: ?n_obs_used,
+    condition_code: ?condition_code,
+    orbit_ref: ?orbit_ref
+)
+grain (pdes)
+file `ingest_sbdb.py`
+;
+
+datasource small_bodies (
+    ?spkid,
+    pdes,
+    ?name,
+    full_name,
+    kind,
+    is_numbered,
+    orbit_class,
+    neo,
+    pha,
+    ?semi_major_axis_au,
+    ?eccentricity,
+    ?inclination_deg,
+    ?asc_node_deg,
+    ?arg_perihelion_deg,
+    ?mean_anomaly_deg,
+    ?perihelion_au,
+    ?aphelion_au,
+    ?period_years,
+    ?epoch_jd,
+    ?h_mag,
+    ?g_slope,
+    ?diameter_km,
+    ?albedo,
+    ?rot_period_h,
+    ?spec_smass,
+    ?spec_tholen,
+    ?moid_au,
+    ?first_obs,
+    ?last_obs,
+    ?n_obs_used,
+    ?condition_code,
+    ?orbit_ref,
+    ~sbdb_updated_through
+)
+grain (pdes)
+file `https://storage.googleapis.com/trilogy_public_models/duckdb/launch_report/small_bodies.parquet`:`gcs://trilogy_public_models/duckdb/launch_report/small_bodies.parquet`
+freshness by sbdb_updated_through;
