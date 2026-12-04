@@ -931,6 +931,41 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
     """).fetchall():
         engine_stages[ename].append(sname)
 
+    # Map each engine to lower (booster / 1st stage) and/or upper (2nd+ / kick stage)
+    # using GCAT's canonical lvs_info.stage_no stack positions (-1/0/1/A = lower; 2+/C/F/P = upper).
+    engine_stage_roles_raw: dict[str, set[str]] = defaultdict(set)
+    for ename, stage_no in con.execute("""
+        SELECT DISTINCT st.engine_name, lvs.stage_no
+        FROM stages st
+        JOIN lvs_info lvs ON lvs.stage_name = st.name
+        WHERE st.engine_name IS NOT NULL AND st.engine_name != '-'
+          AND lvs.stage_no IS NOT NULL AND lvs.stage_no != '-'
+    """).fetchall():
+        sno = str(stage_no).strip()
+        if sno in ("-1", "0", "1", "A"):
+            engine_stage_roles_raw[ename].add("lower")
+        elif sno in ("C", "F", "P") or (sno.isdigit() and int(sno) >= 2):
+            engine_stage_roles_raw[ename].add("upper")
+
+    def resolve_engine_stage_roles(ename: str, usage: str | None) -> list[str]:
+        roles = set(engine_stage_roles_raw.get(ename, ()))
+        if not roles:
+            u = (usage or "").lower()
+            nl = ename.lower()
+            if (
+                re.search(r"\[(0|1)\]|\bst(?:age)?\s*1\b|\bbooster\b", u)
+                or nl.endswith(" sl")
+                or " sl " in nl
+            ):
+                roles.add("lower")
+            if (
+                re.search(r"\[([2-6]|f)\]|\bst(?:age)?\s*[2-6]\b|\bupper\b|\bkick\b|\bapogee\b", u)
+                or "vac" in nl
+                or "vacuum" in u
+            ):
+                roles.add("upper")
+        return [r for r in ("lower", "upper") if r in roles]
+
     engine_rows = con.execute("""
         SELECT name, manufacturer, family, alt_name, oxidizer, fuel,
                mass, impulse, thrust, isp, duration, chambers, date, usage, "group"
@@ -1316,6 +1351,7 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
                 "chambers": clean_int(row[11]),
                 "first_flight": clean_str(row[12]),
                 "usage": clean_str(row[13]),
+                "stage_roles": resolve_engine_stage_roles(ename, clean_str(row[13])),
                 "orbital_flights": flights,
                 "orbital_successes": successes,
                 "vehicles": vehs,
@@ -1965,6 +2001,7 @@ def build_catalogue_index(catalogues: dict, revision: str) -> dict:
                 "isp_s": e["isp_s"],
                 "orbital_flights": e["orbital_flights"],
                 "first_flight": e["first_flight"],
+                "stage_roles": e["stage_roles"],
             }
             for e in catalogues["engines"]
         ],
