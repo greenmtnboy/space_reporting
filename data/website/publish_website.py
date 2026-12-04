@@ -289,10 +289,65 @@ def now_iso() -> str:
 def clean_str(val) -> str | None:
     if val is None:
         return None
-    s = str(val).strip().rstrip(",;").strip()
+    s = str(val).strip().rstrip(",;").strip().strip("\u200e\u200f")
     if not s or s in ("-", "?", "N/A", "Unknown"):
         return None
     return s
+
+
+def _fold_alnum(text: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", text)
+    ascii_only = "".join(c for c in nfkd if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "", ascii_only.lower())
+
+
+def _has_non_latin_letters(text: str) -> bool:
+    for ch in text:
+        if ord(ch) > 127 and unicodedata.category(ch).startswith("L"):
+            if not unicodedata.name(ch, "").startswith("LATIN"):
+                return True
+    return False
+
+
+def format_bilingual_name(
+    e_name,
+    latin_name,
+    native_name,
+    fallback: str,
+    *,
+    short_name=None,
+    is_site: bool = False,
+) -> str:
+    """Display the English name first, with the alternate/native name in parentheses if distinct."""
+    en = clean_str(e_name)
+    la = clean_str(latin_name)
+    na = clean_str(native_name)
+    sh = clean_str(short_name)
+
+    primary = en or la or na or fallback
+    # Prefer the properly accented Latin spelling when native only differs by diacritics (e.g. Kineis -> Kinéis).
+    if not en and la and na and _fold_alnum(la) == _fold_alnum(na) and la != na:
+        primary = na
+
+    # For major terrestrial sites whose transliterated name omits their common English place name (e.g. Plesetsk).
+    if is_site and sh and sh in ("Plesetsk", "Hammaguir") and _fold_alnum(sh) not in _fold_alnum(primary):
+        return f"{sh} ({primary})"
+
+    other = None
+    p_key = _fold_alnum(primary)
+    if na:
+        n_key = _fold_alnum(na)
+        if _has_non_latin_letters(na):
+            if na not in primary:
+                other = na
+        elif en and n_key and n_key != p_key and p_key not in n_key and n_key not in p_key:
+            other = na
+    elif en and la:
+        l_key = _fold_alnum(la)
+        if l_key and l_key != p_key and p_key not in l_key and l_key not in p_key:
+            other = la
+
+    return f"{primary} ({other})" if other else primary
 
 
 def clean_num(val, digits: int = 2) -> float | None:
@@ -637,7 +692,7 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         code = row[0]
         if not code:
             continue
-        ename = clean_str(row[14]) or clean_str(row[15]) or clean_str(row[8]) or code
+        ename = format_bilingual_name(row[14], row[8], row[15], code)
         short_e = clean_str(row[13]) or clean_str(row[7]) or code
         org_meta[code] = {
             "code": code,
@@ -667,8 +722,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         k = row[0]
         if not k:
             continue
-        ename = clean_str(row[12]) or clean_str(row[13]) or clean_str(row[7]) or k
         short = clean_str(row[6]) or k
+        ename = format_bilingual_name(row[12], row[7], row[13], k, short_name=short, is_site=True)
         site_meta[k] = {
             "code": k,
             "u_code": clean_str(row[1]),
