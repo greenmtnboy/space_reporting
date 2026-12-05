@@ -6,7 +6,8 @@ scripts) across:
   - raw/worlds.preql
   - raw/deep_space.preql
   - raw/small_bodies.preql
-  - raw/celestial_bodies.preql (cross-model joins)
+  - raw/damit.preql
+  - raw/celestial_bodies.preql (unified consumer-facing solar-system model)
 
 Run with:
     python -m unittest data/raw/tests/test_celestial_trilogy_integration.py -v
@@ -178,42 +179,107 @@ class TestCelestialTrilogyIntegration(unittest.TestCase):
         self.assertEqual(halley[0][1], "Halley")
         self.assertEqual(halley[0][2], "Comet")
 
-    def test_unified_celestial_bodies_cross_joins(self) -> None:
-        # Join GCAT Worlds <-> JPL SBDB via jpl_spk_id -> spkid
-        overlap = run_preql(
+    def test_damit_models_catalog(self) -> None:
+        rows = run_preql(
             """
-            import celestial_bodies;
-            where world.jpl_spk_id is not null and sbdb.pdes is not null
-            select
-                world.name,
-                world.jpl_spk_id,
-                sbdb.pdes,
-                sbdb.orbit_class,
-                sbdb.diameter_km
-            order by sbdb.diameter_km desc
-            limit 10;
+            import damit;
+            select damit_model_count;
             """
         )
-        overlap_names = {r[0] for r in overlap}
-        self.assertGreaterEqual(len(overlap), 5)
-        self.assertIn("Ceres", overlap_names)
+        self.assertGreaterEqual(rows[0][0], 450)
 
-        # Join GCAT Worlds <-> Landercat for the upcoming Planets view
+        irene = run_preql(
+            """
+            import damit;
+            where spkid = 20000014
+            select spkid, asteroid_number, name, nonconvex, spin_period_h, spin_lambda_deg;
+            """
+        )
+        self.assertEqual(len(irene), 1)
+        self.assertEqual(irene[0][1], 14)
+        self.assertEqual(irene[0][2], "Irene")
+        self.assertTrue(irene[0][3])
+        self.assertAlmostEqual(irene[0][4], 15.03, places=1)
+
+    def test_unified_celestial_bodies_consumer_model(self) -> None:
+        # Unified totals across GCAT Worlds + JPL SBDB + DAMIT in ONE consumer model
+        totals = run_preql(
+            """
+            import celestial_bodies;
+            select
+                category,
+                body_count
+            order by body_count desc;
+            """
+        )
+        by_cat = {r[0]: r[1] for r in totals}
+        self.assertGreaterEqual(by_cat.get("Asteroid", 0), 1_500_000)
+        self.assertGreaterEqual(by_cat.get("Comet", 0), 3_500)
+        self.assertEqual(by_cat.get("Planet", 0), 8)
+        self.assertEqual(by_cat.get("Star", 0), 1)
+
+        # 14 Irene merges JPL SBDB orbital/physical data + DAMIT 3D shape/spin seamlessly
+        irene = run_preql(
+            """
+            import celestial_bodies;
+            where spkid = 20000014
+            select
+                name,
+                category,
+                orbit_class_label,
+                diameter_km,
+                semi_major_axis_au,
+                rot_period_hours,
+                has_3d_model,
+                in_sbdb,
+                in_damit,
+                nonconvex
+            limit 5;
+            """
+        )
+        self.assertEqual(len(irene), 1)
+        self.assertEqual(irene[0][0], "14 Irene")
+        self.assertEqual(irene[0][1], "Asteroid")
+        self.assertEqual(irene[0][2], "Main Belt Asteroid")
+        self.assertGreater(irene[0][3], 100)  # ~152 km diameter from JPL SBDB
+        self.assertAlmostEqual(irene[0][4], 2.59, places=1)
+        self.assertAlmostEqual(irene[0][5], 15.03, places=1)
+        self.assertTrue(irene[0][6])
+        self.assertTrue(irene[0][7])
+        self.assertTrue(irene[0][8])
+        self.assertTrue(irene[0][9])
+
+        # Luna's NAIF SPK-ID collision with Sun (10) is normalized to 301
+        luna = run_preql(
+            """
+            import celestial_bodies;
+            where name = 'Luna'
+            select name, category, spkid, primary_body, lander_count;
+            """
+        )
+        self.assertEqual(len(luna), 1)
+        self.assertEqual(luna[0][1], "Moon")
+        self.assertEqual(luna[0][2], 301)
+        self.assertEqual(luna[0][3], "Earth")
+        self.assertGreater(luna[0][4], 100)
+
+        # Join unified celestial_bodies <-> Landercat for planetary landing rollups
         world_landers = run_preql(
             """
             import celestial_bodies;
-            where world.name is not null and deep_space.lander_jcat is not null
+            where name is not null and deep_space.lander_jcat is not null
             select
-                world.name,
-                world.world_type_label,
-                count(deep_space.lander_jcat) as lander_count
-            order by lander_count desc
+                name,
+                category,
+                count(deep_space.lander_jcat) as landings
+            order by landings desc
             limit 10;
             """
         )
         by_world = {r[0]: r[2] for r in world_landers}
         self.assertGreater(by_world.get("Luna", 0), 100)
         self.assertGreater(by_world.get("Mars", 0), 20)
+        self.assertGreater(by_world.get("Venus", 0), 10)
 
 
 if __name__ == "__main__":

@@ -1,13 +1,214 @@
-# Unified solar-system semantic layer combining:
-# - GCAT Worlds (Sun, planets, moons, dwarf planets, Lagrange points, barycenters)
-# - GCAT Deep Space & Lander catalogs (planetary orbiters, probes, landers, rovers)
-# - NASA JPL Small-Body Database (~1.59M asteroids, TNOs, dwarf planets, and comets)
+# Unified, consumer-facing Solar System Bodies semantic model.
+#
+# Combines GCAT Worlds (Sun, planets, moons, dwarf planets, Lagrange points),
+# NASA JPL Small-Body Database (~1.6M asteroids, TNOs, and comets),
+# DAMIT 3D Asteroid Shape Models (497 observed shape inversions & spin poles),
+# and planetary mission/lander summaries into ONE normalized entity (`body_id`),
+# completely decoupled from the individual upstream ingests.
 
-import worlds as world;
 import deep_space as deep_space;
-import small_bodies as sbdb;
 
-# Crosswalk GCAT Worlds to JPL SBDB via NAIF/JPL SPK-ID (e.g. Ceres 20000001,
-# Vesta 20000004, Pluto, Bennu, Eros) and link landers/orbiters to world names.
-merge world.jpl_spk_id into ?sbdb.spkid;
-merge deep_space.world into ?world.name;
+property <*>.celestial_updated_through datetime;
+
+root datasource celestial_update_info (
+    celestial_update_date: celestial_updated_through
+)
+file `ingest_celestial_update_date.py`
+;
+
+key body_id string; # Globally unique canonical solar-system body identifier
+property body_id.spkid int; # NAIF / JPL SPK-ID (e.g. 399 Earth, 499 Mars, 20000014 14 Irene)
+property body_id.pdes string; # JPL primary small-body designation (e.g. '1', '14', '1P', '99942')
+property body_id.gcat_id string; # GCAT Worlds identifier when present
+property body_id.name string; # Canonical human-readable body name (e.g. 'Earth', 'Mars', '14 Irene', 'Halley')
+property body_id.full_name string; # Full formal designation and name
+property body_id.alt_name string; # Alternate designation (e.g. 'Sol III' or provisional asteroid designation)
+property body_id.category string; # Unified classification ('Star', 'Planet', 'Moon', 'Dwarf Planet / Major World', 'Asteroid', 'Comet', 'Lagrange Point', 'Barycenter')
+property body_id.world_type string; # Compact type code (*, P, W, M, A, AS, C, CP, DL, DB)
+property body_id.orbit_class string; # Orbital population code (MBA, APO, ATE, AMO, TJN, CEN, TNO, JFc, HTC, etc.)
+property body_id.orbit_class_label string; # Human-readable orbital population label
+property body_id.primary_body string; # Parent body orbited ('Sun', 'Earth', 'Mars', 'Jupiter', 'Saturn', etc.)
+property body_id.is_numbered bool; # True for permanently numbered asteroids / periodic comets
+property body_id.is_neo bool; # Near-Earth Object flag (perihelion <= 1.3 AU)
+property body_id.is_pha bool; # Potentially Hazardous Asteroid flag
+
+# Coalesced physical properties (consistent units across all sources)
+property body_id.radius_km float; # Mean or equatorial radius (km)
+property body_id.polar_radius_km float; # Polar radius (km)
+property body_id.diameter_km float; # Mean diameter (km)
+property body_id.mass_kg float; # Mass (kg)
+property body_id.albedo float; # Geometric albedo
+property body_id.h_mag float; # Absolute visual magnitude H
+property body_id.spec_smass string; # SMASSII spectral taxonomic class (e.g. S, C, X, M, V)
+property body_id.spec_tholen string; # Tholen spectral taxonomic class
+
+# Coalesced orbital properties
+property body_id.semi_major_axis_au float; # Heliocentric semi-major axis (AU; null for moons and Sun)
+property body_id.semi_major_axis_km float; # Semi-major axis around primary body (km)
+property body_id.periapsis_km float; # Periapsis distance (km)
+property body_id.perihelion_au float; # Heliocentric perihelion distance q (AU)
+property body_id.aphelion_au float; # Heliocentric aphelion distance Q (AU)
+property body_id.eccentricity float; # Orbital eccentricity e
+property body_id.inclination_deg float; # Orbital inclination i (degrees)
+property body_id.orb_period_days float; # Sidereal orbital period (days)
+property body_id.rot_period_hours float; # Sidereal rotation period (hours; prefers DAMIT shape inversion when available)
+property body_id.moid_au float; # Earth Minimum Orbit Intersection Distance (AU)
+property body_id.first_obs string; # Date of first recorded observation (YYYY-MM-DD)
+property body_id.last_obs string; # Date of most recent observation (YYYY-MM-DD)
+property body_id.n_obs_used int; # Number of astrometric observations used in orbital solution
+property body_id.ephemeris string; # Reference ephemeris / data source
+
+# Observed 3D shape model & spin-pole telemetry (DAMIT + planetary globes)
+property body_id.has_3d_model bool; # True when an observed 3D mesh & studio plate are available
+property body_id.shape_model_source string; # Shape model provenance ('DAMIT', 'Solar System Scope', etc.)
+property body_id.has_rings bool; # True for ringed planetary systems (Saturn, Uranus)
+property body_id.damit_asteroid_id int; # DAMIT catalog asteroid ID
+property body_id.damit_model_id int; # DAMIT selected 3D model ID
+property body_id.nonconvex bool; # True for non-convex 3D asteroid shape inversions (ADAM/SAGE/spacecraft)
+property body_id.axis_b_ratio float; # Intermediate-to-longest triaxial semi-axis ratio (b/a)
+property body_id.axis_c_ratio float; # Shortest-to-longest triaxial semi-axis ratio (c/a)
+property body_id.spin_lambda_deg float; # Ecliptic spin-pole longitude lambda (deg, J2000)
+property body_id.spin_beta_deg float; # Ecliptic spin-pole latitude beta (deg, J2000)
+property body_id.model_glb_url string; # Published 3D GLB mesh URL
+property body_id.model_plate_url string; # Published studio plate WebP URL
+property body_id.shape_references string; # Academic citations for 3D shape inversion
+
+# Exploration summaries
+property body_id.moon_count int; # Number of catalogued moons orbiting this body
+property body_id.lander_count int; # Number of surface landings / impacts recorded in GCAT Landercat
+property body_id.deep_space_count int; # Number of deep-space probes targeting this body
+
+# Source provenance flags
+property body_id.in_gcat bool; # Present in GCAT Worlds
+property body_id.in_sbdb bool; # Present in NASA JPL Small-Body Database
+property body_id.in_damit bool; # Present in DAMIT 3D Asteroid Shape Models
+
+metric body_count <- count(body_id);
+
+# Link GCAT planetary landers to unified solar-system bodies by canonical name
+merge deep_space.world into ?name;
+
+root datasource celestial_bodies_raw (
+    body_id: body_id,
+    spkid: ?spkid,
+    pdes: ?pdes,
+    gcat_id: ?gcat_id,
+    name: name,
+    full_name: full_name,
+    alt_name: ?alt_name,
+    category: category,
+    world_type: ?world_type,
+    orbit_class: ?orbit_class,
+    orbit_class_label: ?orbit_class_label,
+    primary_body: ?primary_body,
+    is_numbered: is_numbered,
+    is_neo: is_neo,
+    is_pha: is_pha,
+    radius_km: ?radius_km,
+    polar_radius_km: ?polar_radius_km,
+    diameter_km: ?diameter_km,
+    mass_kg: ?mass_kg,
+    albedo: ?albedo,
+    h_mag: ?h_mag,
+    spec_smass: ?spec_smass,
+    spec_tholen: ?spec_tholen,
+    semi_major_axis_au: ?semi_major_axis_au,
+    semi_major_axis_km: ?semi_major_axis_km,
+    periapsis_km: ?periapsis_km,
+    perihelion_au: ?perihelion_au,
+    aphelion_au: ?aphelion_au,
+    eccentricity: ?eccentricity,
+    inclination_deg: ?inclination_deg,
+    orb_period_days: ?orb_period_days,
+    rot_period_hours: ?rot_period_hours,
+    moid_au: ?moid_au,
+    first_obs: ?first_obs,
+    last_obs: ?last_obs,
+    n_obs_used: ?n_obs_used,
+    ephemeris: ?ephemeris,
+    has_3d_model: has_3d_model,
+    shape_model_source: ?shape_model_source,
+    has_rings: has_rings,
+    damit_asteroid_id: ?damit_asteroid_id,
+    damit_model_id: ?damit_model_id,
+    nonconvex: nonconvex,
+    axis_b_ratio: ?axis_b_ratio,
+    axis_c_ratio: ?axis_c_ratio,
+    spin_lambda_deg: ?spin_lambda_deg,
+    spin_beta_deg: ?spin_beta_deg,
+    model_glb_url: ?model_glb_url,
+    model_plate_url: ?model_plate_url,
+    shape_references: ?shape_references,
+    moon_count: moon_count,
+    lander_count: lander_count,
+    deep_space_count: deep_space_count,
+    in_gcat: in_gcat,
+    in_sbdb: in_sbdb,
+    in_damit: in_damit
+)
+grain (body_id)
+file `ingest_celestial_bodies.py`
+;
+
+datasource celestial_bodies (
+    body_id,
+    ?spkid,
+    ?pdes,
+    ?gcat_id,
+    name,
+    full_name,
+    ?alt_name,
+    category,
+    ?world_type,
+    ?orbit_class,
+    ?orbit_class_label,
+    ?primary_body,
+    is_numbered,
+    is_neo,
+    is_pha,
+    ?radius_km,
+    ?polar_radius_km,
+    ?diameter_km,
+    ?mass_kg,
+    ?albedo,
+    ?h_mag,
+    ?spec_smass,
+    ?spec_tholen,
+    ?semi_major_axis_au,
+    ?semi_major_axis_km,
+    ?periapsis_km,
+    ?perihelion_au,
+    ?aphelion_au,
+    ?eccentricity,
+    ?inclination_deg,
+    ?orb_period_days,
+    ?rot_period_hours,
+    ?moid_au,
+    ?first_obs,
+    ?last_obs,
+    ?n_obs_used,
+    ?ephemeris,
+    has_3d_model,
+    ?shape_model_source,
+    has_rings,
+    ?damit_asteroid_id,
+    ?damit_model_id,
+    nonconvex,
+    ?axis_b_ratio,
+    ?axis_c_ratio,
+    ?spin_lambda_deg,
+    ?spin_beta_deg,
+    ?model_glb_url,
+    ?model_plate_url,
+    ?shape_references,
+    moon_count,
+    lander_count,
+    deep_space_count,
+    in_gcat,
+    in_sbdb,
+    in_damit,
+    ~celestial_updated_through
+)
+grain (body_id)
+file `https://storage.googleapis.com/trilogy_public_models/duckdb/launch_report/celestial_bodies.parquet`:`gcs://trilogy_public_models/duckdb/launch_report/celestial_bodies.parquet`
+freshness by celestial_updated_through;

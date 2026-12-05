@@ -1,0 +1,83 @@
+# DAMIT (Database of Asteroid Models from Inversion Techniques) 3D shape catalog
+# joined to NASA JPL SPK-IDs (CC BY 4.0, https://astro.troja.mff.cuni.cz/projects/damit/).
+
+property <*>.damit_updated_through datetime;
+
+root datasource damit_update_info (
+    damit_update_date: damit_updated_through
+)
+file `ingest_damit_update_date.py`
+;
+
+key spkid int; # NAIF / JPL SPK-ID (e.g. 20000014 for 14 Irene)
+property spkid.asteroid_number int; # Permanent minor planet number
+property spkid.name string; # Asteroid proper name
+property spkid.designation string; # Provisional designation when present
+property spkid.damit_asteroid_id int; # DAMIT asteroid identifier
+property spkid.damit_model_id int; # Selected DAMIT 3D shape model identifier
+property spkid.nonconvex bool; # True for non-convex (ADAM/SAGE/spacecraft) shape inversions
+property spkid.axis_a_ratio float; # Normalized longest triaxial semi-axis (1.0)
+property spkid.axis_b_ratio float; # Normalized intermediate triaxial semi-axis (b/a)
+property spkid.axis_c_ratio float; # Normalized shortest triaxial semi-axis (c/a)
+property spkid.spin_lambda_deg float; # Ecliptic spin-pole longitude lambda (deg, J2000)
+property spkid.spin_beta_deg float; # Ecliptic spin-pole latitude beta (deg, J2000)
+property spkid.spin_period_h float; # Sidereal rotation period from shape inversion (hours)
+property spkid.vertices int; # 3D mesh vertex count
+property spkid.faces int; # 3D mesh triangle face count
+property spkid.glb_url string; # Published glTF/GLB 3D mesh URL
+property spkid.plate_url string; # Pre-rendered studio plate WebP URL
+property spkid.shape_references string; # Semicolon-delimited academic literature citations
+property spkid.comment string; # Model notes
+
+metric damit_model_count <- count(spkid);
+
+root datasource damit_models_raw (
+    spkid: spkid,
+    asteroid_number: ?asteroid_number,
+    name: ?name,
+    designation: ?designation,
+    damit_asteroid_id: ?damit_asteroid_id,
+    damit_model_id: ?damit_model_id,
+    nonconvex: nonconvex,
+    axis_a_ratio: ?axis_a_ratio,
+    axis_b_ratio: ?axis_b_ratio,
+    axis_c_ratio: ?axis_c_ratio,
+    spin_lambda_deg: ?spin_lambda_deg,
+    spin_beta_deg: ?spin_beta_deg,
+    spin_period_h: ?spin_period_h,
+    vertices: ?vertices,
+    faces: ?faces,
+    glb_url: ?glb_url,
+    plate_url: ?plate_url,
+    shape_references: ?shape_references,
+    comment: ?comment
+)
+grain (spkid)
+file `ingest_damit.py`
+;
+
+datasource damit_models (
+    spkid,
+    ?asteroid_number,
+    ?name,
+    ?designation,
+    ?damit_asteroid_id,
+    ?damit_model_id,
+    nonconvex,
+    ?axis_a_ratio,
+    ?axis_b_ratio,
+    ?axis_c_ratio,
+    ?spin_lambda_deg,
+    ?spin_beta_deg,
+    ?spin_period_h,
+    ?vertices,
+    ?faces,
+    ?glb_url,
+    ?plate_url,
+    ?shape_references,
+    ?comment,
+    ~damit_updated_through
+)
+grain (spkid)
+file `https://storage.googleapis.com/trilogy_public_models/duckdb/launch_report/damit_models.parquet`:`gcs://trilogy_public_models/duckdb/launch_report/damit_models.parquet`
+freshness by damit_updated_through;
