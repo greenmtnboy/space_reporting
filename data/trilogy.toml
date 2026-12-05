@@ -8,6 +8,10 @@ env_file="../.env"
 enable_gcs = true
 enable_python_datasources = true
 
+[parquet]
+parquet_version = "v2"
+compression = "zstd"
+
 # What runs *because* something else failed. Edges between scripts are
 # normally derived from what they import and write; this table declares the
 # one edge content cannot express. on_failure.preql waits for refresh.preql

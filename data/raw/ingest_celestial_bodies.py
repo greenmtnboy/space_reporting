@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run
 # /// script
 # requires-python = ">=3.13"
-# dependencies = ["duckdb", "pyarrow", "requests"]
+# dependencies = ["duckdb>=2.0.0", "pyarrow", "requests"]
 # ///
 
 """Build the unified, consumer-facing `celestial_bodies` solar-system dataset.
@@ -418,7 +418,15 @@ def build_celestial_bodies_table(
         LEFT JOIN deep_counts dc
           ON m.w_name IS NOT NULL AND m.w_name = dc.target_world
     )
-    SELECT * FROM enriched
+    SELECT *
+    FROM enriched
+    ORDER BY
+        in_gcat DESC,
+        in_damit DESC,
+        category,
+        orbit_class,
+        spkid,
+        body_id
     """
     return con.sql(query).to_arrow_table()
 
