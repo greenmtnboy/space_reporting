@@ -776,3 +776,171 @@ def collect_planets_and_small_bodies(
     }
 
     return planets, small_bodies_summary
+
+
+def collect_literary_references(
+    con,
+    slugify: Callable[[str, set[str], str], str],
+    planets: list[dict],
+) -> tuple[list[dict], dict[str, Any]]:
+    """Aggregate Sci-Fi books & Solar System literary references from the unified
+    `literary_books` and `literary_body_references` Parquets and enrich `planets`
+    in place with `literary_references` summaries."""
+
+    planet_by_body_id = {p["body_id"]: p for p in planets if p.get("body_id")}
+    planet_by_name = {p["name"].lower(): p for p in planets if p.get("name")}
+
+    raw_books = con.execute("""
+        SELECT
+            book_id, htid, title, author, author_sort, pub_year, page_count,
+            space_page_ratio, referenced_body_count, total_body_mentions,
+            book_source, hathitrust_url
+        FROM literary_books
+        ORDER BY
+            coalesce(total_body_mentions, 0) DESC,
+            referenced_body_count DESC,
+            coalesce(pub_year, 9999) ASC,
+            title ASC
+    """).fetchall()
+
+    raw_refs = con.execute("""
+        SELECT
+            book_id, body_id, body_name, body_category, relationship,
+            mention_count, ref_page_count, parent_cue_pages, confidence,
+            in_title, ref_source
+        FROM literary_body_references
+        ORDER BY
+            CASE WHEN relationship = 'featured' THEN 0 ELSE 1 END,
+            coalesce(mention_count, 0) DESC,
+            body_name ASC
+    """).fetchall()
+
+    refs_by_book: dict[str, list[dict]] = defaultdict(list)
+    for row in raw_refs:
+        book_id = row[0]
+        body_id = row[1]
+        p = planet_by_body_id.get(body_id) or planet_by_name.get(str(row[2]).lower())
+        refs_by_book[book_id].append(
+            {
+                "body_id": body_id,
+                "slug": p["slug"] if p else None,
+                "name": p["name"] if p else row[2],
+                "category": p["category"] if p else row[3],
+                "relationship": row[4],
+                "mention_count": int(row[5]) if row[5] is not None else None,
+                "page_count": int(row[6]) if row[6] is not None else None,
+                "confidence": _opt_num(row[8], 2),
+                "in_title": bool(row[9]),
+                "source": row[10],
+            }
+        )
+
+    book_slugs: set[str] = set()
+    books: list[dict] = []
+    books_by_body_id: dict[str, list[dict]] = defaultdict(list)
+
+    for rank, row in enumerate(raw_books, 1):
+        book_id = row[0]
+        title = row[2]
+        author = row[3]
+        author_last = (row[4] or author).split(",")[0].strip().split(" ")[-1]
+        short_title = title.split(":")[0].split(";")[0].strip()
+        slug_seed = f"{short_title} {author_last}" if author_last else short_title
+        slug = slugify(slug_seed[:72], book_slugs, "book")
+
+        b_refs = refs_by_book.get(book_id, [])
+        featured_bodies = [r for r in b_refs if r["relationship"] == "featured"]
+        primary_body = (featured_bodies[0] if featured_bodies else (b_refs[0] if b_refs else None))
+
+        book_rec = {
+            "rank": rank,
+            "slug": slug,
+            "book_id": book_id,
+            "htid": row[1],
+            "title": title,
+            "author": author,
+            "pub_year": int(row[5]) if row[5] is not None else None,
+            "page_count": int(row[6]) if row[6] is not None else None,
+            "space_page_ratio": _opt_num(row[7], 3),
+            "referenced_body_count": len(b_refs),
+            "featured_body_count": len(featured_bodies),
+            "total_body_mentions": int(row[9]) if row[9] is not None else None,
+            "primary_body_slug": primary_body["slug"] if primary_body else None,
+            "primary_body_name": primary_body["name"] if primary_body else None,
+            "source": row[10],
+            "hathitrust_url": row[11],
+            "bodies": b_refs,
+        }
+        books.append(book_rec)
+
+        for r in b_refs:
+            books_by_body_id[r["body_id"]].append(
+                {
+                    "slug": slug,
+                    "title": title,
+                    "author": author,
+                    "pub_year": book_rec["pub_year"],
+                    "relationship": r["relationship"],
+                    "mention_count": r["mention_count"],
+                    "page_count": r["page_count"],
+                    "confidence": r["confidence"],
+                    "in_title": r["in_title"],
+                    "source": r["source"],
+                    "hathitrust_url": book_rec["hathitrust_url"],
+                }
+            )
+
+    # Enrich every planet/moon/asteroid/comet in `planets` with its literary appearances
+    for p in planets:
+        bid = p.get("body_id")
+        blist = books_by_body_id.get(bid, []) if bid else []
+        blist.sort(
+            key=lambda x: (
+                0 if x["relationship"] == "featured" else 1,
+                -(x["mention_count"] or 0),
+                x["pub_year"] or 9999,
+                x["title"].lower(),
+            )
+        )
+        years = [x["pub_year"] for x in blist if x["pub_year"] is not None]
+        p["book_count"] = len(blist)
+        p["literary_references"] = (
+            {
+                "book_count": len(blist),
+                "featured_count": sum(1 for x in blist if x["relationship"] == "featured"),
+                "total_mentions": sum(x["mention_count"] or 0 for x in blist),
+                "earliest_year": min(years) if years else None,
+                "books": blist,
+            }
+            if blist
+            else None
+        )
+
+    all_years = [b["pub_year"] for b in books if b["pub_year"] is not None]
+    body_counts = defaultdict(lambda: {"slug": None, "name": "", "category": "", "books": 0, "featured": 0, "mentions": 0})
+    for b in books:
+        for r in b["bodies"]:
+            if not r["slug"]:
+                continue
+            bc = body_counts[r["slug"]]
+            bc["slug"] = r["slug"]
+            bc["name"] = r["name"]
+            bc["category"] = r["category"]
+            bc["books"] += 1
+            if r["relationship"] == "featured":
+                bc["featured"] += 1
+            bc["mentions"] += r["mention_count"] or 0
+
+    top_bodies = sorted(body_counts.values(), key=lambda x: (-x["books"], -x["mentions"], x["name"]))
+    book_stats = {
+        "total_books": len(books),
+        "hathitrust_books": sum(1 for b in books if b["source"] == "HathiTrust EF v2.5"),
+        "supplement_books": sum(1 for b in books if b["source"] != "HathiTrust EF v2.5"),
+        "total_references": sum(len(b["bodies"]) for b in books),
+        "total_mentions": sum(b["total_body_mentions"] or 0 for b in books),
+        "distinct_bodies": len(body_counts),
+        "earliest_year": min(all_years) if all_years else None,
+        "latest_year": max(all_years) if all_years else None,
+        "top_bodies": top_bodies,
+    }
+    return books, book_stats

@@ -23,6 +23,7 @@ compression = "zstd"
 # same rule locally, so the handler is not a cloud-only behaviour. The handler itself (on_failure.py) opens a GitHub issue that the
 # auto-fix routine picks up; see README "Failure handling".
 [dependencies]
+"raw/celestial_bodies.preql" = { after = ["raw/worlds.preql", "raw/small_bodies.preql", "raw/damit.preql", "raw/deep_space.preql"], when = "always" }
 "on_failure.preql" = { after = ["refresh.preql"], when = "failed" }
 "website_feeds.preql" = { after = ["refresh.preql"], when = "always" }
 

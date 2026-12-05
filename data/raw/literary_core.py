@@ -1,0 +1,720 @@
+"""Two-phase Science Fiction literary reference pipeline (HathiTrust EF v2.5 + modern SF).
+
+Phase 1 (Discover SF):
+  - Fetches the curated 1,206-volume English Science Fiction HathiTrust workset
+    (`laurejt/authorless-tms/scifi-metadata.tsv`), deduplicates duplicate editions
+    by normalized (title, author), and normalizes display metadata.
+
+Phase 2 (Narrow HathiTrust EF v2.5 scan + disambiguation):
+  - Downloads page-level Extracted Features v2.5 `.json.bz2` files (CC BY 4.0)
+    directly from `data.analytics.hathitrust.org/features-2025.04/` with a local
+    disk cache so repeat runs finish in seconds.
+  - Matches ~45 off-world Solar System bodies (planets, moons, dwarf planets,
+    asteroids, and comets) mapped directly to canonical `celestial_bodies.body_id`s.
+  - Disambiguates mythological / geographic / OCR false positives using Penn
+    Treebank POS tags (`NNP`/`NNPS`), page-level astronomical cues, parent/sibling
+    body cues, and book-level space-context density.
+
+Modern post-2010 bridge:
+  - Supplements HathiTrust's pre-2010 digitization cutoff with a small, transparent
+    set of landmark post-2010 solar-system SF novels (`source = 'Modern SF Supplement'`,
+    `mention_count = NULL` so no quantitative count is ever fabricated).
+"""
+
+from __future__ import annotations
+
+import bz2
+import concurrent.futures
+import csv
+import io
+import json
+import os
+import re
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import pyarrow as pa
+
+HEADERS = {"User-Agent": "compendium.space/1.0 (open solar system atlas; CC BY 4.0 HTRC EF)"}
+EF_BASE = "https://data.analytics.hathitrust.org/features-2025.04"
+SCIFI_TSV_URL = "https://raw.githubusercontent.com/laurejt/authorless-tms/master/scifi-metadata.tsv"
+
+
+@dataclass(frozen=True)
+class TargetBody:
+    body_id: str
+    name: str
+    category: str
+    tokens: tuple[str, ...]
+    parent_cues: tuple[str, ...]
+    ambiguity: str  # 'low' | 'medium' | 'high' | 'strict_parent'
+    title_tokens: tuple[str, ...] = ()
+
+
+# ~45 canonical off-world solar system bodies grounded to `celestial_bodies.body_id`
+TARGETS: tuple[TargetBody, ...] = (
+    # Planets (excluding Earth & Sun to avoid generic noise)
+    TargetBody("gcat:001:Mercury", "Mercury", "Planet", ("Mercury",), ("venus", "mars", "sun", "planet", "orbit", "solar", "mercurian"), "high", ("mercury",)),
+    TargetBody("gcat:002:Venus", "Venus", "Planet", ("Venus",), ("venusian", "mars", "mercury", "earth", "planet", "orbit", "clouds", "atmosphere"), "medium", ("venus",)),
+    TargetBody("gcat:004:Mars", "Mars", "Planet", ("Mars",), ("martian", "phobos", "deimos", "earth", "orbit", "planet", "venus", "jupiter"), "medium", ("mars", "martian")),
+    TargetBody("gcat:005:Jupiter", "Jupiter", "Planet", ("Jupiter",), ("jovian", "saturn", "mars", "europa", "ganymede", "io", "callisto", "planet", "orbit"), "medium", ("jupiter", "jovian")),
+    TargetBody("gcat:006:Saturn", "Saturn", "Planet", ("Saturn",), ("saturnian", "titan", "rings", "jupiter", "enceladus", "iapetus", "planet", "orbit"), "medium", ("saturn",)),
+    TargetBody("gcat:007:Uranus", "Uranus", "Planet", ("Uranus",), ("neptune", "saturn", "jupiter", "titania", "oberon", "miranda", "planet", "orbit"), "low", ("uranus",)),
+    TargetBody("gcat:008:Neptune", "Neptune", "Planet", ("Neptune",), ("uranus", "pluto", "triton", "saturn", "planet", "orbit"), "medium", ("neptune",)),
+    # Earth's Moon (strict astronomical cues to avoid poetic "the moon")
+    TargetBody("gcat:301:Luna", "Luna", "Moon", ("Luna", "Moon"), ("lunar", "crater", "craters", "tycho", "mare", "apollo", "earth", "orbit", "spaceship", "dome", "airlock", "colony", "tranquility"), "strict_parent", ("luna", "moondust", "moon")),
+    # Mars moons
+    TargetBody("gcat:401:Phobos", "Phobos", "Moon", ("Phobos",), ("mars", "martian", "deimos", "moon", "moons", "orbit"), "low", ("phobos",)),
+    TargetBody("gcat:402:Deimos", "Deimos", "Moon", ("Deimos",), ("mars", "martian", "phobos", "moon", "moons", "orbit"), "low", ("deimos",)),
+    # Galilean moons
+    TargetBody("gcat:501:Io", "Io", "Moon", ("Io",), ("jupiter", "jovian", "europa", "ganymede", "callisto", "moon", "volcano", "sulfur", "orbit"), "strict_parent", ()),
+    TargetBody("gcat:502:Europa", "Europa", "Moon", ("Europa",), ("jupiter", "jovian", "ganymede", "io", "callisto", "moon", "ice", "orbit", "ocean"), "high", ("europa",)),
+    TargetBody("gcat:503:Ganymede", "Ganymede", "Moon", ("Ganymede",), ("jupiter", "jovian", "europa", "io", "callisto", "moon", "orbit"), "low", ("ganymede",)),
+    TargetBody("gcat:504:Callisto", "Callisto", "Moon", ("Callisto",), ("jupiter", "jovian", "europa", "ganymede", "io", "moon", "orbit"), "low", ("callisto",)),
+    # Saturn moons
+    TargetBody("gcat:606:Titan", "Titan", "Moon", ("Titan",), ("saturn", "saturnian", "enceladus", "iapetus", "methane", "moon", "orbit", "rings"), "high", ("titan",)),
+    TargetBody("gcat:602:Enceladus", "Enceladus", "Moon", ("Enceladus",), ("saturn", "saturnian", "titan", "iapetus", "moon", "ice", "orbit"), "low", ("enceladus",)),
+    TargetBody("gcat:608:Iapetus", "Iapetus", "Moon", ("Iapetus",), ("saturn", "saturnian", "titan", "enceladus", "moon", "orbit"), "low", ("iapetus",)),
+    TargetBody("gcat:605:Rhea", "Rhea", "Moon", ("Rhea",), ("saturn", "saturnian", "titan", "dione", "tethys", "moon", "orbit"), "strict_parent", ()),
+    TargetBody("gcat:604:Dione", "Dione", "Moon", ("Dione",), ("saturn", "saturnian", "titan", "rhea", "tethys", "moon", "orbit"), "strict_parent", ()),
+    TargetBody("gcat:603:Tethys", "Tethys", "Moon", ("Tethys",), ("saturn", "saturnian", "titan", "rhea", "dione", "moon", "orbit"), "strict_parent", ()),
+    TargetBody("gcat:601:Mimas", "Mimas", "Moon", ("Mimas",), ("saturn", "saturnian", "titan", "enceladus", "moon", "orbit"), "strict_parent", ()),
+    TargetBody("gcat:607:Hyperion", "Hyperion", "Moon", ("Hyperion",), ("saturn", "saturnian", "titan", "iapetus", "moon", "orbit"), "strict_parent", ()),
+    TargetBody("gcat:609:Phoebe", "Phoebe", "Moon", ("Phoebe",), ("saturn", "saturnian", "titan", "iapetus", "moon", "orbit"), "strict_parent", ()),
+    # Uranus, Neptune & Pluto moons
+    TargetBody("gcat:703:Titania", "Titania", "Moon", ("Titania",), ("uranus", "oberon", "miranda", "umbriel", "moon", "orbit"), "strict_parent", ()),
+    TargetBody("gcat:704:Oberon", "Oberon", "Moon", ("Oberon",), ("uranus", "titania", "miranda", "umbriel", "moon", "orbit"), "strict_parent", ()),
+    TargetBody("gcat:705:Miranda", "Miranda", "Moon", ("Miranda",), ("uranus", "titania", "oberon", "ariel", "moon", "orbit"), "strict_parent", ()),
+    TargetBody("gcat:701:Ariel", "Ariel", "Moon", ("Ariel",), ("uranus", "titania", "oberon", "umbriel", "moon", "orbit"), "strict_parent", ()),
+    TargetBody("gcat:702:Umbriel", "Umbriel", "Moon", ("Umbriel",), ("uranus", "titania", "oberon", "ariel", "moon", "orbit"), "low", ()),
+    TargetBody("gcat:801:Triton", "Triton", "Moon", ("Triton",), ("neptune", "neptunian", "pluto", "moon", "orbit"), "high", ("triton",)),
+    TargetBody("gcat:901:Charon", "Charon", "Moon", ("Charon",), ("pluto", "plutonian", "moon", "orbit", "kuiper"), "high", ("charon",)),
+    # Dwarf planets & major asteroids
+    TargetBody("gcat:009:Pluto", "Pluto", "Dwarf Planet / Major World", ("Pluto",), ("neptune", "uranus", "charon", "planet", "orbit", "solar", "kuiper"), "medium", ("pluto",)),
+    TargetBody("gcat:(1):Ceres", "Ceres", "Dwarf Planet / Major World", ("Ceres",), ("asteroid", "asteroids", "belt", "vesta", "pallas", "mars", "jupiter", "orbit", "planetoid"), "medium", ("ceres",)),
+    TargetBody("gcat:(4):Vesta", "Vesta", "Dwarf Planet / Major World", ("Vesta",), ("asteroid", "asteroids", "belt", "ceres", "pallas", "juno", "orbit", "planetoid"), "high", ("vesta",)),
+    TargetBody("gcat:(2):Pallas", "Pallas", "Dwarf Planet / Major World", ("Pallas",), ("asteroid", "asteroids", "belt", "ceres", "vesta", "juno", "orbit", "planetoid"), "strict_parent", ()),
+    TargetBody("sbdb:3", "3 Juno", "Asteroid", ("Juno",), ("asteroid", "asteroids", "belt", "ceres", "vesta", "pallas", "planetoid"), "strict_parent", ()),
+    TargetBody("gcat:(433):Eros", "Eros", "Asteroid", ("Eros",), ("asteroid", "asteroids", "belt", "orbit", "mars", "planetoid", "spacecraft"), "strict_parent", ()),
+    TargetBody("sbdb:1566", "1566 Icarus", "Asteroid", ("Icarus",), ("asteroid", "asteroids", "orbit", "perihelion", "sun", "planetoid"), "strict_parent", ()),
+    TargetBody("gcat:(136199):Eris", "Eris", "Dwarf Planet / Major World", ("Eris",), ("pluto", "kuiper", "dwarf", "planet", "orbit", "sedna"), "strict_parent", ()),
+    TargetBody("gcat:(90377):Sedna", "Sedna", "Dwarf Planet / Major World", ("Sedna",), ("pluto", "kuiper", "oort", "planetoid", "orbit"), "strict_parent", ()),
+    # Famous comets
+    TargetBody("sbdb:1P", "Halley", "Comet", ("Halley",), ("comet", "comets", "tail", "orbit", "perihelion", "solar"), "high", ("halley",)),
+    TargetBody("sbdb:2P", "Encke", "Comet", ("Encke",), ("comet", "comets", "orbit", "perihelion"), "strict_parent", ()),
+)
+
+# Transparent post-2010 + iconic solar-system SF supplement for works absent from HathiTrust
+# digitization. `mention_count` and `page_count` remain NULL so no counts are fabricated.
+MODERN_SF_SUPPLEMENT: tuple[dict[str, Any], ...] = (
+    {
+        "book_id": "modern:the-martian-weir",
+        "title": "The Martian",
+        "author": "Andy Weir",
+        "author_sort": "Weir, Andy",
+        "pub_year": 2011,
+        "bodies": [
+            ("gcat:004:Mars", "featured", True),
+            ("gcat:401:Phobos", "mentioned", False),
+        ],
+    },
+    {
+        "book_id": "modern:leviathan-wakes-corey",
+        "title": "Leviathan Wakes",
+        "author": "James S. A. Corey",
+        "author_sort": "Corey, James S. A.",
+        "pub_year": 2011,
+        "bodies": [
+            ("gcat:(1):Ceres", "featured", False),
+            ("gcat:(433):Eros", "featured", False),
+            ("gcat:004:Mars", "featured", False),
+            ("gcat:609:Phoebe", "featured", False),
+            ("gcat:301:Luna", "mentioned", False),
+            ("gcat:503:Ganymede", "mentioned", False),
+            ("gcat:006:Saturn", "mentioned", False),
+        ],
+    },
+    {
+        "book_id": "modern:calibans-war-corey",
+        "title": "Caliban's War",
+        "author": "James S. A. Corey",
+        "author_sort": "Corey, James S. A.",
+        "pub_year": 2012,
+        "bodies": [
+            ("gcat:503:Ganymede", "featured", False),
+            ("gcat:501:Io", "featured", False),
+            ("gcat:002:Venus", "featured", False),
+            ("gcat:004:Mars", "featured", False),
+            ("gcat:301:Luna", "mentioned", False),
+        ],
+    },
+    {
+        "book_id": "modern:2312-robinson",
+        "title": "2312",
+        "author": "Kim Stanley Robinson",
+        "author_sort": "Robinson, Kim Stanley",
+        "pub_year": 2012,
+        "bodies": [
+            ("gcat:001:Mercury", "featured", False),
+            ("gcat:002:Venus", "featured", False),
+            ("gcat:004:Mars", "featured", False),
+            ("gcat:606:Titan", "featured", False),
+            ("gcat:705:Miranda", "featured", False),
+            ("gcat:(1):Ceres", "mentioned", False),
+            ("gcat:401:Phobos", "mentioned", False),
+            ("gcat:006:Saturn", "mentioned", False),
+        ],
+    },
+    {
+        "book_id": "modern:seveneves-stephenson",
+        "title": "Seveneves",
+        "author": "Neal Stephenson",
+        "author_sort": "Stephenson, Neal",
+        "pub_year": 2015,
+        "bodies": [
+            ("gcat:301:Luna", "featured", False),
+        ],
+    },
+    {
+        "book_id": "modern:artemis-weir",
+        "title": "Artemis",
+        "author": "Andy Weir",
+        "author_sort": "Weir, Andy",
+        "pub_year": 2017,
+        "bodies": [
+            ("gcat:301:Luna", "featured", False),
+        ],
+    },
+    {
+        "book_id": "modern:red-mars-robinson",
+        "title": "Red Mars",
+        "author": "Kim Stanley Robinson",
+        "author_sort": "Robinson, Kim Stanley",
+        "pub_year": 1992,
+        "bodies": [
+            ("gcat:004:Mars", "featured", True),
+            ("gcat:401:Phobos", "featured", False),
+            ("gcat:402:Deimos", "mentioned", False),
+        ],
+    },
+    {
+        "book_id": "modern:green-mars-robinson",
+        "title": "Green Mars",
+        "author": "Kim Stanley Robinson",
+        "author_sort": "Robinson, Kim Stanley",
+        "pub_year": 1993,
+        "bodies": [
+            ("gcat:004:Mars", "featured", True),
+            ("gcat:401:Phobos", "mentioned", False),
+            ("gcat:402:Deimos", "mentioned", False),
+        ],
+    },
+    {
+        "book_id": "modern:blue-mars-robinson",
+        "title": "Blue Mars",
+        "author": "Kim Stanley Robinson",
+        "author_sort": "Robinson, Kim Stanley",
+        "pub_year": 1996,
+        "bodies": [
+            ("gcat:004:Mars", "featured", True),
+            ("gcat:001:Mercury", "featured", False),
+            ("gcat:002:Venus", "mentioned", False),
+            ("gcat:705:Miranda", "featured", False),
+            ("gcat:606:Titan", "mentioned", False),
+        ],
+    },
+    {
+        "book_id": "modern:2010-odyssey-two-clarke",
+        "title": "2010: Odyssey Two",
+        "author": "Arthur C. Clarke",
+        "author_sort": "Clarke, Arthur C.",
+        "pub_year": 1982,
+        "bodies": [
+            ("gcat:005:Jupiter", "featured", False),
+            ("gcat:502:Europa", "featured", False),
+            ("gcat:501:Io", "featured", False),
+            ("gcat:503:Ganymede", "mentioned", False),
+        ],
+    },
+    {
+        "book_id": "modern:titan-baxter",
+        "title": "Titan",
+        "author": "Stephen Baxter",
+        "author_sort": "Baxter, Stephen",
+        "pub_year": 1997,
+        "bodies": [
+            ("gcat:606:Titan", "featured", True),
+            ("gcat:006:Saturn", "featured", False),
+        ],
+    },
+    {
+        "book_id": "modern:pushing-ice-reynolds",
+        "title": "Pushing Ice",
+        "author": "Alastair Reynolds",
+        "author_sort": "Reynolds, Alastair",
+        "pub_year": 2005,
+        "bodies": [
+            ("gcat:006:Saturn", "featured", False),
+            ("gcat:602:Enceladus", "mentioned", False),
+            ("gcat:606:Titan", "mentioned", False),
+        ],
+    },
+    {
+        "book_id": "modern:the-fated-sky-kowal",
+        "title": "The Fated Sky",
+        "author": "Mary Robinette Kowal",
+        "author_sort": "Kowal, Mary Robinette",
+        "pub_year": 2018,
+        "bodies": [
+            ("gcat:004:Mars", "featured", False),
+            ("gcat:301:Luna", "mentioned", False),
+        ],
+    },
+    {
+        "book_id": "modern:the-sirens-of-titan-vonnegut",
+        "title": "The Sirens of Titan",
+        "author": "Kurt Vonnegut",
+        "author_sort": "Vonnegut, Kurt",
+        "pub_year": 1959,
+        "bodies": [
+            ("gcat:606:Titan", "featured", True),
+            ("gcat:004:Mars", "featured", False),
+            ("gcat:001:Mercury", "featured", False),
+            ("gcat:006:Saturn", "mentioned", False),
+        ],
+    },
+)
+
+SPACE_CUES = frozenset({
+    "orbit", "orbital", "orbits", "orbiting", "planet", "planets", "planetary",
+    "moon", "moons", "lunar", "asteroid", "asteroids", "comet", "comets",
+    "spacecraft", "spaceship", "ship", "rocket", "rockets", "shuttle", "lander",
+    "crater", "craters", "gravity", "atmosphere", "vacuum", "airlock", "spacesuit",
+    "dome", "domes", "colony", "colonies", "colonists", "astronaut", "astronauts",
+    "solar", "sun", "earth", "mars", "martian", "jupiter", "jovian", "saturn",
+    "venus", "mercury", "neptune", "uranus", "pluto", "telescope", "trajectory",
+    "fuel", "thrusters", "propulsion", "kilometers", "km", "surface", "dust",
+})
+
+MYTH_OR_NONSPACE_CUES = frozenset({
+    "zeus", "olympus", "goddess", "mythology", "myth", "greek", "roman", "temple",
+    "apollo", "athena", "aphrodite", "hera", "hermes", "poseidon", "hades",
+    "thermometer", "barometer", "poison", "chemical", "europe", "european",
+})
+
+STRICT_PARENT_CORE: dict[str, frozenset[str]] = {
+    "gcat:301:Luna": frozenset({"lunar", "crater", "craters", "tycho", "mare", "apollo", "dome", "airlock", "colony", "tranquility", "spacesuit", "spaceship", "rocket", "orbit"}),
+    "gcat:501:Io": frozenset({"jupiter", "jovian", "europa", "ganymede", "callisto"}),
+    "gcat:605:Rhea": frozenset({"saturn", "saturnian", "titan", "dione", "tethys", "enceladus"}),
+    "gcat:604:Dione": frozenset({"saturn", "saturnian", "titan", "rhea", "tethys", "enceladus"}),
+    "gcat:603:Tethys": frozenset({"saturn", "saturnian", "titan", "rhea", "dione", "enceladus"}),
+    "gcat:601:Mimas": frozenset({"saturn", "saturnian", "titan", "enceladus", "rings"}),
+    "gcat:607:Hyperion": frozenset({"saturn", "saturnian", "titan", "iapetus", "rings"}),
+    "gcat:609:Phoebe": frozenset({"saturn", "saturnian", "titan", "iapetus", "rings"}),
+    "gcat:703:Titania": frozenset({"uranus", "oberon", "miranda", "umbriel"}),
+    "gcat:704:Oberon": frozenset({"uranus", "titania", "miranda", "umbriel"}),
+    "gcat:705:Miranda": frozenset({"uranus", "titania", "oberon", "ariel", "umbriel"}),
+    "gcat:701:Ariel": frozenset({"uranus", "titania", "oberon", "umbriel"}),
+    "gcat:(2):Pallas": frozenset({"asteroid", "asteroids", "belt", "ceres", "vesta", "juno", "planetoid"}),
+    "sbdb:3": frozenset({"asteroid", "asteroids", "belt", "ceres", "vesta", "pallas", "planetoid"}),
+    "gcat:(433):Eros": frozenset({"asteroid", "asteroids", "belt", "planetoid", "orbit", "spacecraft"}),
+    "sbdb:1566": frozenset({"asteroid", "asteroids", "perihelion", "orbit", "planetoid"}),
+    "gcat:(136199):Eris": frozenset({"pluto", "kuiper", "dwarf", "planet", "sedna"}),
+    "gcat:(90377):Sedna": frozenset({"pluto", "kuiper", "oort", "planetoid"}),
+    "sbdb:2P": frozenset({"comet", "comets", "perihelion", "orbit"}),
+}
+
+TARGET_BY_ID = {t.body_id: t for t in TARGETS}
+
+
+def _cache_dir() -> Path:
+    env = os.environ.get("LITERARY_CACHE_DIR") or os.environ.get("GCAT_CACHE_DIR")
+    base = Path(env) / "htrc_ef_v25" if env else Path.home() / ".cache" / "space_reporting" / "htrc_ef_v25"
+    base.mkdir(parents=True, exist_ok=True)
+    return base
+
+
+def stubby_path(htid: str) -> str:
+    prefix, rest = htid.split(".", 1)
+    clean = rest.replace(":", "+").replace("/", "=").replace(".", ",")
+    sub = clean[::3]
+    return f"{prefix}/{sub}/{prefix}.{clean}.json.bz2"
+
+
+def clean_author_display(raw: str) -> str:
+    s = raw.strip()
+    s = re.sub(r"(?<!\b[A-Z])\.$", "", s).strip()
+    if not s:
+        return "Unknown"
+    # Handle "Benford, Gregory and David Brin" -> "Gregory Benford & David Brin"
+    if " and " in s and "," in s.split(" and ", 1)[0]:
+        first, rest = s.split(" and ", 1)
+        parts = [p.strip() for p in first.split(",", 1)]
+        if len(parts) == 2 and parts[0] and parts[1]:
+            first_fmt = f"{parts[1]} {parts[0]}"
+            return f"{first_fmt} & {rest.strip()}"
+    # Handle "Clarke, Arthur C." -> "Arthur C. Clarke"
+    if "," in s:
+        parts = [p.strip() for p in s.split(",", 1)]
+        if len(parts) == 2 and parts[0] and parts[1]:
+            return f"{parts[1]} {parts[0]}"
+    return s
+
+
+def clean_title_display(raw: str) -> str:
+    s = raw.strip()
+    s = re.sub(r"\s+[:;/]\s*$", "", s)
+    s = re.sub(r"\.$", "", s)
+    return s.strip()
+
+
+def _dedup_key(title: str, author: str) -> tuple[str, str]:
+    t = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+    t = re.sub(r"^(the|a|an)\s+", "", t)
+    a = re.sub(r"[^a-z0-9]+", " ", author.lower()).strip().split(" ")[0] if author else ""
+    return (t[:48], a)
+
+
+def _parse_pub_year(val: Any) -> int | None:
+    if val is None:
+        return None
+    m = re.search(r"\b(1[789]\d{2}|20[0-2]\d)\b", str(val))
+    return int(m.group(1)) if m else None
+
+
+def _fetch_ef_volume_cached(htid: str, cache_dir: Path) -> dict | None:
+    safe_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", htid) + ".json.bz2"
+    cached = cache_dir / safe_name
+    raw: bytes | None = None
+    if cached.is_file() and cached.stat().st_size > 0:
+        raw = cached.read_bytes()
+    else:
+        url = f"{EF_BASE}/{stubby_path(htid)}"
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                raw = resp.read()
+            cached.write_bytes(raw)
+        except Exception:
+            return None
+    try:
+        return json.loads(bz2.decompress(raw))
+    except Exception:
+        return None
+
+
+def _analyze_volume(htid: str, author_sort: str, raw_title: str, cache_dir: Path) -> dict | None:
+    doc = _fetch_ef_volume_cached(htid, cache_dir)
+    if not doc:
+        return None
+
+    meta = doc.get("metadata") or {}
+    pub_year = _parse_pub_year(meta.get("pubDate"))
+    pages = (doc.get("features") or {}).get("pages") or []
+    total_pages = len(pages)
+    if total_pages == 0:
+        return None
+
+    book_space_pages = 0
+    page_caches: list[tuple[int, dict[str, dict[str, int]], set[str]]] = []
+    for p in pages:
+        seq = int(p.get("seq") or 0)
+        body = p.get("body") or {}
+        tpc = body.get("tokenPosCount") or {}
+        if not tpc:
+            continue
+        lower_words = {tok.lower() for tok in tpc.keys()}
+        if len(lower_words & SPACE_CUES) >= 3:
+            book_space_pages += 1
+        page_caches.append((seq, tpc, lower_words))
+
+    space_ratio = book_space_pages / max(1, total_pages)
+    title = clean_title_display(raw_title)
+    title_lower = title.lower()
+    author_display = clean_author_display(author_sort)
+
+    refs: list[dict[str, Any]] = []
+    for target in TARGETS:
+        confident_mentions = 0
+        confident_pages: list[int] = []
+        parent_cue_pages = 0
+        confidence_sum = 0.0
+
+        strict_core = STRICT_PARENT_CORE.get(target.body_id)
+        parent_set = set(target.parent_cues)
+
+        for seq, tpc, lower_words in page_caches:
+            page_nnp = 0
+            page_any = 0
+            for tok in target.tokens:
+                pos_map = tpc.get(tok)
+                if not pos_map:
+                    continue
+                c_all = sum(pos_map.values())
+                c_nnp = pos_map.get("NNP", 0) + pos_map.get("NNPS", 0)
+                # For "Moon" under Luna, require explicit NNP + space-flight book density
+                if target.body_id == "gcat:301:Luna" and tok == "Moon":
+                    if space_ratio < 0.14 or c_nnp == 0:
+                        continue
+                    page_nnp += c_nnp
+                    page_any += c_nnp
+                else:
+                    page_any += c_all
+                    page_nnp += c_nnp
+
+            if page_any == 0:
+                continue
+
+            if target.ambiguity in ("high", "strict_parent"):
+                effective = page_nnp
+            else:
+                effective = page_nnp or page_any
+            if effective == 0:
+                continue
+
+            space_overlap = len(lower_words & SPACE_CUES)
+            parent_overlap = len(lower_words & parent_set)
+            myth_overlap = len(lower_words & MYTH_OR_NONSPACE_CUES)
+
+            if strict_core is not None:
+                # Must have explicit astronomical parent/sibling cue on the page
+                if len(lower_words & strict_core) == 0:
+                    continue
+
+            if parent_overlap > 0:
+                parent_cue_pages += 1
+
+            score = 0.0
+            if target.ambiguity == "low":
+                score += 0.56
+            elif target.ambiguity == "medium":
+                score += 0.26
+            elif target.ambiguity == "high":
+                score += 0.08
+            else:  # strict_parent (already passed strict_core check)
+                score += 0.22
+
+            score += min(0.35, space_overlap * 0.09)
+            score += min(0.40, parent_overlap * 0.22)
+            score += min(0.20, space_ratio * 0.50)
+            if myth_overlap >= 2 and parent_overlap == 0:
+                score -= 0.45
+
+            threshold = (
+                0.50
+                if target.ambiguity == "low"
+                else 0.55
+                if target.ambiguity == "medium"
+                else 0.62
+            )
+            if score >= threshold:
+                confident_mentions += effective
+                confident_pages.append(seq)
+                confidence_sum += min(1.0, score)
+
+        # Book-level sanity gate for high-ambiguity terms (require at least 1 parent cue
+        # across the book so non-space novels like "Titan's Daughter" or "Body of Glass" never leak!)
+        if target.ambiguity in ("high", "strict_parent") and parent_cue_pages == 0:
+            continue
+
+        # Require >=2 mentions for medium/high/strict terms, or >=1 for unambiguous bodies (Phobos, Ganymede, etc.)
+        min_mentions = 1 if target.ambiguity == "low" else 2
+        if confident_mentions < min_mentions:
+            continue
+
+        in_title = any(
+            re.search(rf"\b{re.escape(tt)}\b", title_lower) is not None
+            for tt in target.title_tokens
+        )
+        # Do not let generic "moon" in title mark Luna as featured unless lunar mentions are strong
+        if target.body_id == "gcat:301:Luna" and in_title and confident_mentions < 10:
+            in_title = False
+
+        relationship = (
+            "featured"
+            if (in_title or (confident_mentions >= 15 and len(confident_pages) >= 6))
+            else "mentioned"
+        )
+        avg_conf = round(min(0.99, confidence_sum / max(1, len(confident_pages))), 3)
+
+        refs.append(
+            {
+                "book_id": f"ht:{htid}",
+                "body_id": target.body_id,
+                "body_name": target.name,
+                "body_category": target.category,
+                "relationship": relationship,
+                "mention_count": confident_mentions,
+                "page_count": len(confident_pages),
+                "parent_cue_pages": parent_cue_pages,
+                "confidence": avg_conf,
+                "in_title": in_title,
+                "source": "HathiTrust EF v2.5",
+            }
+        )
+
+    if not refs:
+        return None
+
+    return {
+        "book": {
+            "book_id": f"ht:{htid}",
+            "htid": htid,
+            "title": title,
+            "author": author_display,
+            "author_sort": author_sort.strip(),
+            "pub_year": pub_year,
+            "page_count": total_pages,
+            "space_page_ratio": round(space_ratio, 3),
+            "referenced_body_count": len(refs),
+            "total_body_mentions": sum(r["mention_count"] for r in refs),
+            "source": "HathiTrust EF v2.5",
+            "hathitrust_url": f"https://babel.hathitrust.org/cgi/pt?id={htid}",
+        },
+        "refs": refs,
+    }
+
+
+def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
+    """Run the two-phase SF discovery + HathiTrust EF v2.5 scan and return
+    (books_table, references_table)."""
+    cache_dir = _cache_dir()
+
+    # Phase 1: load & deduplicate curated SF workset
+    req = urllib.request.Request(SCIFI_TSV_URL, headers=HEADERS)
+    raw_tsv = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+    rows = list(csv.DictReader(io.StringIO(raw_tsv), delimiter="\t"))
+
+    candidates: list[tuple[str, str, str]] = []
+    seen_htids: set[str] = set()
+    seen_works: set[tuple[str, str]] = set()
+    for r in rows:
+        htid = (r.get("HathiTrust ID") or "").strip()
+        author = (r.get("Author") or "").strip()
+        title = (r.get("Volume Title") or "").strip()
+        if not htid or not title or htid in seen_htids:
+            continue
+        dk = _dedup_key(title, author)
+        if dk in seen_works:
+            continue
+        seen_htids.add(htid)
+        seen_works.add(dk)
+        candidates.append((htid, author, title))
+
+    # Phase 2: narrow HathiTrust EF v2.5 parallel scan
+    books_list: list[dict[str, Any]] = []
+    refs_list: list[dict[str, Any]] = []
+    covered_works: set[tuple[str, str]] = set()
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futs = [pool.submit(_analyze_volume, h, a, t, cache_dir) for h, a, t in candidates]
+        for fut in concurrent.futures.as_completed(futs):
+            res = fut.result()
+            if not res:
+                continue
+            b = res["book"]
+            books_list.append(b)
+            refs_list.extend(res["refs"])
+            covered_works.add(_dedup_key(b["title"], b["author_sort"]))
+
+    # Layer post-2010 / modern landmark SF supplement (skipping any work already in HathiTrust!)
+    for entry in MODERN_SF_SUPPLEMENT:
+        dk = _dedup_key(entry["title"], entry["author_sort"])
+        if dk in covered_works:
+            continue
+        entry_refs: list[dict[str, Any]] = []
+        for body_id, rel, in_title in entry["bodies"]:
+            target = TARGET_BY_ID.get(body_id)
+            if not target:
+                continue
+            entry_refs.append(
+                {
+                    "book_id": entry["book_id"],
+                    "body_id": body_id,
+                    "body_name": target.name,
+                    "body_category": target.category,
+                    "relationship": rel,
+                    "mention_count": None,
+                    "page_count": None,
+                    "parent_cue_pages": 0,
+                    "confidence": 1.0,
+                    "in_title": in_title,
+                    "source": "Modern SF Supplement",
+                }
+            )
+        if entry_refs:
+            books_list.append(
+                {
+                    "book_id": entry["book_id"],
+                    "htid": None,
+                    "title": entry["title"],
+                    "author": entry["author"],
+                    "author_sort": entry["author_sort"],
+                    "pub_year": entry["pub_year"],
+                    "page_count": None,
+                    "space_page_ratio": None,
+                    "referenced_body_count": len(entry_refs),
+                    "total_body_mentions": None,
+                    "source": "Modern SF Supplement",
+                    "hathitrust_url": None,
+                }
+            )
+            refs_list.extend(entry_refs)
+
+    # Sort deterministically for clean diffs & Parquet compression
+    books_list.sort(
+        key=lambda b: (
+            -(b["total_body_mentions"] or 0),
+            -(b["referenced_body_count"] or 0),
+            b["pub_year"] or 9999,
+            b["title"].lower(),
+        )
+    )
+    refs_list.sort(
+        key=lambda r: (
+            r["body_id"],
+            0 if r["relationship"] == "featured" else 1,
+            -(r["mention_count"] or 0),
+            r["book_id"],
+        )
+    )
+
+    books_schema = pa.schema(
+        [
+            ("book_id", pa.string()),
+            ("htid", pa.string()),
+            ("title", pa.string()),
+            ("author", pa.string()),
+            ("author_sort", pa.string()),
+            ("pub_year", pa.int64()),
+            ("page_count", pa.int64()),
+            ("space_page_ratio", pa.float64()),
+            ("referenced_body_count", pa.int64()),
+            ("total_body_mentions", pa.int64()),
+            ("source", pa.string()),
+            ("hathitrust_url", pa.string()),
+        ]
+    )
+    refs_schema = pa.schema(
+        [
+            ("book_id", pa.string()),
+            ("body_id", pa.string()),
+            ("body_name", pa.string()),
+            ("body_category", pa.string()),
+            ("relationship", pa.string()),
+            ("mention_count", pa.int64()),
+            ("page_count", pa.int64()),
+            ("parent_cue_pages", pa.int64()),
+            ("confidence", pa.float64()),
+            ("in_title", pa.bool_()),
+            ("source", pa.string()),
+        ]
+    )
+
+    def _to_table(records: list[dict[str, Any]], schema: pa.Schema) -> pa.Table:
+        cols = {field.name: [rec.get(field.name) for rec in records] for field in schema}
+        return pa.table(cols, schema=schema)
+
+    return _to_table(books_list, books_schema), _to_table(refs_list, refs_schema)
