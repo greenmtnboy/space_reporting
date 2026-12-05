@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
+const baseUrl = import.meta.env.BASE_URL
 
 const navItems = [
   {
@@ -60,19 +61,19 @@ const currentRoute = computed(() => route.name)
       >
         <img
           v-if="item.icon === 'rocket'"
-          src="/rocket.svg"
+          :src="`${baseUrl}rocket.svg`"
           alt="Rockets"
           class="nav-icon"
         />
         <img
           v-else-if="item.icon === 'satellite'"
-          src="/satellite.svg"
+          :src="`${baseUrl}satellite.svg`"
           alt="Satellites"
           class="nav-icon"
         />
         <img
           v-else-if="item.icon === 'engine'"
-          src="/engine.svg"
+          :src="`${baseUrl}engine.svg`"
           alt="Engines"
           class="nav-icon"
         />

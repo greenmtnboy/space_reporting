@@ -60,7 +60,9 @@ tier.
 | `tileUrl(zoom, tileX, tileY)` | `composables/useMapTiles.ts` |
 
 Tile URL shape:
-`https://a.basemaps.cartocdn.com/{style}/{z}/{x}/{y}.png?api_key={key}`
+`https://a.basemaps.cartocdn.com/{style}/{z}/{x}/{y}.png?key={key}`
+
+Note: CARTO raster basemaps validate `cb1_` keys via the `key` query parameter (not `api_key`, which silently falls back to watermarked anonymous tiles).
 
 ### Design Choices
 
