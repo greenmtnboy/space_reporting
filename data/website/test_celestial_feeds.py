@@ -1,0 +1,347 @@
+"""Regression tests for GCAT/SBDB comet unification and visited-world alias matching."""
+
+from __future__ import annotations
+
+from datetime import date, datetime, timezone
+from pathlib import Path
+import re
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+import duckdb
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+DATA_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(DATA_DIR / "raw"))
+sys.path.insert(0, str(DATA_DIR / "website"))
+
+from celestial_feeds import (  # noqa: E402
+    body_world_keys,
+    collect_planets_and_small_bodies,
+    normalize_world_alias,
+)
+from ingest_celestial_bodies import build_celestial_bodies_table  # noqa: E402
+
+
+def _slugify(raw: str, used: set[str], fallback: str) -> str:
+    base = re.sub(r"[^a-z0-9]+", "-", (raw or "").lower()).strip("-") or fallback
+    cand = base
+    n = 2
+    while cand in used:
+        cand = f"{base}-{n}"
+        n += 1
+    used.add(cand)
+    return cand
+
+
+def _write_fixture_parquets(root: Path) -> None:
+    worlds = pa.table(
+        {
+            "id_name": ["399", "301", "67P/", "9P/"],
+            "name": ["Earth", "Luna", "Churyumov-Gerasimenko", "Tempel 1"],
+            "alt_name": ["Sol III", "Moon", "Sol 67P/", "Sol 9P/"],
+            "id_type": ["P", "M", "CP", "CP"],
+            "world_type": ["P", "M", "CP", "CP"],
+            "primary_body": ["Sol", "Earth", "Sol", "Sol"],
+            "radius_km": [6371.0, 1737.4, 2.0, 3.0],
+            "polar_radius_km": [6356.8, 1736.0, None, None],
+            "mass_kg": [5.972e24, 7.342e22, 9.98e12, 7.2e13],
+            "semi_major_axis_km": [149_597_870.7, 384_400.0, None, None],
+            "periapsis_km": [147_095_000.0, 362_600.0, None, None],
+            "eccentricity": [0.0167, 0.0549, 0.641, 0.517],
+            "inclination_deg": [0.0, 5.145, 7.04, 10.53],
+            "rot_period_days": [1.0, 27.32, 0.517, 1.7],
+            "orb_period_days": [365.25, 27.32, 2351.0, 2015.0],
+            "ephemeris": ["DE440", "DE440", None, None],
+            "jpl_spk_id": pa.array([399, 10, None, None], type=pa.int64()),
+        }
+    )
+    pq.write_table(worlds, root / "worlds.parquet")
+
+    sbdb = pa.table(
+        {
+            "spkid": pa.array([1000012, 1000093], type=pa.int64()),
+            "pdes": ["67P", "9P"],
+            "name": ["Churyumov-Gerasimenko", "Tempel"],
+            "full_name": ["67P/Churyumov-Gerasimenko", "9P/Tempel 1"],
+            "kind": ["c", "c"],
+            "is_numbered": [True, True],
+            "orbit_class": ["JFc", "JFc"],
+            "neo": [False, False],
+            "pha": [False, False],
+            "semi_major_axis_au": [3.463, 3.124],
+            "eccentricity": [0.641, 0.517],
+            "inclination_deg": [7.04, 10.53],
+            "perihelion_au": [1.243, 1.506],
+            "aphelion_au": [5.683, 4.742],
+            "period_years": [6.44, 5.52],
+            "h_mag": [11.35, 11.2],
+            "diameter_km": [4.0, 6.0],
+            "albedo": [0.06, 0.04],
+            "rot_period_h": [12.4, 40.7],
+            "spec_smass": pa.array([None, None], type=pa.string()),
+            "spec_tholen": pa.array([None, None], type=pa.string()),
+            "moid_au": [0.05, 0.49],
+            "first_obs": ["1969-09-11", "1867-04-03"],
+            "last_obs": ["2025-01-01", "2025-01-01"],
+            "n_obs_used": pa.array([5000, 4500], type=pa.int64()),
+        }
+    )
+    pq.write_table(sbdb, root / "small_bodies.parquet")
+
+    landercat = pa.table(
+        {
+            "lander_jcat": ["S00001", "D00828", "D00828", "D00826", "D00838"],
+            "land_datetime": [
+                "1969-07-20",
+                "2014-11-12",
+                "2014-11-12",
+                "2016-09-30",
+                "2005-07-04",
+            ],
+            "lander_name": ["Eagle", "Philae", "Philae", "Rosetta", "DI Impactor"],
+            "lander_owner": ["NASA", "ESA", "ESA", "ESA", "NASA"],
+            "lander_state": ["US", "I-ESA", "I-ESA", "I-ESA", "US"],
+            "world": ["Luna", "67P/", "67P/", "67P/", "9P/Tempel 1"],
+            "longitude": [23.47, 0.0, 0.0, 0.0, 0.0],
+            "latitude": [0.67, 0.0, 0.0, 0.0, 0.0],
+            "lander_type": ["L", "LI", "LI", "LO", "I"],
+            "lander_status": ["R", "D", "D", "D", "D"],
+            "lander_launch_date": [
+                date(1969, 7, 16),
+                date(2004, 3, 2),
+                date(2004, 3, 2),
+                date(2004, 3, 2),
+                date(2005, 1, 12),
+            ],
+            "land_date": [
+                date(1969, 7, 20),
+                date(2014, 11, 12),
+                date(2014, 11, 12),
+                date(2016, 9, 30),
+                date(2005, 7, 4),
+            ],
+            "off_date": [None, None, None, None, None],
+            "duration_days": [0.9, 2.5, 2.5, 0.0, 0.0],
+            "landing_site": ["Mare Tranquillitatis", "Agilkia", "Abydos", "Ma'at", None],
+            "comment": [
+                "Apollo 11",
+                "Landed on comet 67P, bounced",
+                "Landed on comet 67P",
+                "Descent to 67P at end of mission",
+                "Comet impact experiment",
+            ],
+        }
+    )
+    pq.write_table(landercat, root / "landercat.parquet")
+
+    deepcat = pa.table(
+        {
+            "deep_jcat": pa.array(["D00826"], type=pa.string()),
+            "name": pa.array(["Rosetta"], type=pa.string()),
+            "launch_date": pa.array([date(2004, 3, 2)]),
+            "primary_body": pa.array(["Sun"], type=pa.string()),
+            "dest": pa.array(["67P/"], type=pa.string()),
+            "status": pa.array(["D"], type=pa.string()),
+            "owner": pa.array(["ESA"], type=pa.string()),
+            "state": pa.array(["I-ESA"], type=pa.string()),
+            "mass": pa.array([2900.0], type=pa.float64()),
+            "op_orbit": pa.array(["HCO"], type=pa.string()),
+            "type": pa.array(["P"], type=pa.string()),
+        }
+    )
+    pq.write_table(deepcat, root / "deepcat.parquet")
+
+
+def _empty_damit() -> pa.Table:
+    return pa.table(
+        {
+            "spkid": pa.array([], type=pa.int64()),
+            "asteroid_number": pa.array([], type=pa.int64()),
+            "name": pa.array([], type=pa.string()),
+            "designation": pa.array([], type=pa.string()),
+            "damit_asteroid_id": pa.array([], type=pa.int64()),
+            "damit_model_id": pa.array([], type=pa.int64()),
+            "nonconvex": pa.array([], type=pa.bool_()),
+            "axis_b_ratio": pa.array([], type=pa.float64()),
+            "axis_c_ratio": pa.array([], type=pa.float64()),
+            "spin_lambda_deg": pa.array([], type=pa.float64()),
+            "spin_beta_deg": pa.array([], type=pa.float64()),
+            "spin_period_h": pa.array([], type=pa.float64()),
+            "glb_url": pa.array([], type=pa.string()),
+            "plate_url": pa.array([], type=pa.string()),
+            "shape_references": pa.array([], type=pa.string()),
+        }
+    )
+
+
+def _empty_planet_meshes() -> pa.Table:
+    return pa.table(
+        {
+            "name_lower": pa.array([], type=pa.string()),
+            "planet_glb_url": pa.array([], type=pa.string()),
+            "planet_plate_url": pa.array([], type=pa.string()),
+            "planet_shape_source": pa.array([], type=pa.string()),
+            "has_rings": pa.array([], type=pa.bool_()),
+        }
+    )
+
+
+class VisitedCometAliasRegressionTest(unittest.TestCase):
+    def test_normalize_world_alias_handles_gcat_comet_forms(self):
+        self.assertEqual(normalize_world_alias("67P/"), "cp:67P")
+        self.assertEqual(normalize_world_alias("67P/Churyumov-Gerasimenko"), "cp:67P")
+        self.assertEqual(normalize_world_alias("67P"), "cp:67P")
+        self.assertEqual(normalize_world_alias("9P/Tempel 1"), "cp:9P")
+        self.assertEqual(normalize_world_alias("9P/"), "cp:9P")
+        self.assertEqual(normalize_world_alias("Luna"), "name:luna")
+        self.assertEqual(normalize_world_alias("Ryugu"), "name:ryugu")
+        self.assertIsNone(normalize_world_alias("-"))
+        self.assertIsNone(normalize_world_alias(None))
+
+        keys = body_world_keys(
+            "Churyumov-Gerasimenko",
+            gcat_id="67P/",
+            pdes="67P",
+            full_name="67P/Churyumov-Gerasimenko",
+        )
+        self.assertEqual(keys, ["name:churyumov-gerasimenko", "cp:67P"])
+
+    def test_67p_and_tempel_1_unify_and_recover_all_landers(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_fixture_parquets(root)
+
+            cb_table = build_celestial_bodies_table(
+                parquet_base=root.as_posix(),
+                damit_table=_empty_damit(),
+                planet_meshes_table=_empty_planet_meshes(),
+            )
+            cb_table = cb_table.append_column(
+                "celestial_updated_through",
+                pa.array(
+                    [datetime(2026, 12, 5, tzinfo=timezone.utc)] * cb_table.num_rows,
+                    type=pa.timestamp("us", tz="UTC"),
+                ),
+            )
+
+            # Both periodic comets must unify 1-to-1 (no duplicate sbdb:67P / sbdb:9P rows)
+            rows_by_pdes = {
+                row["pdes"]: row
+                for row in cb_table.to_pylist()
+                if row["pdes"] is not None
+            }
+            self.assertEqual(cb_table.num_rows, 4)
+            self.assertEqual(rows_by_pdes["67P"]["body_id"], "gcat:67P/:Churyumov-Gerasimenko")
+            self.assertTrue(rows_by_pdes["67P"]["in_gcat"])
+            self.assertTrue(rows_by_pdes["67P"]["in_sbdb"])
+            self.assertEqual(rows_by_pdes["67P"]["lander_count"], 3)
+            self.assertEqual(rows_by_pdes["67P"]["deep_space_count"], 1)
+
+            self.assertEqual(rows_by_pdes["9P"]["body_id"], "gcat:9P/:Tempel 1")
+            self.assertEqual(rows_by_pdes["9P"]["name"], "Tempel 1")
+            self.assertTrue(rows_by_pdes["9P"]["in_gcat"])
+            self.assertTrue(rows_by_pdes["9P"]["in_sbdb"])
+            self.assertEqual(rows_by_pdes["9P"]["lander_count"], 1)
+
+            # Run the website feed publisher over the unified table + Landercat + Deepcat
+            con = duckdb.connect()
+            con.register("celestial_bodies", cb_table)
+            con.execute(f"CREATE VIEW landercat AS SELECT * FROM read_parquet('{(root / 'landercat.parquet').as_posix()}')")
+            con.execute(f"CREATE VIEW deepcat AS SELECT * FROM read_parquet('{(root / 'deepcat.parquet').as_posix()}')")
+
+            planets, summary = collect_planets_and_small_bodies(
+                con,
+                slugify=_slugify,
+                org_meta={"ESA": {"short_name": "ESA"}, "NASA": {"short_name": "NASA"}},
+                org_slug_by_code={"ESA": "esa", "NASA": "nasa"},
+                earth_object_stats={"total_objects": 0, "objects_in_orbit": 0, "active_payloads": 0},
+            )
+
+            by_slug = {p["slug"]: p for p in planets}
+            self.assertIn("67p-churyumov-gerasimenko", by_slug)
+            self.assertIn("9p-tempel-1", by_slug)
+
+            comet_67p = by_slug["67p-churyumov-gerasimenko"]
+            self.assertTrue(comet_67p["in_gcat"])
+            self.assertEqual(comet_67p["lander_count"], 3)
+            self.assertEqual(
+                [l["name"] for l in comet_67p["landers"]],
+                ["Philae", "Philae", "Rosetta"],
+            )
+            self.assertEqual(comet_67p["deep_space_count"], 1)
+
+            comet_9p = by_slug["9p-tempel-1"]
+            self.assertTrue(comet_9p["in_gcat"])
+            self.assertEqual(comet_9p["name"], "Tempel 1")
+            self.assertEqual(comet_9p["lander_count"], 1)
+            self.assertEqual([l["name"] for l in comet_9p["landers"]], ["DI Impactor"])
+
+            # Total landers across planets equals all 5 Landercat rows (1 Luna + 3 67P + 1 9P)
+            self.assertEqual(sum(p["lander_count"] for p in planets), summary["total_landers"])
+
+    def test_unmerged_legacy_celestial_bodies_still_recovers_comets_without_duplicates(self):
+        """Even before celestial_bodies.parquet refreshes, alias resolution recovers 67P & 9P."""
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_fixture_parquets(root)
+
+            # Build a legacy-style unmerged celestial_bodies table where gcat:67P/ and sbdb:67P
+            # are separate rows with stale lander_count=0.
+            con = duckdb.connect()
+            con.execute(f"CREATE VIEW landercat AS SELECT * FROM read_parquet('{(root / 'landercat.parquet').as_posix()}')")
+            con.execute(f"CREATE VIEW deepcat AS SELECT * FROM read_parquet('{(root / 'deepcat.parquet').as_posix()}')")
+            cb_table = build_celestial_bodies_table(
+                parquet_base=root.as_posix(),
+                damit_table=_empty_damit(),
+                planet_meshes_table=_empty_planet_meshes(),
+            )
+            ts = datetime(2026, 12, 5, tzinfo=timezone.utc)
+            base_rows = cb_table.to_pylist()
+            legacy_rows = []
+            for r in base_rows:
+                r["celestial_updated_through"] = ts
+                if r["pdes"] in ("67P", "9P"):
+                    gcat_only = dict(r)
+                    gcat_only.update(
+                        spkid=None,
+                        pdes=None,
+                        in_gcat=True,
+                        in_sbdb=False,
+                        lander_count=0,
+                        deep_space_count=0,
+                    )
+                    sbdb_only = dict(r)
+                    sbdb_only.update(
+                        body_id=f"sbdb:{r['pdes']}",
+                        gcat_id=None,
+                        in_gcat=False,
+                        in_sbdb=True,
+                        lander_count=0,
+                        deep_space_count=0,
+                    )
+                    legacy_rows.extend([gcat_only, sbdb_only])
+                else:
+                    legacy_rows.append(r)
+
+            schema = cb_table.schema.append(pa.field("celestial_updated_through", pa.timestamp("us", tz="UTC")))
+            con.register("celestial_bodies", pa.Table.from_pylist(legacy_rows, schema=schema))
+
+            planets, _ = collect_planets_and_small_bodies(
+                con,
+                slugify=_slugify,
+                org_meta={},
+                org_slug_by_code={},
+                earth_object_stats={"total_objects": 0, "objects_in_orbit": 0, "active_payloads": 0},
+            )
+            comet_slugs = [p["slug"] for p in planets if p["category"] == "Comet"]
+            self.assertEqual(len(comet_slugs), 2)
+            by_slug = {p["slug"]: p for p in planets}
+            self.assertEqual(by_slug["67p-churyumov-gerasimenko"]["lander_count"], 3)
+            self.assertEqual(by_slug["9p-tempel-1"]["lander_count"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

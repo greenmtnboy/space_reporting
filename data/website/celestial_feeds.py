@@ -147,6 +147,59 @@ def _opt_str(val: Any) -> str | None:
     return None if not s or s in ("-", "?") else s
 
 
+_PERIODIC_COMET_RE = re.compile(r"^(\d+P)(?:/.*)?$", re.IGNORECASE)
+
+
+def normalize_world_alias(raw: str | None) -> str | None:
+    """Normalize a GCAT world/target label into a canonical lookup key.
+
+    Resolves GCAT comet aliases such as `'67P/'` and `'9P/Tempel 1'` to
+    `'cp:67P'` / `'cp:9P'`, and standard world names (`'Luna'`, `'Ryugu'`)
+    to `'name:<lower>'`.
+    """
+    if not raw:
+        return None
+    cleaned = raw.strip()
+    if not cleaned or cleaned in ("-", "?"):
+        return None
+    m = _PERIODIC_COMET_RE.match(cleaned)
+    if m:
+        return f"cp:{m.group(1).upper()}"
+    return f"name:{cleaned.lower()}"
+
+
+def body_world_keys(
+    name: str,
+    *,
+    gcat_id: str | None = None,
+    pdes: str | None = None,
+    full_name: str | None = None,
+) -> list[str]:
+    """Return ordered, deduplicated canonical lookup keys for a celestial body."""
+    keys: list[str] = []
+    for candidate in (name, gcat_id, pdes, full_name):
+        key = normalize_world_alias(candidate)
+        if key and key not in keys:
+            keys.append(key)
+    return keys
+
+
+def _lookup_world_entries(
+    mapping: dict[str, list[dict]],
+    keys: list[str],
+) -> list[dict]:
+    """Collect entries matching any alias key, preserving order without duplicates."""
+    out: list[dict] = []
+    seen_ids: set[int] = set()
+    for key in keys:
+        for entry in mapping.get(key, ()):
+            marker = id(entry)
+            if marker not in seen_ids:
+                seen_ids.add(marker)
+                out.append(entry)
+    return out
+
+
 def _bare_slug_token(raw: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", raw.lower()).strip("-")
 
@@ -195,7 +248,7 @@ def collect_planets_and_small_bodies(
     """Aggregate unified `celestial_bodies` + Landercat + Deepcat website feeds."""
 
     # ------------------------------------------------------------------
-    # 1. Load landers grouped by target world name
+    # 1. Load landers grouped by canonicalized target world alias key
     # ------------------------------------------------------------------
     landers_by_world: dict[str, list[dict]] = defaultdict(list)
     total_landers = 0
@@ -210,12 +263,12 @@ def collect_planets_and_small_bodies(
         ORDER BY land_date ASC NULLS LAST, lander_jcat ASC
     """).fetchall():
         total_landers += 1
-        wname = _opt_str(row[5])
-        if not wname:
+        wkey = normalize_world_alias(_opt_str(row[5]))
+        if not wkey:
             continue
         owner_code = _opt_str(row[3])
         ltype = _opt_str(row[8]) or "L"
-        landers_by_world[wname].append(
+        landers_by_world[wkey].append(
             {
                 "jcat": row[0],
                 "name": _opt_str(row[2]) or row[0],
@@ -238,7 +291,7 @@ def collect_planets_and_small_bodies(
         )
 
     # ------------------------------------------------------------------
-    # 2. Load deep-space spacecraft grouped by Primary / Dest world name
+    # 2. Load deep-space spacecraft grouped by canonicalized world alias key
     # ------------------------------------------------------------------
     deep_by_world: dict[str, list[dict]] = defaultdict(list)
     total_deep_space_craft = con.execute("SELECT count(*) FROM deepcat").fetchone()[0]
@@ -265,9 +318,13 @@ def collect_planets_and_small_bodies(
         dest = entry["dest"]
         prim = entry["primary_body"]
         if dest and dest not in ("HCO", "LOST", "Lost", "CLO"):
-            deep_by_world[dest].append(entry)
+            dkey = normalize_world_alias(dest)
+            if dkey:
+                deep_by_world[dkey].append(entry)
         elif prim and prim != "Earth":
-            deep_by_world[prim].append(entry)
+            pkey = normalize_world_alias(prim)
+            if pkey:
+                deep_by_world[pkey].append(entry)
 
     # ------------------------------------------------------------------
     # 3. Identify curated 200 notable SBDB bodies (landmarks, large belt,
@@ -310,6 +367,18 @@ def collect_planets_and_small_bodies(
     #    - All remaining curated notable SBDB asteroids & comets
     # ------------------------------------------------------------------
     notable_ids_sql = ", ".join("'" + bid.replace("'", "''") + "'" for bid in sorted(notable_body_ids))
+    visited_cp_pdes = sorted(
+        key[3:]
+        for key in (set(landers_by_world) | set(deep_by_world))
+        if key.startswith("cp:")
+    )
+    visited_cp_sql = ", ".join("'" + p.replace("'", "''") + "'" for p in visited_cp_pdes)
+    visited_cp_clause = (
+        f"OR (world_type = 'CP' AND upper(rtrim(coalesce(gcat_id, ''), '/')) IN ({visited_cp_sql}))"
+        if visited_cp_sql
+        else ""
+    )
+    notable_or_clause = f"OR body_id IN ({notable_ids_sql})" if notable_ids_sql else ""
     raw_bodies = con.execute(f"""
         SELECT
             body_id, spkid, pdes, gcat_id, name, full_name, alt_name,
@@ -333,11 +402,36 @@ def collect_planets_and_small_bodies(
                 world_type IN ('*', 'P', 'W', 'M')
                 OR lander_count > 0
                 OR deep_space_count > 0
+                {visited_cp_clause}
             )
         )
         OR in_damit = true
-        OR body_id IN ({notable_ids_sql})
+        {notable_or_clause}
     """).fetchall()
+
+    # Guard against duplicate periodic-comet rows if running against an older
+    # un-merged celestial_bodies.parquet (prefer unified GCAT+SBDB rows).
+    comet_best_by_key: dict[str, tuple[tuple[int, int], int]] = {}
+    for idx, row in enumerate(raw_bodies):
+        if row[7] != "Comet":
+            continue
+        ckey = normalize_world_alias(_opt_str(row[2]) or _opt_str(row[3]) or _opt_str(row[5]))
+        if not ckey or not ckey.startswith("cp:"):
+            continue
+        score = (int(bool(row[53]) and bool(row[54])), int(bool(row[54])), int(bool(row[53])))
+        prev = comet_best_by_key.get(ckey)
+        if prev is None or score > prev[0]:
+            comet_best_by_key[ckey] = (score, idx)
+    if comet_best_by_key:
+        keep_indices = {idx for _, idx in comet_best_by_key.values()}
+        deduped_bodies = []
+        for idx, row in enumerate(raw_bodies):
+            if row[7] == "Comet":
+                ckey = normalize_world_alias(_opt_str(row[2]) or _opt_str(row[3]) or _opt_str(row[5]))
+                if ckey and ckey.startswith("cp:") and idx not in keep_indices:
+                    continue
+            deduped_bodies.append(row)
+        raw_bodies = deduped_bodies
 
     # Sort cleanly:
     # 0. Sun -> 8 Planets -> Pluto/Ceres/Eris/Haumea/Makemake
@@ -408,6 +502,12 @@ def collect_planets_and_small_bodies(
         name = _opt_str(row[4]) or row[0]
         prim = _opt_str(row[11])
         if prim and prim != "Sun":
+            moon_keys = body_world_keys(
+                name,
+                gcat_id=_opt_str(row[3]),
+                pdes=_opt_str(row[2]),
+                full_name=_opt_str(row[5]),
+            )
             moons_by_parent[prim].append(
                 {
                     "name": name,
@@ -415,7 +515,7 @@ def collect_planets_and_small_bodies(
                     "radius_km": _opt_num(row[15], 1),
                     "orb_period_days": _opt_num(row[30], 2),
                     "semi_major_axis_km": _opt_num(row[24], 0) if (row[24] and row[24] > 0) else None,
-                    "lander_count": len(landers_by_world.get(name, [])),
+                    "lander_count": len(_lookup_world_entries(landers_by_world, moon_keys)),
                 }
             )
     for prim_list in moons_by_parent.values():
@@ -440,8 +540,10 @@ def collect_planets_and_small_bodies(
         in_damit = bool(row[55])
         rot_h = _opt_num(row[31], 3)
 
-        landers = landers_by_world.get(name, [])
-        deep_craft = deep_by_world.get(name, [])[:40]
+        wkeys = body_world_keys(name, gcat_id=gcat_id, pdes=pdes, full_name=full_name)
+        landers = _lookup_world_entries(landers_by_world, wkeys)
+        deep_all = _lookup_world_entries(deep_by_world, wkeys)
+        deep_craft = deep_all[:40]
         moons = moons_by_parent.get(name, [])
 
         orbiting_summary = None
@@ -505,7 +607,7 @@ def collect_planets_and_small_bodies(
                 "moons": moons,
                 "lander_count": len(landers),
                 "landers": landers,
-                "deep_space_count": len(deep_by_world.get(name, [])),
+                "deep_space_count": len(deep_all),
                 "deep_space_craft": deep_craft,
                 "orbiting_summary": orbiting_summary,
                 "sbdb": sbdb_block,

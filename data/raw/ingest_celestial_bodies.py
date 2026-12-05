@@ -142,11 +142,41 @@ def build_celestial_bodies_table(
             ) AS spk_rank
         FROM worlds_src
     ),
-    worlds_joinable AS (
+    sbdb_dedup AS (
         SELECT
             *,
-            CASE WHEN norm_spkid IS NOT NULL AND spk_rank = 1 THEN norm_spkid ELSE NULL END AS join_spkid
-        FROM worlds_norm
+            ROW_NUMBER() OVER (
+                PARTITION BY spkid
+                ORDER BY CASE WHEN is_numbered THEN 0 ELSE 1 END, pdes
+            ) AS sb_spk_rank
+        FROM sbdb_src
+    ),
+    sbdb_comets AS (
+        -- GCAT periodic comets (world_type = 'CP', e.g. '67P/', '9P/', '1P/')
+        -- omit jpl_spk_id; match them 1-to-1 to SBDB comets by periodic pdes
+        -- so they merge into one unified row instead of duplicating.
+        SELECT
+            upper(pdes) AS comet_pdes,
+            MIN(spkid)::BIGINT AS comet_spkid
+        FROM sbdb_dedup
+        WHERE sb_spk_rank = 1
+          AND kind = 'c'
+          AND pdes IS NOT NULL
+        GROUP BY 1
+    ),
+    worlds_joinable AS (
+        SELECT
+            w.*,
+            COALESCE(
+                CASE WHEN w.norm_spkid IS NOT NULL AND w.spk_rank = 1 THEN w.norm_spkid ELSE NULL END,
+                sc.comet_spkid
+            ) AS join_spkid
+        FROM worlds_norm w
+        LEFT JOIN sbdb_comets sc
+          ON w.norm_spkid IS NULL
+         AND w.world_type = 'CP'
+         AND w.id_name IS NOT NULL
+         AND upper(rtrim(w.id_name, '/')) = sc.comet_pdes
     ),
     moon_counts AS (
         SELECT
@@ -159,16 +189,26 @@ def build_celestial_bodies_table(
         GROUP BY 1
     ),
     lander_counts AS (
+        -- Resolve GCAT Landercat world aliases (e.g. '67P/' -> 'cp:67P',
+        -- '9P/Tempel 1' -> 'cp:9P', 'Luna' -> 'name:luna') into canonical keys.
         SELECT
-            world AS world_name,
+            CASE
+                WHEN regexp_matches(trim(world), '^[0-9]+[Pp](/|$)')
+                    THEN 'cp:' || upper(regexp_extract(trim(world), '^([0-9]+[Pp])', 1))
+                ELSE 'name:' || lower(trim(world))
+            END AS world_key,
             COUNT(*)::BIGINT AS lander_count
         FROM landercat_src
-        WHERE world IS NOT NULL
+        WHERE world IS NOT NULL AND trim(world) NOT IN ('', '-', '?')
         GROUP BY 1
     ),
     deep_counts AS (
         SELECT
-            target_world,
+            CASE
+                WHEN regexp_matches(trim(target_world), '^[0-9]+[Pp](/|$)')
+                    THEN 'cp:' || upper(regexp_extract(trim(target_world), '^([0-9]+[Pp])', 1))
+                ELSE 'name:' || lower(trim(target_world))
+            END AS world_key,
             COUNT(*)::BIGINT AS deep_space_count
         FROM (
             SELECT
@@ -180,17 +220,8 @@ def build_celestial_bodies_table(
             FROM deepcat_src
             WHERE substr(coalesce(type, ''), 1, 1) = 'P'
         )
-        WHERE target_world IS NOT NULL
+        WHERE target_world IS NOT NULL AND trim(target_world) NOT IN ('', '-', '?')
         GROUP BY 1
-    ),
-    sbdb_dedup AS (
-        SELECT
-            *,
-            ROW_NUMBER() OVER (
-                PARTITION BY spkid
-                ORDER BY CASE WHEN is_numbered THEN 0 ELSE 1 END, pdes
-            ) AS sb_spk_rank
-        FROM sbdb_src
     ),
     merged AS (
         SELECT
@@ -414,9 +445,29 @@ def build_celestial_bodies_table(
         LEFT JOIN moon_counts mc
           ON m.w_name IS NOT NULL AND m.w_name = mc.parent_name
         LEFT JOIN lander_counts lc
-          ON m.w_name IS NOT NULL AND m.w_name = lc.world_name
+          ON (
+              CASE
+                  WHEN (m.w_world_type = 'CP' OR m.s_kind = 'c')
+                       AND COALESCE(m.s_pdes, rtrim(m.gcat_id, '/')) IS NOT NULL
+                       AND regexp_matches(COALESCE(m.s_pdes, rtrim(m.gcat_id, '/')), '^[0-9]+[Pp]$')
+                      THEN 'cp:' || upper(COALESCE(m.s_pdes, rtrim(m.gcat_id, '/')))
+                  WHEN m.w_name IS NOT NULL
+                      THEN 'name:' || lower(trim(m.w_name))
+                  ELSE NULL
+              END
+          ) = lc.world_key
         LEFT JOIN deep_counts dc
-          ON m.w_name IS NOT NULL AND m.w_name = dc.target_world
+          ON (
+              CASE
+                  WHEN (m.w_world_type = 'CP' OR m.s_kind = 'c')
+                       AND COALESCE(m.s_pdes, rtrim(m.gcat_id, '/')) IS NOT NULL
+                       AND regexp_matches(COALESCE(m.s_pdes, rtrim(m.gcat_id, '/')), '^[0-9]+[Pp]$')
+                      THEN 'cp:' || upper(COALESCE(m.s_pdes, rtrim(m.gcat_id, '/')))
+                  WHEN m.w_name IS NOT NULL
+                      THEN 'name:' || lower(trim(m.w_name))
+                  ELSE NULL
+              END
+          ) = dc.world_key
     )
     SELECT *
     FROM enriched
