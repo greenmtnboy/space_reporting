@@ -52,12 +52,9 @@ env:
   # prod environment (see the job's `environment:` binding), not in repo
   # secrets.
   TRILOGY_CLOUD_TOKEN: ${{ secrets.TRILOGY_CLOUD_TOKEN }}
-  # First release carrying [dependencies] + `call` outputs, which the failure
-  # handler needs (0.3.328 introduced [[cloud.job]] workspaces). Pinned to a
-  # floor rather than an exact version so a CLI fix does not need a commit
-  # here, and never to a git ref — CI installing from a branch means the
-  # deployment depends on whatever that branch happens to say today.
-  TRILOGY_CLI: 'pytrilogy>=0.3.342'
+  # 0.3.563 supports [parquet] defaults in trilogy.toml (parquet_version = "v2",
+  # compression = "zstd") together with [dependencies] and `call` outputs.
+  TRILOGY_CLI: 'pytrilogy>=0.3.563'
   # pytrilogy publishes real platform wheels only for cp311-cp313; pin an
   # interpreter that has wheels so uv never falls back to a source build.
   TRILOGY_CLI_PYTHON: '3.13'
