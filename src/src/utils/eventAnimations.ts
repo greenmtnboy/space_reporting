@@ -158,6 +158,27 @@ export function getEventFrameState(profile: AnimationProfile, progress: number):
         accent: '#fb7185',
       }
     }
+    case 'flyby-pass': {
+      const dist = Math.round(
+        lerp(48000, 4950, 1 - Math.abs(t - 0.5) * 2)
+      )
+      const tMinus = Math.round((0.5 - t) * 240)
+      const clock =
+        tMinus >= 0 ? `CA-${String(tMinus).padStart(3, '0')}M` : `CA+${String(-tMinus).padStart(3, '0')}M`
+      const phase =
+        t < 0.34
+          ? 'HYPERBOLIC APPROACH'
+          : t < 0.64
+            ? 'CLOSEST APPROACH · FLYBY'
+            : 'OUTBOUND ESCAPE TRAJECTORY'
+      return {
+        phase,
+        altitudeLabel: `RNG ${dist.toLocaleString()} KM`,
+        velocityLabel: 'VEL 16.8 KM/S',
+        missionClock: clock,
+        accent: '#22d3ee',
+      }
+    }
     case 'orbit-capture': {
       const alt = Math.round(lerp(42000, 1850, easeInOutQuad(Math.min(1, t / 0.55))))
       const vel = lerp(5.4, 2.35, easeInOutQuad(Math.min(1, Math.max(0, (t - 0.32) / 0.3)))).toFixed(2)
@@ -384,6 +405,7 @@ export function renderEventFrame(
   const state = getEventFrameState(event.animationProfile, t)
   const plate = getCachedPlate(event.bodyPlateUrl)
   const craftPlate = getCachedPlate(event.craftPlateUrl)
+  const rocketPlate = getCachedPlate(event.rocketPlateUrl)
   const isIrregular = event.bodyCategory === 'Comet' || event.bodyCategory === 'Asteroid'
 
   ctx.save()
@@ -547,7 +569,90 @@ export function renderEventFrame(
       ctx.restore()
     }
 
-    drawCraftMarker(ctx, cx, cy, Math.atan2(uy, ux), '#38bdf8', craftPlate, Math.max(0.8, scale * 0.9))
+    const headingRad = Math.atan2(uy, ux)
+    if (rocketPlate && t < 0.82) {
+      // Rocket plates are rendered vertically (nose up), so +PI/2 aligns nose forward along tangent
+      ctx.save()
+      ctx.translate(cx, cy)
+      ctx.rotate(headingRad + Math.PI / 2)
+      const rSize = (t < 0.48 ? 38 : 26) * Math.max(0.75, scale * 0.9)
+      ctx.drawImage(rocketPlate, -rSize / 2, -rSize / 2, rSize, rSize)
+      ctx.restore()
+    } else {
+      drawCraftMarker(ctx, cx, cy, headingRad, '#38bdf8', craftPlate, Math.max(0.8, scale * 0.9))
+    }
+  } else if (profile === 'flyby-pass') {
+    // Hyperbolic gravity-assist flyby swing past target world (no orbit capture)
+    const cx = w * 0.54
+    const cy = h * 0.54
+    const worldR = Math.min(w, h) * (event.hasRings ? 0.17 : 0.21)
+    drawWorldBody(ctx, cx, cy, worldR, plate, event.atmosphereColor, event.hasRings, seed, isIrregular)
+
+    const p0x = w * 0.06
+    const p0y = h * 0.78
+    const ctrlX = cx - worldR * 0.35
+    const ctrlY = cy - worldR * 1.95
+    const p2x = w * 0.94
+    const p2y = h * 0.26
+
+    const evalQuad = (u: number): [number, number] => {
+      const m = 1 - u
+      return [
+        m * m * p0x + 2 * m * u * ctrlX + u * u * p2x,
+        m * m * p0y + 2 * m * u * ctrlY + u * u * p2y,
+      ]
+    }
+
+    // Full hyperbolic path hairline
+    ctx.strokeStyle = 'rgba(34, 211, 238, 0.25)'
+    ctx.setLineDash([4, 5])
+    ctx.lineWidth = 1.2
+    ctx.beginPath()
+    ctx.moveTo(p0x, p0y)
+    ctx.quadraticCurveTo(ctrlX, ctrlY, p2x, p2y)
+    ctx.stroke()
+    ctx.setLineDash([])
+
+    // Traversed flyby arc
+    ctx.strokeStyle = '#22d3ee'
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    for (let i = 0; i <= 40; i++) {
+      const [x, y] = evalQuad((i / 40) * t)
+      if (i === 0) ctx.moveTo(x, y)
+      else ctx.lineTo(x, y)
+    }
+    ctx.stroke()
+
+    // Closest approach marker + instrument scan cone during flyby window
+    const [caX, caY] = evalQuad(0.5)
+    ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)'
+    ctx.setLineDash([2, 3])
+    ctx.beginPath()
+    ctx.moveTo(caX, caY)
+    ctx.lineTo(cx, cy)
+    ctx.stroke()
+    ctx.setLineDash([])
+
+    const [sx, sy] = evalQuad(t)
+    const [nx, ny] = evalQuad(Math.min(1, t + 0.015))
+    const ang = Math.atan2(ny - sy, nx - sx)
+
+    if (t >= 0.32 && t <= 0.68) {
+      // Science imaging scan cone pointed at target body
+      const toBodyAng = Math.atan2(cy - sy, cx - sx)
+      const scanDist = Math.hypot(cx - sx, cy - sy) * 0.82
+      ctx.save()
+      ctx.fillStyle = 'rgba(34, 211, 238, 0.14)'
+      ctx.beginPath()
+      ctx.moveTo(sx, sy)
+      ctx.arc(sx, sy, scanDist, toBodyAng - 0.18, toBodyAng + 0.18)
+      ctx.closePath()
+      ctx.fill()
+      ctx.restore()
+    }
+
+    drawCraftMarker(ctx, sx, sy, ang, '#22d3ee', craftPlate, Math.max(0.8, scale * 0.9))
   } else if (profile === 'orbit-capture') {
     const cx = w * 0.52
     const cy = h * 0.52

@@ -28,7 +28,8 @@ let sentinelObserver: IntersectionObserver | null = null
 const kindLabels: Record<EventKind, string> = {
   landing: 'Landing',
   collision: 'Collision / Impact',
-  insertion: 'Orbital Mission',
+  insertion: 'Orbital Insertion',
+  flyby: 'Planetary Flyby',
   launch: 'Launch',
   book: 'Sci-Fi Book',
 }
@@ -197,7 +198,8 @@ onUnmounted(() => {
               ['all', 'All'],
               ['landing', 'Landings'],
               ['collision', 'Collisions & Impacts'],
-              ['insertion', 'Orbital Missions'],
+              ['insertion', 'Orbital Insertions'],
+              ['flyby', 'Flybys'],
               ['launch', 'Launches'],
               ['book', 'Sci-Fi Books'],
             ] as const)"
@@ -627,6 +629,7 @@ onUnmounted(() => {
 .dot-landing { background: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.6); }
 .dot-collision { background: #f97316; box-shadow: 0 0 10px rgba(249, 115, 22, 0.6); }
 .dot-insertion { background: #a78bfa; box-shadow: 0 0 10px rgba(167, 139, 250, 0.6); }
+.dot-flyby { background: #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, 0.6); }
 .dot-launch { background: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.6); }
 .dot-book { background: #f472b6; box-shadow: 0 0 10px rgba(244, 114, 182, 0.55); }
 
@@ -654,6 +657,7 @@ onUnmounted(() => {
 .badge-landing { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
 .badge-collision { background: rgba(249, 115, 22, 0.18); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.4); }
 .badge-insertion { background: rgba(139, 92, 246, 0.18); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.35); }
+.badge-flyby { background: rgba(6, 182, 212, 0.18); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.4); }
 .badge-launch { background: rgba(14, 165, 233, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
 .badge-book { background: rgba(236, 72, 153, 0.16); color: #f9a8d4; border: 1px solid rgba(244, 114, 182, 0.35); }
 

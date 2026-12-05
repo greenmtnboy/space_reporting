@@ -3,6 +3,7 @@ import {
   classifyLanderEvent,
   eraForYear,
   parseDateToSortKey,
+  SOURCED_DEEP_SPACE_ENCOUNTERS,
   type LanderRecord,
 } from './useCosmicData'
 import { getEventFrameState } from '../utils/eventAnimations'
@@ -82,7 +83,7 @@ describe('useCosmicData helpers', () => {
     ).toEqual({ kind: 'landing', profile: 'vacuum-landing' })
   })
 
-  it('computes telemetry phase labels across all 7 event animation profiles', () => {
+  it('computes telemetry phase labels across all 8 event animation profiles', () => {
     const profiles = [
       'orbital-launch',
       'vacuum-landing',
@@ -91,6 +92,7 @@ describe('useCosmicData helpers', () => {
       'kinetic-impact',
       'atmo-plunge',
       'orbit-capture',
+      'flyby-pass',
     ] as const
     for (const profile of profiles) {
       const early = getEventFrameState(profile, 0.05)
@@ -99,5 +101,14 @@ describe('useCosmicData helpers', () => {
       expect(late.phase.length).toBeGreaterThan(3)
       expect(early.phase).not.toBe(late.phase)
     }
+  })
+
+  it('records Voyager 2 Neptune as a sourced 1989-08-25 flyby, never an orbit capture', () => {
+    const neptune = SOURCED_DEEP_SPACE_ENCOUNTERS.find(
+      (e) => e.craftSlug === 'voyager-2' && e.bodySlug === 'neptune'
+    )
+    expect(neptune).toBeDefined()
+    expect(neptune?.kind).toBe('flyby')
+    expect(neptune?.date).toBe('1989-08-25')
   })
 })

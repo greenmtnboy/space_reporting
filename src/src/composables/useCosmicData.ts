@@ -5,7 +5,7 @@ export const GCS_WEBSITE_BASE =
 export const GCS_MESHES_BASE =
   'https://storage.googleapis.com/trilogy_public_models/space/meshes/v1'
 
-export type EventKind = 'landing' | 'collision' | 'insertion' | 'launch' | 'book'
+export type EventKind = 'landing' | 'collision' | 'insertion' | 'flyby' | 'launch' | 'book'
 
 export type AnimationProfile =
   | 'vacuum-landing'
@@ -14,6 +14,7 @@ export type AnimationProfile =
   | 'kinetic-impact'
   | 'atmo-plunge'
   | 'orbit-capture'
+  | 'flyby-pass'
   | 'orbital-launch'
 
 export interface LanderRecord {
@@ -122,11 +123,13 @@ export interface HistoricEvent {
   bodyCategory: string
   bodyPlateUrl: string | null
   craftPlateUrl: string | null
+  rocketPlateUrl?: string | null
   hasRings: boolean
   atmosphereColor: string | null
   owner: string | null
   site: string | null
   vehicle: string | null
+  sourceLabel?: string | null
   animationProfile: AnimationProfile
   hasAnimation: boolean
   featured: boolean
@@ -154,6 +157,156 @@ const ATMOSPHERE_COLORS: Record<string, string> = {
 }
 
 const GAS_GIANTS = new Set(['jupiter', 'saturn', 'uranus', 'neptune'])
+
+// Explicitly sourced landmark deep-space encounters (verified NASA / ESA dates & encounter types).
+// Launches in objects.json link to their target world directly; separate encounter cards are only
+// emitted when the encounter date and type (flyby vs. orbital insertion) are explicitly sourced.
+interface SourcedEncounter {
+  id: string
+  kind: 'flyby' | 'insertion'
+  date: string
+  title: string
+  craftSlug: string
+  bodySlug: string
+  owner: string
+  summary: string
+  sourceLabel: string
+}
+
+export const SOURCED_DEEP_SPACE_ENCOUNTERS: SourcedEncounter[] = [
+  {
+    id: 'flyby-neptune-voyager-2-1989-08-25',
+    kind: 'flyby',
+    date: '1989-08-25',
+    title: 'Voyager 2 — Neptune Closest Approach Flyby',
+    craftSlug: 'voyager-2',
+    bodySlug: 'neptune',
+    owner: 'NASA / JPL',
+    summary: 'Closest approach 4,950 km above Neptune’s north pole, followed by a Triton flyby — the only spacecraft visit to Neptune.',
+    sourceLabel: 'NASA Science (Voyager 2)',
+  },
+  {
+    id: 'flyby-uranus-voyager-2-1986-01-24',
+    kind: 'flyby',
+    date: '1986-01-24',
+    title: 'Voyager 2 — Uranus Closest Approach Flyby',
+    craftSlug: 'voyager-2',
+    bodySlug: 'uranus',
+    owner: 'NASA / JPL',
+    summary: 'Passed within 81,500 km of Uranus’s cloud tops, discovering 11 moons and two new rings.',
+    sourceLabel: 'NASA Science (Voyager 2)',
+  },
+  {
+    id: 'flyby-saturn-voyager-1-1980-11-12',
+    kind: 'flyby',
+    date: '1980-11-12',
+    title: 'Voyager 1 — Saturn & Titan Flyby',
+    craftSlug: 'voyager-1',
+    bodySlug: 'saturn',
+    owner: 'NASA / JPL',
+    summary: 'Close flyby of Saturn and Titan’s dense nitrogen-methane atmosphere before departing the ecliptic plane.',
+    sourceLabel: 'NASA Science (Voyager 1)',
+  },
+  {
+    id: 'flyby-pluto-new-horizons-2015-07-14',
+    kind: 'flyby',
+    date: '2015-07-14',
+    title: 'New Horizons — Pluto System Flyby',
+    craftSlug: 'new-horizons',
+    bodySlug: 'pluto',
+    owner: 'NASA / JHUAPL',
+    summary: 'Passed 12,500 km above Pluto’s surface at 13.78 km/s, revealing Sputnik Planitia and Charon in high resolution.',
+    sourceLabel: 'NASA Science (New Horizons)',
+  },
+  {
+    id: 'flyby-arrokoth-new-horizons-2019-01-01',
+    kind: 'flyby',
+    date: '2019-01-01',
+    title: 'New Horizons — Arrokoth Kuiper Belt Flyby',
+    craftSlug: 'new-horizons',
+    bodySlug: 'arrokoth',
+    owner: 'NASA / JHUAPL',
+    summary: 'Passed 3,500 km from contact-binary Kuiper Belt object 486958 Arrokoth — the farthest world ever explored up close.',
+    sourceLabel: 'NASA Science (New Horizons)',
+  },
+  {
+    id: 'insertion-jupiter-galileo-1995-12-07',
+    kind: 'insertion',
+    date: '1995-12-07',
+    title: 'Galileo — Jupiter Orbit Insertion',
+    craftSlug: 'galileo',
+    bodySlug: 'jupiter',
+    owner: 'NASA / JPL',
+    summary: '49-minute main engine burn captured Galileo into the first-ever orbit around Jupiter on the same day its atmospheric probe entered.',
+    sourceLabel: 'NASA Science (Galileo)',
+  },
+  {
+    id: 'insertion-saturn-cassini-2004-07-01',
+    kind: 'insertion',
+    date: '2004-07-01',
+    title: 'Cassini — Saturn Orbit Insertion',
+    craftSlug: 'cassini',
+    bodySlug: 'saturn',
+    owner: 'NASA / ESA / ASI',
+    summary: '96-minute main engine burn through the ring plane captured Cassini into a 13-year orbital tour of Saturn, Titan, and Enceladus.',
+    sourceLabel: 'NASA Science (Cassini)',
+  },
+  {
+    id: 'insertion-mars-mro-2006-03-10',
+    kind: 'insertion',
+    date: '2006-03-10',
+    title: 'Mars Reconnaissance Orbiter — Mars Orbit Insertion',
+    craftSlug: 'mro',
+    bodySlug: 'mars',
+    owner: 'NASA / JPL',
+    summary: '27-minute main engine burn captured MRO into Mars orbit before aerobraking into its HiRISE mapping orbit.',
+    sourceLabel: 'NASA Science (MRO)',
+  },
+  {
+    id: 'insertion-mercury-messenger-2011-03-18',
+    kind: 'insertion',
+    date: '2011-03-18',
+    title: 'MESSENGER — Mercury Orbit Insertion',
+    craftSlug: 'messenger',
+    bodySlug: 'mercury',
+    owner: 'NASA / JHUAPL',
+    summary: '15-minute burn captured MESSENGER into the first-ever orbit around Mercury after three Mercury flybys.',
+    sourceLabel: 'NASA Science (MESSENGER)',
+  },
+  {
+    id: 'insertion-67p-rosetta-2014-08-06',
+    kind: 'insertion',
+    date: '2014-08-06',
+    title: 'Rosetta — Comet 67P Rendezvous & Orbit Arrival',
+    craftSlug: 'rosetta',
+    bodySlug: '67p-churyumov-gerasimenko',
+    owner: 'ESA',
+    summary: 'Became the first spacecraft to rendezvous with and escort a comet nucleus in close orbit prior to deploying Philae.',
+    sourceLabel: 'ESA (Rosetta)',
+  },
+  {
+    id: 'insertion-ceres-dawn-2015-03-06',
+    kind: 'insertion',
+    date: '2015-03-06',
+    title: 'Dawn — Ceres Orbit Insertion',
+    craftSlug: 'dawn',
+    bodySlug: 'ceres',
+    owner: 'NASA / JPL',
+    summary: 'Gentle ion-propulsion capture made Dawn the first spacecraft to orbit a dwarf planet and two extraterrestrial bodies (Vesta and Ceres).',
+    sourceLabel: 'NASA Science (Dawn)',
+  },
+  {
+    id: 'insertion-jupiter-juno-2016-07-05',
+    kind: 'insertion',
+    date: '2016-07-05',
+    title: 'Juno — Jupiter Polar Orbit Insertion',
+    craftSlug: 'juno',
+    bodySlug: 'jupiter',
+    owner: 'NASA / JPL',
+    summary: '35-minute main engine burn placed Juno into a 53-day polar capture orbit skimming Jupiter’s intense radiation belts.',
+    sourceLabel: 'NASA Science (Juno)',
+  },
+]
 
 // Map notable spacecraft names/slugs to their destination Solar System world
 const CRAFT_DESTINATION_RULES: Array<[RegExp, string]> = [
@@ -306,11 +459,12 @@ async function loadAllCosmicData(): Promise<void> {
 
   inflightPromise = (async () => {
     try {
-      const [indexJson, planetMeshJson, asteroidMeshJson, craftMeshJson] = await Promise.all([
+      const [indexJson, planetMeshJson, asteroidMeshJson, craftMeshJson, rocketMeshJson] = await Promise.all([
         fetchJson<any>(`${GCS_WEBSITE_BASE}/catalogues/index.json`),
         fetchJson<any>(`${GCS_MESHES_BASE}/planets/manifest.json`).catch(() => ({ items: [] })),
         fetchJson<any>(`${GCS_MESHES_BASE}/asteroids/manifest.json`).catch(() => ({ items: [] })),
         fetchJson<any>(`${GCS_MESHES_BASE}/spacecraft/manifest.json`).catch(() => ({ items: [] })),
+        fetchJson<any>(`${GCS_MESHES_BASE}/rockets/manifest.json`).catch(() => ({ items: [] })),
       ])
 
       const revision: string = indexJson.revision || ''
@@ -356,6 +510,33 @@ async function loadAllCosmicData(): Promise<void> {
         if (item.slug && item.plate) {
           craftPlates.set(String(item.slug), `${craftBase}/${item.plate}`)
         }
+      }
+
+      const rocketPlatesBySlug = new Map<string, string>()
+      const rocketPlatesByName = new Map<string, string>()
+      const rocketBase = String(rocketMeshJson.base_url || `${GCS_MESHES_BASE}/rockets`).replace(/\/$/, '')
+      for (const item of rocketMeshJson.items || []) {
+        if (!item.plate) continue
+        const fullUrl = `${rocketBase}/${item.plate}`
+        if (item.slug) rocketPlatesBySlug.set(String(item.slug), fullUrl)
+        if (item.name) rocketPlatesByName.set(String(item.name).trim().toLowerCase(), fullUrl)
+      }
+      const resolveRocketPlate = (vehicleSlug: string | null | undefined, vehicleName: string | null | undefined): string | null => {
+        if (vehicleSlug) {
+          const exact = rocketPlatesBySlug.get(vehicleSlug)
+          if (exact) return exact
+          // Strip trailing numeric disambiguator (e.g. 'ariane-5eca-2' -> 'ariane-5eca')
+          const stripped = vehicleSlug.replace(/-\d+$/, '')
+          const byStripped = rocketPlatesBySlug.get(stripped)
+          if (byStripped) return byStripped
+        }
+        if (vehicleName) {
+          const byName = rocketPlatesByName.get(vehicleName.trim().toLowerCase())
+          if (byName) return byName
+          const byToken = rocketPlatesBySlug.get(slugToken(vehicleName))
+          if (byToken) return byToken
+        }
+        return null
       }
 
       // Parse books from index.json
@@ -560,7 +741,8 @@ async function loadAllCosmicData(): Promise<void> {
         }
       }
 
-      // 2. Landmark Launches & Deep-Space Orbital Insertions from objects.json (300 spacecraft)
+      // 2. Landmark Launches from objects.json (300 spacecraft) — all launches get live ascent insets
+      //    with their matched rocket plate when available, while keeping target worlds linked cleanly.
       for (const o of rawObjects) {
         const parsed = parseDateToSortKey(o.launch_date)
         if (!parsed) continue
@@ -570,14 +752,15 @@ async function loadAllCosmicData(): Promise<void> {
         const targetWorld = mapBySlug.get(targetSlug) || mapBySlug.get('earth')
         const earthWorld = mapBySlug.get('earth')
         const cPlate = craftPlates.get(slug) || null
+        const rPlate = resolveRocketPlate(o.vehicle_slug, o.vehicle_name)
         const isDeepSpaceTarget = targetSlug !== 'earth' && targetWorld != null
 
-        // Launch event at Earth
         const launchId = makeUniqueId(`launch-${slug}-${parsed.date}`)
         const launchSummary = [
           o.vehicle_name ? `Launched aboard ${o.vehicle_name}` : 'Orbital launch',
           o.site_name ? `from ${o.site_name}` : null,
-          o.orbit_regime_label ? `→ ${o.orbit_regime_label}` : null,
+          isDeepSpaceTarget ? `bound for ${targetWorld!.name}` : null,
+          o.orbit_regime_label ? `(${o.orbit_regime_label})` : null,
         ]
           .filter(Boolean)
           .join(' ')
@@ -597,47 +780,54 @@ async function loadAllCosmicData(): Promise<void> {
           bodyCategory: isDeepSpaceTarget ? targetWorld!.category : 'Planet',
           bodyPlateUrl: earthWorld?.plateUrl || null,
           craftPlateUrl: cPlate,
+          rocketPlateUrl: rPlate,
           hasRings: false,
           atmosphereColor: ATMOSPHERE_COLORS.earth,
           owner: o.owner_name || o.state || null,
           site: o.site_name || null,
           vehicle: o.vehicle_name || null,
+          sourceLabel: 'GCAT Launch Catalog',
           animationProfile: 'orbital-launch',
-          hasAnimation: Boolean(o.is_landmark || cPlate || isDeepSpaceTarget),
-          featured: Boolean(o.is_landmark && (cPlate || isDeepSpaceTarget)),
+          hasAnimation: true,
+          featured: Boolean(o.is_landmark || rPlate || cPlate || isDeepSpaceTarget),
           compendiumPath: `/objects/${slug}.html`,
         })
+      }
 
-        // If the spacecraft targets a non-Earth world (Mars, Saturn, Jupiter, Luna, 67P, Bennu, etc.),
-        // also synthesize an Orbital Insertion / Encounter event at the target world!
-        if (isDeepSpaceTarget && (o.status === 'DSO' || o.is_landmark || cPlate)) {
-          const insId = makeUniqueId(`insertion-${targetWorld!.slug}-${slug}-${parsed.date}`)
-          allEvents.push({
-            id: insId,
-            kind: 'insertion',
-            date: parsed.date,
-            year: parsed.year,
-            sortKey: parsed.sortKey + 1,
-            era: eraForYear(parsed.year),
-            title: `${craftName} — ${targetWorld!.name} Mission`,
-            subtitle: `${o.owner_name || o.state || 'Deep Space'} · ${o.orbit_regime_label || 'Deep Space'}`,
-            summary: `${craftName} deep-space trajectory to ${targetWorld!.name}${o.vehicle_name ? ` (launched on ${o.vehicle_name})` : ''}.`,
-            bodySlug: targetWorld!.slug,
-            bodyName: targetWorld!.name,
-            bodyCategory: targetWorld!.category,
-            bodyPlateUrl: targetWorld!.plateUrl,
-            craftPlateUrl: cPlate,
-            hasRings: targetWorld!.hasRings,
-            atmosphereColor: ATMOSPHERE_COLORS[targetWorld!.slug] || null,
-            owner: o.owner_name || o.state || null,
-            site: null,
-            vehicle: o.vehicle_name || null,
-            animationProfile: 'orbit-capture',
-            hasAnimation: true,
-            featured: Boolean(o.is_landmark || cPlate),
-            compendiumPath: `/objects/${slug}.html`,
-          })
-        }
+      // 2b. Sourced deep-space flybys & orbital insertions (verified encounter dates & types)
+      for (const enc of SOURCED_DEEP_SPACE_ENCOUNTERS) {
+        const parsed = parseDateToSortKey(enc.date)
+        if (!parsed) continue
+        const targetWorld = mapBySlug.get(enc.bodySlug)
+        if (!targetWorld) continue
+        const id = makeUniqueId(enc.id)
+        allEvents.push({
+          id,
+          kind: enc.kind,
+          date: parsed.date,
+          year: parsed.year,
+          sortKey: parsed.sortKey,
+          era: eraForYear(parsed.year),
+          title: enc.title,
+          subtitle: `${enc.owner} · ${enc.kind === 'flyby' ? 'Planetary Flyby' : 'Orbital Insertion'}`,
+          summary: enc.summary,
+          bodySlug: targetWorld.slug,
+          bodyName: targetWorld.name,
+          bodyCategory: targetWorld.category,
+          bodyPlateUrl: targetWorld.plateUrl,
+          craftPlateUrl: craftPlates.get(enc.craftSlug) || null,
+          rocketPlateUrl: null,
+          hasRings: targetWorld.hasRings,
+          atmosphereColor: ATMOSPHERE_COLORS[targetWorld.slug] || null,
+          owner: enc.owner,
+          site: null,
+          vehicle: null,
+          sourceLabel: enc.sourceLabel,
+          animationProfile: enc.kind === 'flyby' ? 'flyby-pass' : 'orbit-capture',
+          hasAnimation: true,
+          featured: true,
+          compendiumPath: targetWorld.compendiumPath,
+        })
       }
 
       // 3. Sci-Fi Book Publishing Milestones (521 novels from HathiTrust EF v2.5 + Modern SF)

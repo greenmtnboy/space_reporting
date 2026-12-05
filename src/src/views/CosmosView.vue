@@ -1026,11 +1026,13 @@ onUnmounted(() => {
       </div>
 
       <div class="theater-telemetry">
+        <span class="theater-sim-tag">ILLUSTRATIVE SIM</span>
         <span>{{ eventFrameState?.missionClock }}</span>
         <span>{{ eventFrameState?.altitudeLabel }}</span>
         <span>{{ eventFrameState?.velocityLabel }}</span>
         <span v-if="activeEvent.owner">{{ activeEvent.owner }}</span>
         <span v-if="activeEvent.site">SITE: {{ activeEvent.site }}</span>
+        <span v-if="activeEvent.sourceLabel">SRC: {{ activeEvent.sourceLabel }}</span>
       </div>
 
       <div class="theater-controls">
@@ -1318,6 +1320,7 @@ onUnmounted(() => {
 .kind-landing { background: #34d399; }
 .kind-collision { background: #f97316; }
 .kind-insertion { background: #a78bfa; }
+.kind-flyby { background: #22d3ee; }
 .kind-launch { background: #38bdf8; }
 
 .dest-main {
@@ -1566,11 +1569,21 @@ onUnmounted(() => {
 .theater-telemetry {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-mono);
   font-size: 0.64rem;
   letter-spacing: 0.06em;
   color: #94a3b8;
+}
+
+.theater-sim-tag {
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #64748b;
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
 }
 
 .theater-controls {

@@ -131,6 +131,7 @@ onUnmounted(() => {
 
     <div class="stage-bottom-hud">
       <div class="stage-telemetry">
+        <span class="sim-tag">ILLUSTRATIVE SIM</span>
         <span>{{ frameState.altitudeLabel }}</span>
         <span>{{ frameState.velocityLabel }}</span>
       </div>
@@ -232,11 +233,21 @@ onUnmounted(() => {
 
 .stage-telemetry {
   display: flex;
-  gap: 14px;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.08em;
   color: #94a3b8;
+}
+
+.sim-tag {
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #64748b;
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
 }
 
 .stage-controls {
