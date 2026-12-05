@@ -1,0 +1,730 @@
+import { ref, shallowRef } from 'vue'
+
+export const GCS_WEBSITE_BASE =
+  'https://storage.googleapis.com/trilogy_public_models/space/website/v1'
+export const GCS_MESHES_BASE =
+  'https://storage.googleapis.com/trilogy_public_models/space/meshes/v1'
+
+export type EventKind = 'landing' | 'collision' | 'insertion' | 'launch' | 'book'
+
+export type AnimationProfile =
+  | 'vacuum-landing'
+  | 'atmo-entry'
+  | 'comet-bounce'
+  | 'kinetic-impact'
+  | 'atmo-plunge'
+  | 'orbit-capture'
+  | 'orbital-launch'
+
+export interface LanderRecord {
+  jcat: string
+  name: string
+  owner_code: string | null
+  owner_name: string | null
+  state: string | null
+  longitude: number | null
+  latitude: number | null
+  lander_type: string
+  lander_type_label: string
+  status: string | null
+  launch_date: string | null
+  land_date: string | null
+  off_date: string | null
+  duration_days: number | null
+  landing_site: string | null
+  comment: string | null
+}
+
+export interface BookBodyRef {
+  body_id: string
+  slug: string
+  name: string
+  category: string
+  relationship: string
+  mention_count: number | null
+  page_count: number | null
+  confidence: number | null
+  in_title: boolean
+}
+
+export interface CosmicBook {
+  slug: string
+  title: string
+  author: string
+  pubYear: number | null
+  totalMentions: number | null
+  primaryBodySlug: string | null
+  primaryBodyName: string | null
+  source: string
+  hathitrustUrl: string | null
+  bodies: BookBodyRef[]
+}
+
+export interface CosmicMoonRef {
+  name: string
+  slug: string | null
+  radius_km: number | null
+  orb_period_days: number | null
+  lander_count: number
+}
+
+export interface CosmicBody {
+  slug: string
+  kind: 'world' | 'spacecraft'
+  name: string
+  altName: string | null
+  category: string
+  worldType: string
+  primaryBody: string | null
+  primarySlug: string | null
+  radiusKm: number | null
+  massKg: number | null
+  semiMajorAxisAu: number | null
+  semiMajorAxisKm: number | null
+  eccentricity: number | null
+  inclinationDeg: number | null
+  orbPeriodDays: number | null
+  rotPeriodDays: number | null
+  spkid: number | null
+  hasRings: boolean
+  isStar: boolean
+  inGcat: boolean
+  inDamit: boolean
+  plateUrl: string | null
+  landerCount: number
+  deepSpaceCount: number
+  bookCount: number
+  moons: CosmicMoonRef[]
+  landers: LanderRecord[]
+  books: CosmicBook[]
+  metaLine: string
+  compendiumPath: string
+  // Spacecraft-specific metadata
+  launchDate?: string | null
+  vehicleName?: string | null
+  siteName?: string | null
+  ownerName?: string | null
+  orbitRegimeLabel?: string | null
+}
+
+export interface HistoricEvent {
+  id: string
+  kind: EventKind
+  date: string
+  year: number
+  sortKey: number
+  era: string
+  title: string
+  subtitle: string
+  summary: string
+  bodySlug: string
+  bodyName: string
+  bodyCategory: string
+  bodyPlateUrl: string | null
+  craftPlateUrl: string | null
+  hasRings: boolean
+  atmosphereColor: string | null
+  owner: string | null
+  site: string | null
+  vehicle: string | null
+  animationProfile: AnimationProfile
+  hasAnimation: boolean
+  featured: boolean
+  compendiumPath: string
+  hathitrustUrl?: string | null
+  mentionCount?: number | null
+  author?: string | null
+  relatedBodies?: Array<{
+    slug: string
+    name: string
+    mentionCount: number | null
+    relationship: string
+  }>
+}
+
+const ATMOSPHERE_COLORS: Record<string, string> = {
+  earth: '#38bdf8',
+  mars: '#ea8c55',
+  venus: '#eab308',
+  titan: '#d99b43',
+  jupiter: '#d4a373',
+  saturn: '#e6c280',
+  uranus: '#7dd3fc',
+  neptune: '#60a5fa',
+}
+
+const GAS_GIANTS = new Set(['jupiter', 'saturn', 'uranus', 'neptune'])
+
+// Map notable spacecraft names/slugs to their destination Solar System world
+const CRAFT_DESTINATION_RULES: Array<[RegExp, string]> = [
+  [/rosetta|philae/i, '67p-churyumov-gerasimenko'],
+  [/deep\s*impact/i, '9p-tempel-1'],
+  [/dart\b|liciacube/i, 'didymos'],
+  [/osiris[-\s]?rex/i, 'bennu'],
+  [/hayabusa\s*2/i, 'ryugu'],
+  [/hayabusa\b|muses-c/i, 'itokawa'],
+  [/near|shoemaker/i, 'eros'],
+  [/cassini|huygens/i, 'saturn'],
+  [/juno|galileo|europa\s*clipper|juice/i, 'jupiter'],
+  [/new\s*horizons/i, 'pluto'],
+  [/messenger|bepicolombo|mariner\s*10/i, 'mercury'],
+  [/magellan|akatsuki|venus|venera|vega\s*[12]/i, 'venus'],
+  [/voyager\s*2/i, 'neptune'],
+  [/voyager\s*1/i, 'saturn'],
+  [/pioneer\s*11/i, 'saturn'],
+  [/pioneer\s*10/i, 'jupiter'],
+  [/dawn/i, 'ceres'],
+  [/psyche/i, 'psyche'],
+  [/lucy/i, 'jupiter'],
+  [/parker|solar\s*orbiter|soho|ulysses|stereo/i, 'sun'],
+  [/mars|maven|curiosity|perseverance|ingenuity|insight|viking|pathfinder|opportunity|spirit|phoenix|tianwen|hope|exomars|odyssey|mro|reconnaissance|mariner\s*[4679]|phobos|fobos/i, 'mars'],
+  [/apollo|luna|lunar|chang'?e|chandrayaan|artemis|lro|grail|ladee|clementine|smart-1|kaguya|selene|slim|odysseus|peregrine|blue\s*ghost|beresheet|hakuto|danuri|ranger|surveyor|zond/i, 'luna'],
+]
+
+export function eraForYear(year: number): string {
+  if (year >= 2020) return '2020s'
+  if (year >= 2010) return '2010s'
+  if (year >= 2000) return '2000s'
+  if (year >= 1990) return '1990s'
+  if (year >= 1980) return '1980s'
+  if (year >= 1970) return '1970s'
+  if (year >= 1960) return '1960s'
+  if (year >= 1950) return '1950s'
+  return 'Pre-1950'
+}
+
+export function parseDateToSortKey(rawDate: string | null | undefined): {
+  date: string
+  year: number
+  sortKey: number
+} | null {
+  if (!rawDate) return null
+  const trimmed = String(rawDate).trim()
+  const m = trimmed.match(/^(\d{4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?/)
+  if (!m) return null
+  const year = Number(m[1])
+  if (!Number.isFinite(year) || year < 1500 || year > 2100) return null
+  const month = m[2] ? Math.min(12, Math.max(1, Number(m[2]))) : 6
+  const day = m[3] ? Math.min(31, Math.max(1, Number(m[3]))) : 15
+  const date = m[2]
+    ? `${m[1]}-${String(month).padStart(2, '0')}${m[3] ? `-${String(day).padStart(2, '0')}` : ''}`
+    : m[1]
+  return {
+    date,
+    year,
+    sortKey: year * 10000 + month * 100 + day,
+  }
+}
+
+export function classifyLanderEvent(
+  lander: LanderRecord,
+  worldSlug: string
+): { kind: 'landing' | 'collision'; profile: AnimationProfile } {
+  const blob = `${lander.name} ${lander.comment || ''} ${lander.lander_type_label || ''}`.toLowerCase()
+  const ltype = (lander.lander_type || '').toUpperCase()
+
+  const isPlunge =
+    GAS_GIANTS.has(worldSlug) ||
+    /\b(plunge|deorbit|grand finale|entry probe|burn up)\b/.test(blob)
+  if (isPlunge) {
+    return { kind: 'collision', profile: 'atmo-plunge' }
+  }
+
+  const isImpact =
+    ltype === 'I' ||
+    /\b(impact|impactor|crash|dart\b|kinetic|hard land|lunar impact|descent to 67p|end of mission)\b/.test(
+      blob
+    )
+  if (isImpact) {
+    return { kind: 'collision', profile: 'kinetic-impact' }
+  }
+
+  if (/\b(bounced|bounce|agilkia|philae)\b/.test(blob) && worldSlug.startsWith('67p')) {
+    return { kind: 'landing', profile: 'comet-bounce' }
+  }
+
+  if (worldSlug in ATMOSPHERE_COLORS) {
+    return { kind: 'landing', profile: 'atmo-entry' }
+  }
+
+  return { kind: 'landing', profile: 'vacuum-landing' }
+}
+
+function inferCraftTargetSlug(name: string, plName: string | null, primaryBody: string | null): string {
+  const text = `${name} ${plName || ''}`
+  for (const [re, slug] of CRAFT_DESTINATION_RULES) {
+    if (re.test(text)) return slug
+  }
+  if (primaryBody && primaryBody.toLowerCase() !== 'earth') {
+    return primaryBody.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  }
+  return 'earth'
+}
+
+function formatMetaLine(p: any): string {
+  const parts: string[] = []
+  if (p.semi_major_axis_au != null) parts.push(`${Number(p.semi_major_axis_au).toFixed(2)} AU`)
+  if (p.radius_km != null) parts.push(`R ${Math.round(Number(p.radius_km)).toLocaleString()} KM`)
+  parts.push(String(p.category || 'BODY').toUpperCase())
+  if (p.lander_count > 0) parts.push(`${p.lander_count} LANDING${p.lander_count === 1 ? '' : 'S'}`)
+  if (p.book_count > 0) parts.push(`${p.book_count} SCI-FI BOOK${p.book_count === 1 ? '' : 'S'}`)
+  return parts.join(' · ')
+}
+
+function slugToken(raw: string): string {
+  return raw
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+// Shared singleton state across CosmosView & TimelineView
+const loading = ref(false)
+const loaded = ref(false)
+const error = ref<string | null>(null)
+const bodies = shallowRef<CosmicBody[]>([])
+const bodyBySlug = shallowRef<Map<string, CosmicBody>>(new Map())
+const events = shallowRef<HistoricEvent[]>([])
+const eventById = shallowRef<Map<string, HistoricEvent>>(new Map())
+const books = shallowRef<CosmicBook[]>([])
+const dataUpdatedAt = ref<string | null>(null)
+
+let inflightPromise: Promise<void> | null = null
+
+async function fetchJson<T>(url: string): Promise<T> {
+  const resp = await fetch(url)
+  if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${url}`)
+  return (await resp.json()) as T
+}
+
+async function loadAllCosmicData(): Promise<void> {
+  if (loaded.value) return
+  if (inflightPromise) return inflightPromise
+
+  loading.value = true
+  error.value = null
+
+  inflightPromise = (async () => {
+    try {
+      const [indexJson, planetMeshJson, asteroidMeshJson, craftMeshJson] = await Promise.all([
+        fetchJson<any>(`${GCS_WEBSITE_BASE}/catalogues/index.json`),
+        fetchJson<any>(`${GCS_MESHES_BASE}/planets/manifest.json`).catch(() => ({ items: [] })),
+        fetchJson<any>(`${GCS_MESHES_BASE}/asteroids/manifest.json`).catch(() => ({ items: [] })),
+        fetchJson<any>(`${GCS_MESHES_BASE}/spacecraft/manifest.json`).catch(() => ({ items: [] })),
+      ])
+
+      const revision: string = indexJson.revision || ''
+      dataUpdatedAt.value = indexJson.data_updated_through || indexJson.generated_at || null
+
+      const [planetsJson, objectsJson] = await Promise.all([
+        revision
+          ? fetchJson<any>(`${GCS_WEBSITE_BASE}/catalogues/releases/${revision}/planets.json`).catch(
+              () => ({ planets: indexJson.planets || [] })
+            )
+          : Promise.resolve({ planets: indexJson.planets || [] }),
+        revision
+          ? fetchJson<any>(`${GCS_WEBSITE_BASE}/catalogues/releases/${revision}/objects.json`).catch(
+              () => ({ objects: indexJson.objects || [] })
+            )
+          : Promise.resolve({ objects: indexJson.objects || [] }),
+      ])
+
+      // Build plate lookup maps
+      const planetPlates = new Map<string, { url: string; hasRings: boolean; isStar: boolean }>()
+      const planetBase = String(planetMeshJson.base_url || `${GCS_MESHES_BASE}/planets`).replace(/\/$/, '')
+      for (const item of planetMeshJson.items || []) {
+        if (item.slug && item.plate) {
+          planetPlates.set(String(item.slug), {
+            url: `${planetBase}/${item.plate}`,
+            hasRings: Boolean(item.has_rings),
+            isStar: Boolean(item.is_star),
+          })
+        }
+      }
+
+      const asteroidPlates = new Map<number, string>()
+      const asteroidBase = String(asteroidMeshJson.base_url || `${GCS_MESHES_BASE}/asteroids`).replace(/\/$/, '')
+      for (const item of asteroidMeshJson.items || []) {
+        if (item.spkid != null && item.plate) {
+          asteroidPlates.set(Number(item.spkid), `${asteroidBase}/${item.plate}`)
+        }
+      }
+
+      const craftPlates = new Map<string, string>()
+      const craftBase = String(craftMeshJson.base_url || `${GCS_MESHES_BASE}/spacecraft`).replace(/\/$/, '')
+      for (const item of craftMeshJson.items || []) {
+        if (item.slug && item.plate) {
+          craftPlates.set(String(item.slug), `${craftBase}/${item.plate}`)
+        }
+      }
+
+      // Parse books from index.json
+      const parsedBooks: CosmicBook[] = (indexJson.books || []).map((b: any) => ({
+        slug: String(b.slug),
+        title: String(b.title),
+        author: String(b.author || 'Unknown'),
+        pubYear: b.pub_year != null ? Number(b.pub_year) : null,
+        totalMentions: b.total_body_mentions != null ? Number(b.total_body_mentions) : null,
+        primaryBodySlug: b.primary_body_slug || null,
+        primaryBodyName: b.primary_body_name || null,
+        source: String(b.source || 'HathiTrust EF v2.5'),
+        hathitrustUrl: b.hathitrust_url || null,
+        bodies: Array.isArray(b.bodies) ? b.bodies : [],
+      }))
+
+      const booksByBodySlug = new Map<string, CosmicBook[]>()
+      for (const book of parsedBooks) {
+        for (const refBody of book.bodies) {
+          if (!refBody.slug) continue
+          const arr = booksByBodySlug.get(refBody.slug) || []
+          arr.push(book)
+          booksByBodySlug.set(refBody.slug, arr)
+        }
+      }
+
+      // Build CosmicBody entries for all 759 Solar System worlds
+      const allBodies: CosmicBody[] = []
+      const mapBySlug = new Map<string, CosmicBody>()
+
+      const rawPlanets: any[] = planetsJson.planets || indexJson.planets || []
+      for (const p of rawPlanets) {
+        const slug = String(p.slug)
+        const pMesh = planetPlates.get(slug)
+        const aPlate = p.jpl_spk_id != null ? asteroidPlates.get(Number(p.jpl_spk_id)) : null
+        const plateUrl = pMesh?.url || aPlate || null
+        const bodyBooks = booksByBodySlug.get(slug) || []
+
+        const body: CosmicBody = {
+          slug,
+          kind: 'world',
+          name: String(p.name || slug),
+          altName: p.alt_name || null,
+          category: String(p.category || 'Small Body'),
+          worldType: String(p.world_type || '-'),
+          primaryBody: p.primary_body || null,
+          primarySlug: p.primary_slug || null,
+          radiusKm: p.radius_km != null ? Number(p.radius_km) : null,
+          massKg: p.mass_kg != null ? Number(p.mass_kg) : null,
+          semiMajorAxisAu: p.semi_major_axis_au != null ? Number(p.semi_major_axis_au) : null,
+          semiMajorAxisKm: p.semi_major_axis_km != null ? Number(p.semi_major_axis_km) : null,
+          eccentricity: p.eccentricity != null ? Number(p.eccentricity) : null,
+          inclinationDeg: p.inclination_deg != null ? Number(p.inclination_deg) : null,
+          orbPeriodDays: p.orb_period_days != null ? Number(p.orb_period_days) : null,
+          rotPeriodDays: p.rot_period_days != null ? Number(p.rot_period_days) : null,
+          spkid: p.jpl_spk_id != null ? Number(p.jpl_spk_id) : null,
+          hasRings: pMesh?.hasRings || slug === 'saturn' || slug === 'uranus',
+          isStar: pMesh?.isStar || slug === 'sun',
+          inGcat: Boolean(p.in_gcat),
+          inDamit: Boolean(p.in_damit),
+          plateUrl,
+          landerCount: Number(p.lander_count || 0),
+          deepSpaceCount: Number(p.deep_space_count || 0),
+          bookCount: Number(p.book_count || bodyBooks.length),
+          moons: Array.isArray(p.moons) ? p.moons : [],
+          landers: Array.isArray(p.landers) ? p.landers : [],
+          books: bodyBooks,
+          metaLine: formatMetaLine(p),
+          compendiumPath: `/planets/${slug}.html`,
+        }
+        allBodies.push(body)
+        mapBySlug.set(slug, body)
+      }
+
+      // Build CosmicBody entries for landmark spacecraft from objects.json
+      const rawObjects: any[] = objectsJson.objects || indexJson.objects || []
+      for (const o of rawObjects) {
+        const slug = String(o.slug)
+        const craftSlug = mapBySlug.has(slug) ? `craft-${slug}` : slug
+        const targetSlug = inferCraftTargetSlug(String(o.name || ''), o.pl_name || null, o.primary_body || null)
+        const targetWorld = mapBySlug.get(targetSlug)
+        const cPlate = craftPlates.get(slug) || null
+
+        const parts = [
+          o.launch_date ? `LAUNCH ${String(o.launch_date).slice(0, 10)}` : null,
+          o.orbit_regime_label || o.status_label || 'SPACECRAFT',
+          o.owner_name || o.state || null,
+        ].filter(Boolean)
+
+        const craftBody: CosmicBody = {
+          slug: craftSlug,
+          kind: 'spacecraft',
+          name: String(o.pl_name || o.name || slug),
+          altName: o.name && o.pl_name && o.name !== o.pl_name ? String(o.name) : null,
+          category: 'Spacecraft',
+          worldType: 'SC',
+          primaryBody: targetWorld?.name || o.primary_body || 'Earth',
+          primarySlug: targetWorld?.slug || 'earth',
+          radiusKm: null,
+          massKg: o.mass_kg != null ? Number(o.mass_kg) : null,
+          semiMajorAxisAu: targetWorld?.semiMajorAxisAu ?? 1.0,
+          semiMajorAxisKm: null,
+          eccentricity: null,
+          inclinationDeg: o.inclination_deg != null ? Number(o.inclination_deg) : null,
+          orbPeriodDays: null,
+          rotPeriodDays: null,
+          spkid: null,
+          hasRings: false,
+          isStar: false,
+          inGcat: true,
+          inDamit: false,
+          plateUrl: cPlate,
+          landerCount: 0,
+          deepSpaceCount: 0,
+          bookCount: 0,
+          moons: [],
+          landers: [],
+          books: [],
+          metaLine: parts.join(' · ').toUpperCase(),
+          compendiumPath: `/objects/${slug}.html`,
+          launchDate: o.launch_date || null,
+          vehicleName: o.vehicle_name || null,
+          siteName: o.site_name || null,
+          ownerName: o.owner_name || o.owner_code || null,
+          orbitRegimeLabel: o.orbit_regime_label || o.status_label || null,
+        }
+        allBodies.push(craftBody)
+        mapBySlug.set(craftSlug, craftBody)
+      }
+
+      // Synthesize unified HistoricEvent stream
+      const allEvents: HistoricEvent[] = []
+      const seenEventIds = new Set<string>()
+      const makeUniqueId = (base: string): string => {
+        let cand = slugToken(base) || 'event'
+        let n = 2
+        while (seenEventIds.has(cand)) {
+          cand = `${slugToken(base)}-${n}`
+          n++
+        }
+        seenEventIds.add(cand)
+        return cand
+      }
+
+      // 1. Landings, Touchdowns & Collisions/Impacts from all visited worlds (469 Landercat events)
+      for (const body of allBodies) {
+        if (body.kind !== 'world' || !body.landers.length) continue
+        for (const lander of body.landers) {
+          const parsed = parseDateToSortKey(lander.land_date || lander.launch_date)
+          if (!parsed) continue
+          const { kind, profile } = classifyLanderEvent(lander, body.slug)
+          const id = makeUniqueId(`${kind}-${body.slug}-${lander.name}-${parsed.date}`)
+          const actionVerb =
+            profile === 'atmo-plunge'
+              ? 'Atmospheric plunge into'
+              : kind === 'collision'
+                ? 'Impact on'
+                : profile === 'comet-bounce'
+                  ? 'Touchdown & bounce on'
+                  : 'Touchdown on'
+
+          const summaryParts = [
+            lander.comment || `${actionVerb} ${body.name}`,
+            lander.landing_site ? `Site: ${lander.landing_site}` : null,
+            lander.duration_days != null && lander.duration_days > 0
+              ? `Surface ops: ${Math.round(lander.duration_days).toLocaleString()} days`
+              : null,
+          ].filter(Boolean)
+
+          const craftMatchKey = slugToken(lander.name)
+          const craftPlate =
+            craftPlates.get(craftMatchKey) ||
+            (craftMatchKey.includes('philae') || craftMatchKey.includes('rosetta')
+              ? craftPlates.get('rosetta') || null
+              : null)
+
+          allEvents.push({
+            id,
+            kind,
+            date: parsed.date,
+            year: parsed.year,
+            sortKey: parsed.sortKey,
+            era: eraForYear(parsed.year),
+            title: `${lander.name} — ${actionVerb} ${body.name}`,
+            subtitle: `${lander.owner_name || lander.state || 'Spaceflight'} · ${lander.lander_type_label}`,
+            summary: summaryParts.join(' · '),
+            bodySlug: body.slug,
+            bodyName: body.name,
+            bodyCategory: body.category,
+            bodyPlateUrl: body.plateUrl,
+            craftPlateUrl: craftPlate,
+            hasRings: body.hasRings,
+            atmosphereColor: ATMOSPHERE_COLORS[body.slug] || null,
+            owner: lander.owner_name || lander.owner_code || lander.state || null,
+            site: lander.landing_site || null,
+            vehicle: null,
+            animationProfile: profile,
+            hasAnimation: true,
+            featured: true,
+            compendiumPath: body.compendiumPath,
+          })
+        }
+      }
+
+      // 2. Landmark Launches & Deep-Space Orbital Insertions from objects.json (300 spacecraft)
+      for (const o of rawObjects) {
+        const parsed = parseDateToSortKey(o.launch_date)
+        if (!parsed) continue
+        const slug = String(o.slug)
+        const craftName = String(o.pl_name || o.name || slug)
+        const targetSlug = inferCraftTargetSlug(String(o.name || ''), o.pl_name || null, o.primary_body || null)
+        const targetWorld = mapBySlug.get(targetSlug) || mapBySlug.get('earth')
+        const earthWorld = mapBySlug.get('earth')
+        const cPlate = craftPlates.get(slug) || null
+        const isDeepSpaceTarget = targetSlug !== 'earth' && targetWorld != null
+
+        // Launch event at Earth
+        const launchId = makeUniqueId(`launch-${slug}-${parsed.date}`)
+        const launchSummary = [
+          o.vehicle_name ? `Launched aboard ${o.vehicle_name}` : 'Orbital launch',
+          o.site_name ? `from ${o.site_name}` : null,
+          o.orbit_regime_label ? `→ ${o.orbit_regime_label}` : null,
+        ]
+          .filter(Boolean)
+          .join(' ')
+
+        allEvents.push({
+          id: launchId,
+          kind: 'launch',
+          date: parsed.date,
+          year: parsed.year,
+          sortKey: parsed.sortKey,
+          era: eraForYear(parsed.year),
+          title: `${craftName} Launch`,
+          subtitle: `${o.owner_name || o.state || 'Spaceflight'}${o.vehicle_name ? ` · ${o.vehicle_name}` : ''}`,
+          summary: launchSummary,
+          bodySlug: isDeepSpaceTarget ? targetWorld!.slug : 'earth',
+          bodyName: isDeepSpaceTarget ? targetWorld!.name : 'Earth',
+          bodyCategory: isDeepSpaceTarget ? targetWorld!.category : 'Planet',
+          bodyPlateUrl: earthWorld?.plateUrl || null,
+          craftPlateUrl: cPlate,
+          hasRings: false,
+          atmosphereColor: ATMOSPHERE_COLORS.earth,
+          owner: o.owner_name || o.state || null,
+          site: o.site_name || null,
+          vehicle: o.vehicle_name || null,
+          animationProfile: 'orbital-launch',
+          hasAnimation: Boolean(o.is_landmark || cPlate || isDeepSpaceTarget),
+          featured: Boolean(o.is_landmark && (cPlate || isDeepSpaceTarget)),
+          compendiumPath: `/objects/${slug}.html`,
+        })
+
+        // If the spacecraft targets a non-Earth world (Mars, Saturn, Jupiter, Luna, 67P, Bennu, etc.),
+        // also synthesize an Orbital Insertion / Encounter event at the target world!
+        if (isDeepSpaceTarget && (o.status === 'DSO' || o.is_landmark || cPlate)) {
+          const insId = makeUniqueId(`insertion-${targetWorld!.slug}-${slug}-${parsed.date}`)
+          allEvents.push({
+            id: insId,
+            kind: 'insertion',
+            date: parsed.date,
+            year: parsed.year,
+            sortKey: parsed.sortKey + 1,
+            era: eraForYear(parsed.year),
+            title: `${craftName} — ${targetWorld!.name} Mission`,
+            subtitle: `${o.owner_name || o.state || 'Deep Space'} · ${o.orbit_regime_label || 'Deep Space'}`,
+            summary: `${craftName} deep-space trajectory to ${targetWorld!.name}${o.vehicle_name ? ` (launched on ${o.vehicle_name})` : ''}.`,
+            bodySlug: targetWorld!.slug,
+            bodyName: targetWorld!.name,
+            bodyCategory: targetWorld!.category,
+            bodyPlateUrl: targetWorld!.plateUrl,
+            craftPlateUrl: cPlate,
+            hasRings: targetWorld!.hasRings,
+            atmosphereColor: ATMOSPHERE_COLORS[targetWorld!.slug] || null,
+            owner: o.owner_name || o.state || null,
+            site: null,
+            vehicle: o.vehicle_name || null,
+            animationProfile: 'orbit-capture',
+            hasAnimation: true,
+            featured: Boolean(o.is_landmark || cPlate),
+            compendiumPath: `/objects/${slug}.html`,
+          })
+        }
+      }
+
+      // 3. Sci-Fi Book Publishing Milestones (521 novels from HathiTrust EF v2.5 + Modern SF)
+      for (const book of parsedBooks) {
+        if (book.pubYear == null) continue
+        const targetSlug = book.primaryBodySlug || book.bodies[0]?.slug || 'mars'
+        const targetWorld = mapBySlug.get(targetSlug) || mapBySlug.get('mars')
+        const id = makeUniqueId(`book-${book.slug}-${book.pubYear}`)
+        const bodyNames = book.bodies
+          .slice(0, 4)
+          .map((b) => b.name)
+          .join(', ')
+        const mentionNote =
+          book.totalMentions != null
+            ? `${book.totalMentions.toLocaleString()} measured Solar System references (${book.source})`
+            : `Modern SF landmark (${book.source})`
+
+        allEvents.push({
+          id,
+          kind: 'book',
+          date: String(book.pubYear),
+          year: book.pubYear,
+          sortKey: book.pubYear * 10000 + 615,
+          era: eraForYear(book.pubYear),
+          title: book.title,
+          subtitle: `${book.author} · Published ${book.pubYear}`,
+          summary: `${mentionNote}${bodyNames ? ` · Worlds: ${bodyNames}` : ''}`,
+          bodySlug: targetWorld?.slug || targetSlug,
+          bodyName: targetWorld?.name || book.primaryBodyName || 'Solar System',
+          bodyCategory: targetWorld?.category || 'Planet',
+          bodyPlateUrl: targetWorld?.plateUrl || null,
+          craftPlateUrl: null,
+          hasRings: Boolean(targetWorld?.hasRings),
+          atmosphereColor: targetWorld ? ATMOSPHERE_COLORS[targetWorld.slug] || null : null,
+          owner: book.author,
+          site: null,
+          vehicle: null,
+          animationProfile: 'orbit-capture',
+          hasAnimation: false,
+          featured: (book.totalMentions ?? 0) >= 80,
+          compendiumPath: `/books/${book.slug}.html`,
+          hathitrustUrl: book.hathitrustUrl,
+          mentionCount: book.totalMentions,
+          author: book.author,
+          relatedBodies: book.bodies.slice(0, 6).map((b) => ({
+            slug: b.slug,
+            name: b.name,
+            mentionCount: b.mention_count,
+            relationship: b.relationship,
+          })),
+        })
+      }
+
+      // Sort reverse-chronological by default (newest first)
+      allEvents.sort((a, b) => b.sortKey - a.sortKey || a.title.localeCompare(b.title))
+
+      const evMap = new Map<string, HistoricEvent>()
+      for (const ev of allEvents) evMap.set(ev.id, ev)
+
+      bodies.value = allBodies
+      bodyBySlug.value = mapBySlug
+      books.value = parsedBooks
+      events.value = allEvents
+      eventById.value = evMap
+      loaded.value = true
+    } catch (e: any) {
+      error.value = e?.message || 'Failed to load cosmic catalog data'
+      inflightPromise = null
+    } finally {
+      loading.value = false
+    }
+  })()
+
+  return inflightPromise
+}
+
+export function useCosmicData() {
+  return {
+    loading,
+    loaded,
+    error,
+    bodies,
+    bodyBySlug,
+    events,
+    eventById,
+    books,
+    dataUpdatedAt,
+    loadAllCosmicData,
+  }
+}

@@ -1,0 +1,882 @@
+<script setup lang="ts">
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import EventStageCanvas from '../components/EventStageCanvas.vue'
+import {
+  useCosmicData,
+  type EventKind,
+  type HistoricEvent,
+} from '../composables/useCosmicData'
+
+const route = useRoute()
+const router = useRouter()
+const { loading, error, events, bodyBySlug, loadAllCosmicData } = useCosmicData()
+
+const ERAS = ['2020s', '2010s', '2000s', '1990s', '1980s', '1970s', '1960s', '1950s', 'Pre-1950']
+
+const kindFilter = ref<'all' | EventKind>('all')
+const animatedOnly = ref(false)
+const newestFirst = ref(true)
+const searchQuery = ref('')
+const bodyFilterSlug = ref<string | null>(null)
+const visibleCount = ref(28)
+
+const feedScrollRef = ref<HTMLElement | null>(null)
+const sentinelRef = ref<HTMLElement | null>(null)
+let sentinelObserver: IntersectionObserver | null = null
+
+const kindLabels: Record<EventKind, string> = {
+  landing: 'Landing',
+  collision: 'Collision / Impact',
+  insertion: 'Orbital Mission',
+  launch: 'Launch',
+  book: 'Sci-Fi Book',
+}
+
+const activeBodyFilter = computed(() => {
+  if (!bodyFilterSlug.value) return null
+  return bodyBySlug.value.get(bodyFilterSlug.value) || null
+})
+
+const filteredEvents = computed<HistoricEvent[]>(() => {
+  const q = searchQuery.value.trim().toLowerCase()
+  const bf = bodyFilterSlug.value
+  let out = events.value.filter((ev) => {
+    if (kindFilter.value !== 'all' && ev.kind !== kindFilter.value) return false
+    if (animatedOnly.value && !ev.hasAnimation) return false
+    if (bf) {
+      const matchesDirect = ev.bodySlug === bf
+      const matchesBook = Boolean(ev.relatedBodies?.some((b) => b.slug === bf))
+      if (!matchesDirect && !matchesBook) return false
+    }
+    if (q) {
+      const hay = `${ev.title} ${ev.subtitle} ${ev.summary} ${ev.bodyName} ${ev.owner || ''} ${ev.date}`.toLowerCase()
+      if (!hay.includes(q)) return false
+    }
+    return true
+  })
+
+  if (!newestFirst.value) {
+    out = [...out].reverse()
+  }
+  return out
+})
+
+const visibleEvents = computed(() => filteredEvents.value.slice(0, visibleCount.value))
+
+const eraCounts = computed(() => {
+  const map = new Map<string, number>()
+  for (const ev of filteredEvents.value) {
+    map.set(ev.era, (map.get(ev.era) || 0) + 1)
+  }
+  return map
+})
+
+const displayEras = computed(() => (newestFirst.value ? ERAS : [...ERAS].reverse()))
+
+function showYearDivider(idx: number): boolean {
+  if (idx === 0) return true
+  return visibleEvents.value[idx].year !== visibleEvents.value[idx - 1].year
+}
+
+function loadMore() {
+  if (visibleCount.value < filteredEvents.value.length) {
+    visibleCount.value = Math.min(filteredEvents.value.length, visibleCount.value + 30)
+  }
+}
+
+async function jumpToEra(era: string) {
+  const targetIdx = filteredEvents.value.findIndex((ev) => ev.era === era)
+  if (targetIdx < 0) return
+  if (targetIdx + 12 > visibleCount.value) {
+    visibleCount.value = Math.min(filteredEvents.value.length, targetIdx + 24)
+  }
+  await nextTick()
+  const el = feedScrollRef.value?.querySelector(`[data-era="${era}"]`)
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
+
+function openEventInExplorer(ev: HistoricEvent) {
+  router.push({ name: 'cosmos', query: { event: ev.id } })
+}
+
+function travelToWorld(slug: string) {
+  router.push({ name: 'cosmos', query: { body: slug } })
+}
+
+function setWorldFilter(slug: string | null) {
+  bodyFilterSlug.value = slug
+  router.replace({ query: slug ? { body: slug } : {} })
+}
+
+function compendiumLink(path: string): string {
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('compendium.space')) {
+    return path
+  }
+  return `https://compendium.space${path}`
+}
+
+watch([kindFilter, animatedOnly, newestFirst, searchQuery, bodyFilterSlug], () => {
+  visibleCount.value = 28
+  feedScrollRef.value?.scrollTo({ top: 0 })
+})
+
+watch(
+  () => route.query.body,
+  (val) => {
+    bodyFilterSlug.value = typeof val === 'string' && val ? val : null
+  },
+  { immediate: true }
+)
+
+onMounted(async () => {
+  await loadAllCosmicData()
+  if (sentinelRef.value && typeof IntersectionObserver !== 'undefined') {
+    sentinelObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) loadMore()
+      },
+      { root: feedScrollRef.value, rootMargin: '420px' }
+    )
+    sentinelObserver.observe(sentinelRef.value)
+  }
+})
+
+onUnmounted(() => {
+  sentinelObserver?.disconnect()
+})
+</script>
+
+<template>
+  <div class="timeline-view" data-testid="timeline-view">
+    <!-- Sticky Header & Filter Controls -->
+    <header class="timeline-header">
+      <div class="header-top">
+        <div>
+          <div class="eyebrow">SPACEFLIGHT &amp; SCIENCE FICTION CHRONICLE</div>
+          <h1 class="page-title">Historic Timeline</h1>
+        </div>
+        <div class="header-right">
+          <span class="count-readout">
+            {{ filteredEvents.length.toLocaleString() }} milestones
+          </span>
+          <button
+            type="button"
+            class="order-btn"
+            @click="newestFirst = !newestFirst"
+          >
+            {{ newestFirst ? 'Newest First ↓' : 'Oldest First ↑' }}
+          </button>
+          <button
+            type="button"
+            class="explorer-jump-btn"
+            @click="router.push({ name: 'cosmos' })"
+          >
+            Cosmic Explorer →
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-box">
+          <input
+            v-model="searchQuery"
+            type="text"
+            placeholder="Search Apollo, 67P, Tempel 1, Phobos, Clarke, Mars…"
+            class="timeline-search"
+            data-testid="timeline-search-input"
+          />
+          <button v-if="searchQuery" type="button" class="clear-btn" @click="searchQuery = ''">×</button>
+        </div>
+
+        <div class="filter-pills">
+          <button
+            v-for="pill in ([
+              ['all', 'All'],
+              ['landing', 'Landings'],
+              ['collision', 'Collisions & Impacts'],
+              ['insertion', 'Orbital Missions'],
+              ['launch', 'Launches'],
+              ['book', 'Sci-Fi Books'],
+            ] as const)"
+            :key="pill[0]"
+            type="button"
+            class="filter-pill"
+            :class="[`pill-${pill[0]}`, { active: kindFilter === pill[0] }]"
+            @click="kindFilter = pill[0]"
+          >
+            {{ pill[1] }}
+          </button>
+
+          <button
+            type="button"
+            class="filter-pill"
+            :class="{ active: animatedOnly }"
+            @click="animatedOnly = !animatedOnly"
+          >
+            ▶ Animated Only
+          </button>
+
+          <button
+            v-if="bodyFilterSlug"
+            type="button"
+            class="filter-pill world-active-pill"
+            @click="setWorldFilter(null)"
+          >
+            World: {{ activeBodyFilter?.name || bodyFilterSlug }} ×
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Feed + Sticky Era Jump Rail -->
+    <div class="timeline-body">
+      <div ref="feedScrollRef" class="feed-scroll">
+        <div v-if="loading && !events.length" class="feed-status">
+          Loading spaceflight events, planetary landings, and sci-fi literature…
+        </div>
+        <div v-else-if="error" class="feed-status err">
+          {{ error }}
+        </div>
+        <div v-else-if="!visibleEvents.length" class="feed-status">
+          No matching milestones found. Try clearing a filter.
+        </div>
+
+        <div v-else class="feed-stream">
+          <template v-for="(ev, idx) in visibleEvents" :key="ev.id">
+            <div v-if="showYearDivider(idx)" class="year-divider" :data-era="ev.era">
+              <span class="year-badge">{{ ev.year }}</span>
+              <span class="era-label">{{ ev.era }}</span>
+              <span class="year-line" />
+            </div>
+
+            <article class="feed-card" :class="`card-${ev.kind}`" :data-era="ev.era">
+              <div class="card-rail">
+                <span class="rail-dot" :class="`dot-${ev.kind}`" />
+              </div>
+
+              <div class="card-content">
+                <div class="card-meta-row">
+                  <span class="kind-badge" :class="`badge-${ev.kind}`">{{ kindLabels[ev.kind] }}</span>
+                  <span class="event-date">{{ ev.date }}</span>
+
+                  <button
+                    type="button"
+                    class="world-link-chip"
+                    @click="travelToWorld(ev.bodySlug)"
+                  >
+                    <img
+                      v-if="ev.bodyPlateUrl"
+                      :src="ev.bodyPlateUrl"
+                      :alt="ev.bodyName"
+                      class="mini-plate"
+                      loading="lazy"
+                    />
+                    <span>{{ ev.bodyName }}</span>
+                  </button>
+                </div>
+
+                <h2 class="card-title">{{ ev.title }}</h2>
+                <div class="card-subtitle">{{ ev.subtitle }}</div>
+                <p class="card-summary">{{ ev.summary }}</p>
+
+                <!-- Embedded Live 60fps Historic Event Animation -->
+                <div v-if="ev.hasAnimation" class="card-stage-wrap">
+                  <EventStageCanvas
+                    :event="ev"
+                    :compact="true"
+                    :autoplay="true"
+                    @watch-in-explorer="openEventInExplorer"
+                  />
+                </div>
+
+                <!-- Sci-Fi Book Referenced Solar System Worlds -->
+                <div v-if="ev.kind === 'book' && ev.relatedBodies?.length" class="book-worlds">
+                  <span class="book-worlds-label">TRAVEL TO WORLDS IN THIS BOOK:</span>
+                  <button
+                    v-for="wb in ev.relatedBodies"
+                    :key="wb.slug"
+                    type="button"
+                    class="book-world-chip"
+                    @click="travelToWorld(wb.slug)"
+                  >
+                    <span>{{ wb.name }}</span>
+                    <span v-if="wb.mentionCount != null" class="mention-count">
+                      {{ wb.mentionCount }}×
+                    </span>
+                  </button>
+                </div>
+
+                <div class="card-actions">
+                  <button
+                    v-if="ev.hasAnimation"
+                    type="button"
+                    class="card-btn primary"
+                    @click="openEventInExplorer(ev)"
+                  >
+                    ▶ Watch Event in Explorer
+                  </button>
+                  <button
+                    type="button"
+                    class="card-btn"
+                    @click="travelToWorld(ev.bodySlug)"
+                  >
+                    Travel to {{ ev.bodyName }} →
+                  </button>
+                  <button
+                    type="button"
+                    class="card-btn ghost"
+                    @click="setWorldFilter(ev.bodySlug)"
+                  >
+                    Filter {{ ev.bodyName }}
+                  </button>
+                  <a
+                    :href="compendiumLink(ev.compendiumPath)"
+                    target="_blank"
+                    rel="noopener"
+                    class="card-btn ghost ext-link"
+                  >
+                    Dossier ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          </template>
+
+          <div ref="sentinelRef" class="feed-sentinel">
+            <button
+              v-if="visibleCount < filteredEvents.length"
+              type="button"
+              class="load-more-btn"
+              @click="loadMore"
+            >
+              Load more ({{ (filteredEvents.length - visibleCount).toLocaleString() }} remaining)
+            </button>
+            <span v-else class="end-note">
+              End of chronicle · {{ filteredEvents.length.toLocaleString() }} milestones shown
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Era Jump Rail -->
+      <nav class="era-rail" aria-label="Jump to decade">
+        <div class="era-rail-title">ERA</div>
+        <button
+          v-for="era in displayEras"
+          :key="era"
+          type="button"
+          class="era-btn"
+          :disabled="!eraCounts.get(era)"
+          @click="jumpToEra(era)"
+        >
+          <span>{{ era }}</span>
+          <span class="era-count">{{ eraCounts.get(era) || 0 }}</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.timeline-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: radial-gradient(circle at 85% 5%, rgba(14, 165, 233, 0.08), transparent 40%), #03050b;
+  color: #e2e8f0;
+  overflow: hidden;
+}
+
+.timeline-header {
+  padding: 14px 22px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(5, 8, 18, 0.92);
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: #38bdf8;
+}
+
+.page-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-top: 2px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.count-readout {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.order-btn,
+.explorer-jump-btn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.8);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.explorer-jump-btn {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(14, 165, 233, 0.18);
+  color: #7dd3fc;
+}
+
+.explorer-jump-btn:hover {
+  background: rgba(14, 165, 233, 0.3);
+}
+
+.controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.search-box {
+  position: relative;
+  width: min(320px, 100%);
+}
+
+.timeline-search {
+  width: 100%;
+  padding: 7px 28px 7px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(10, 15, 28, 0.9);
+  color: #f8fafc;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.timeline-search:focus {
+  border-color: #38bdf8;
+}
+
+.clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.65);
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.filter-pill:hover {
+  color: #f1f5f9;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+.filter-pill.active {
+  background: rgba(14, 165, 233, 0.22);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #e0f2fe;
+}
+
+.world-active-pill {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(16, 185, 129, 0.18);
+  color: #a7f3d0;
+}
+
+.timeline-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.feed-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px 60px;
+}
+
+.feed-status {
+  max-width: 720px;
+  margin: 48px auto;
+  text-align: center;
+  font-family: var(--font-mono);
+  color: #94a3b8;
+}
+
+.feed-status.err {
+  color: #f87171;
+}
+
+.feed-stream {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.year-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.year-badge {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(14, 165, 233, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #7dd3fc;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.era-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.year-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(148, 163, 184, 0.25), transparent);
+}
+
+.feed-card {
+  display: flex;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(8, 12, 24, 0.82);
+  transition: border-color 0.15s ease;
+}
+
+.feed-card:hover {
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.card-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.rail-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-landing { background: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.6); }
+.dot-collision { background: #f97316; box-shadow: 0 0 10px rgba(249, 115, 22, 0.6); }
+.dot-insertion { background: #a78bfa; box-shadow: 0 0 10px rgba(167, 139, 250, 0.6); }
+.dot-launch { background: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.6); }
+.dot-book { background: #f472b6; box-shadow: 0 0 10px rgba(244, 114, 182, 0.55); }
+
+.card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kind-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badge-landing { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+.badge-collision { background: rgba(249, 115, 22, 0.18); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.4); }
+.badge-insertion { background: rgba(139, 92, 246, 0.18); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.35); }
+.badge-launch { background: rgba(14, 165, 233, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+.badge-book { background: rgba(236, 72, 153, 0.16); color: #f9a8d4; border: 1px solid rgba(244, 114, 182, 0.35); }
+
+.event-date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.world-link-chip {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.75);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.world-link-chip:hover {
+  border-color: #38bdf8;
+  color: #7dd3fc;
+}
+
+.mini-plate {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.card-title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-top: 7px;
+}
+
+.card-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.card-summary {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  margin-top: 8px;
+}
+
+.card-stage-wrap {
+  margin-top: 12px;
+}
+
+.book-worlds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.book-worlds-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: #64748b;
+  margin-right: 4px;
+}
+
+.book-world-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(244, 114, 182, 0.3);
+  background: rgba(236, 72, 153, 0.1);
+  color: #fbcfe8;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.book-world-chip:hover {
+  border-color: #f472b6;
+  background: rgba(236, 72, 153, 0.22);
+}
+
+.mention-count {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  opacity: 0.78;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.card-btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.8);
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.card-btn:hover {
+  border-color: #38bdf8;
+  color: #f0f9ff;
+}
+
+.card-btn.primary {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(14, 165, 233, 0.18);
+  color: #7dd3fc;
+}
+
+.card-btn.ghost {
+  background: transparent;
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #94a3b8;
+}
+
+.feed-sentinel {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.load-more-btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(14, 165, 233, 0.14);
+  color: #7dd3fc;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.end-note {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #64748b;
+}
+
+/* Sticky Era Rail */
+.era-rail {
+  width: 112px;
+  flex-shrink: 0;
+  border-left: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(5, 8, 18, 0.65);
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+}
+
+.era-rail-title {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: #64748b;
+  padding: 0 6px 6px;
+}
+
+.era-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+}
+
+.era-btn:hover:not(:disabled) {
+  background: rgba(14, 165, 233, 0.16);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #f0f9ff;
+}
+
+.era-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.era-count {
+  font-size: 0.58rem;
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .era-rail {
+    display: none;
+  }
+
+  .feed-scroll {
+    padding: 14px 12px 48px;
+  }
+
+  .timeline-header {
+    padding: 12px 14px;
+  }
+}
+</style>

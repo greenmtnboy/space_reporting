@@ -1,4 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import CosmosView from '../views/CosmosView.vue'
+import TimelineView from '../views/TimelineView.vue'
 import RocketsView from '../views/RocketsView.vue'
 import SatellitesView from '../views/SatellitesView.vue'
 import EnginesView from '../views/EnginesView.vue'
@@ -10,30 +12,40 @@ const router = createRouter({
   routes: [
     {
       path: '/',
+      name: 'cosmos',
+      component: CosmosView,
+    },
+    {
+      path: '/timeline',
+      name: 'timeline',
+      component: TimelineView,
+    },
+    {
+      path: '/rockets',
       name: 'rockets',
-      component: RocketsView
+      component: RocketsView,
     },
     {
       path: '/satellites',
       name: 'satellites',
-      component: SatellitesView
+      component: SatellitesView,
     },
     {
       path: '/engines',
       name: 'engines',
-      component: EnginesView
+      component: EnginesView,
     },
     {
       path: '/chat',
       name: 'chat',
-      component: ChatView
+      component: ChatView,
     },
     {
       path: '/info',
       name: 'info',
-      component: InfoView
-    }
-  ]
+      component: InfoView,
+    },
+  ],
 })
 
 export default router
