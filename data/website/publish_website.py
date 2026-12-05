@@ -44,7 +44,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
-from celestial_feeds import collect_planets_and_small_bodies
+from celestial_feeds import collect_literary_references, collect_planets_and_small_bodies
 
 BUCKET = "trilogy_public_models"
 PUBLIC_HOST = "https://storage.googleapis.com"
@@ -76,6 +76,8 @@ PARQUET_FILES = (
     "small_bodies.parquet",
     "damit_models.parquet",
     "celestial_bodies.parquet",
+    "literary_books.parquet",
+    "literary_body_references.parquet",
 )
 
 PARQUET_DESCRIPTIONS = {
@@ -94,6 +96,8 @@ PARQUET_DESCRIPTIONS = {
     "small_bodies.parquet": "NASA JPL Small-Body Database (~1.59M catalogued asteroids, TNOs, dwarf planets, and comets with orbital & physical data).",
     "damit_models.parquet": "DAMIT 3D asteroid shape inversions (spin poles, triaxial axis ratios, convex/non-convex flags, and literature references joined to JPL SPK-IDs).",
     "celestial_bodies.parquet": "Unified consumer-facing Solar System Bodies catalog merging GCAT Worlds, NASA JPL SBDB (~1.6M bodies), DAMIT 3D shape models, and planetary mission counts.",
+    "literary_books.parquet": "Curated Science Fiction novels analyzed via HathiTrust Extracted Features v2.5 (CC BY 4.0) plus modern post-2010 SF landmarks referencing Solar System bodies.",
+    "literary_body_references.parquet": "Cross-reference index linking Science Fiction novels to canonical Solar System bodies (`celestial_bodies.body_id`) with disambiguated mention counts and page spreads.",
 }
 
 ORBIT_REGIME_LABELS = {
@@ -614,6 +618,8 @@ def connect_and_register(sources: dict[str, tuple[int, int]]):
         "small_bodies": "small_bodies.parquet",
         "damit_models": "damit_models.parquet",
         "celestial_bodies": "celestial_bodies.parquet",
+        "literary_books": "literary_books.parquet",
+        "literary_body_references": "literary_body_references.parquet",
     }
     for view, fname in views.items():
         gen, _ = sources[fname]
@@ -651,6 +657,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         "small_bodies.parquet": "small_bodies",
         "damit_models.parquet": "damit_models",
         "celestial_bodies.parquet": "celestial_bodies",
+        "literary_books.parquet": "literary_books",
+        "literary_body_references.parquet": "literary_body_references",
     }
     latest_data_update = started
     for fname in PARQUET_FILES:
@@ -665,6 +673,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
             if v == "damit_models"
             else "celestial_updated_through"
             if v == "celestial_bodies"
+            else "literary_updated_through"
+            if v in ("literary_books", "literary_body_references")
             else "data_updated_through"
         )
         row_count, updated_str = con.execute(
@@ -1812,6 +1822,9 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         con, slugify, org_meta, org_slug_by_code, object_stats
     )
 
+    log("aggregating science fiction literary references ...")
+    books, book_stats = collect_literary_references(con, slugify, planets)
+
     featured_planets = [
         {
             "slug": p["slug"],
@@ -1870,6 +1883,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
             "total_comets": small_bodies_summary["comets"],
             "neo_count": small_bodies_summary["neos"],
             "pha_count": small_bodies_summary["phas"],
+            "literary_books": book_stats["total_books"],
+            "literary_references": book_stats["total_references"],
         },
         "launches_by_year": launches_by_year,
         "orbit_breakdown": orbit_breakdown,
@@ -1960,6 +1975,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         "object_stats": object_stats,
         "planets": planets,
         "small_bodies": small_bodies_summary,
+        "books": books,
+        "book_stats": book_stats,
     }
     return homepage, catalogues
 
@@ -1979,6 +1996,7 @@ def build_catalogue_index(catalogues: dict, revision: str) -> dict:
             "objects": len(catalogues["objects"]),
             "planets": len(catalogues["planets"]),
             "small_bodies": catalogues["small_bodies"]["total"],
+            "books": len(catalogues["books"]),
         },
         "rockets": [
             {
@@ -2101,10 +2119,13 @@ def build_catalogue_index(catalogues: dict, revision: str) -> dict:
                 "moon_count": p["moon_count"],
                 "lander_count": p["lander_count"],
                 "deep_space_count": p["deep_space_count"],
+                "book_count": p.get("book_count", 0),
             }
             for p in catalogues["planets"]
         ],
         "small_bodies": catalogues["small_bodies"],
+        "books": catalogues["books"],
+        "book_stats": catalogues["book_stats"],
     }
 
 
@@ -2132,6 +2153,7 @@ def validate(homepage: dict, catalogues: dict) -> None:
         ("sites", 50),
         ("objects", 200),
         ("planets", 80),
+        ("books", 200),
     ):
         rows = catalogues.get(section) or []
         check(len(rows) >= minimum, f"{section}: only {len(rows)} rows (expected >= {minimum})")

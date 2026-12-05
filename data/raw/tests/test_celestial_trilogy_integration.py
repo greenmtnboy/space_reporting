@@ -281,6 +281,39 @@ class TestCelestialTrilogyIntegration(unittest.TestCase):
         self.assertGreater(by_world.get("Mars", 0), 20)
         self.assertGreater(by_world.get("Venus", 0), 10)
 
+    def test_literary_references_and_celestial_join(self) -> None:
+        counts = run_preql(
+            """
+            import literary_references;
+            select book_count, total_mentions;
+            """
+        )
+        self.assertGreaterEqual(counts[0][0], 400)
+        self.assertGreaterEqual(counts[0][1], 10_000)
+
+        # Verify Phobos literary references join directly onto unified celestial_bodies!
+        phobos_books = run_preql(
+            """
+            import literary_references;
+            where body.name = 'Phobos' and relationship = 'featured'
+            select
+                title,
+                author,
+                pub_year,
+                mention_count,
+                body.category,
+                body.primary_body
+            order by mention_count desc
+            limit 10;
+            """
+        )
+        titles = {r[0] for r in phobos_books}
+        self.assertGreaterEqual(len(phobos_books), 5)
+        self.assertIn("Sands of Mars", titles)
+        for row in phobos_books:
+            self.assertEqual(row[4], "Moon")
+            self.assertEqual(row[5], "Mars")
+
 
 if __name__ == "__main__":
     unittest.main()

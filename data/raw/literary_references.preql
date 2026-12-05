@@ -1,0 +1,126 @@
+# Consumer-facing Science Fiction Literary References semantic model.
+#
+# Links curated science-fiction novels (analyzed via HathiTrust Extracted
+# Features v2.5 CC BY 4.0 page-level token & POS frequencies plus a transparent
+# post-2010 modern SF supplement) directly to canonical `celestial_bodies.body_id`
+# entities across the Solar System.
+
+import celestial_bodies as body;
+
+property <*>.literary_updated_through datetime;
+property <*>.literary_refs_updated_through datetime;
+
+root datasource literary_update_info (
+    literary_update_date: literary_updated_through
+)
+file `ingest_literary_update_date.py`
+;
+
+root datasource literary_refs_update_info (
+    literary_update_date: literary_refs_updated_through
+)
+file `ingest_literary_update_date.py`
+;
+
+key book_id string; # Canonical book identifier (e.g. 'ht:mdp.39015002701798' or 'modern:the-martian-weir')
+property book_id.htid string; # HathiTrust Volume ID when backed by HTRC Extracted Features v2.5
+property book_id.title string; # Book title
+property book_id.author string; # Author display name ('First Last')
+property book_id.author_sort string; # Author sort name ('Last, First')
+property book_id.pub_year int; # Publication year
+property book_id.page_count int; # Total page count in HathiTrust volume
+property book_id.space_page_ratio float; # Fraction of pages containing astronomical / spaceflight context
+property book_id.referenced_body_count int; # Distinct Solar System bodies confidently referenced
+property book_id.total_body_mentions int; # Total confident Solar System body mentions in text (HathiTrust EF v2.5)
+property book_id.book_source string; # Source corpus ('HathiTrust EF v2.5' or 'Modern SF Supplement')
+property book_id.hathitrust_url string; # HathiTrust Digital Library catalog URL
+
+key body_id string; # Canonical Solar System body_id matching celestial_bodies.body_id
+property <book_id, body_id>.body_name string; # Canonical body name (e.g. 'Phobos', 'Mars', 'Europa', 'Ceres')
+property <book_id, body_id>.body_category string; # Body classification ('Planet', 'Moon', 'Asteroid', 'Comet', 'Dwarf Planet / Major World')
+property <book_id, body_id>.relationship string; # Reference strength ('featured' or 'mentioned')
+property <book_id, body_id>.mention_count int; # Disambiguated proper-noun mention count (null for non-EF bibliographic entries)
+property <book_id, body_id>.ref_page_count int; # Distinct pages mentioning the body
+property <book_id, body_id>.parent_cue_pages int; # Pages co-occurring with parent/sibling astronomical cues
+property <book_id, body_id>.confidence float; # Disambiguation confidence score (0.0 - 1.0)
+property <book_id, body_id>.in_title bool; # True when the body name appears in the book title
+property <book_id, body_id>.ref_source string; # Reference provenance ('HathiTrust EF v2.5' or 'Modern SF Supplement')
+
+metric book_count <- count(book_id);
+metric reference_count <- count(body_id);
+metric total_mentions <- sum(mention_count);
+
+# Join literary references directly onto the unified Solar System bodies model
+merge body_id into ?body.body_id;
+
+root datasource literary_books_raw (
+    book_id: book_id,
+    htid: ?htid,
+    title: title,
+    author: author,
+    author_sort: author_sort,
+    pub_year: ?pub_year,
+    page_count: ?page_count,
+    space_page_ratio: ?space_page_ratio,
+    referenced_body_count: referenced_body_count,
+    total_body_mentions: ?total_body_mentions,
+    source: book_source,
+    hathitrust_url: ?hathitrust_url
+)
+grain (book_id)
+file `ingest_literary_books.py`
+;
+
+datasource literary_books (
+    book_id,
+    ?htid,
+    title,
+    author,
+    author_sort,
+    ?pub_year,
+    ?page_count,
+    ?space_page_ratio,
+    referenced_body_count,
+    ?total_body_mentions,
+    book_source,
+    ?hathitrust_url,
+    ~literary_updated_through
+)
+grain (book_id)
+file `https://storage.googleapis.com/trilogy_public_models/duckdb/launch_report/literary_books.parquet`:`gcs://trilogy_public_models/duckdb/launch_report/literary_books.parquet`
+freshness by literary_updated_through;
+
+root datasource literary_body_references_raw (
+    book_id: ~book_id,
+    body_id: ~body_id,
+    body_name: body_name,
+    body_category: body_category,
+    relationship: relationship,
+    mention_count: ?mention_count,
+    page_count: ?ref_page_count,
+    parent_cue_pages: parent_cue_pages,
+    confidence: confidence,
+    in_title: in_title,
+    source: ref_source
+)
+grain (book_id, body_id)
+file `ingest_literary_body_references.py`
+;
+
+datasource literary_body_references (
+    ~book_id,
+    ~body_id,
+    body_name,
+    body_category,
+    relationship,
+    ?mention_count,
+    ?ref_page_count,
+    parent_cue_pages,
+    confidence,
+    in_title,
+    ref_source,
+    literary_updated_through: ~literary_refs_updated_through
+)
+grain (book_id, body_id)
+file `https://storage.googleapis.com/trilogy_public_models/duckdb/launch_report/literary_body_references.parquet`:`gcs://trilogy_public_models/duckdb/launch_report/literary_body_references.parquet`
+freshness by literary_refs_updated_through;
