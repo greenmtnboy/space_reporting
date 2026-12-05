@@ -1,4 +1,4 @@
-import type { AnimationProfile, HistoricEvent } from '../composables/useCosmicData'
+import type { AnimationProfile, HistoricEvent, LaunchOrbitRegime } from '../composables/useCosmicData'
 
 export interface EventFrameState {
   phase: string
@@ -47,15 +47,30 @@ function easeInOutQuad(t: number): number {
   return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2
 }
 
-export function getEventFrameState(profile: AnimationProfile, progress: number): EventFrameState {
+export function getEventFrameState(
+  profile: AnimationProfile,
+  progress: number,
+  orbitRegime: LaunchOrbitRegime | null = null
+): EventFrameState {
   const t = clamp01(progress)
   switch (profile) {
     case 'orbital-launch': {
-      const secs = Math.round(t * 540)
+      const regime = orbitRegime || 'leo'
+      const cfg =
+        regime === 'deep-space'
+          ? { maxAlt: 18500, maxVel: 11.4, finalPhase: 'EARTH ESCAPE · HELIOCENTRIC', totalSec: 900, accent: '#a78bfa' }
+          : regime === 'lunar'
+            ? { maxAlt: 12400, maxVel: 10.9, finalPhase: 'TLI · TRANSLUNAR INJECTION', totalSec: 840, accent: '#7dd3fc' }
+            : regime === 'geo'
+              ? { maxAlt: 35786, maxVel: 10.2, finalPhase: 'GTO / GEO TRANSFER BURN', totalSec: 1620, accent: '#60a5fa' }
+              : regime === 'meo'
+                ? { maxAlt: 20200, maxVel: 8.9, finalPhase: 'MEO TRANSFER INSERTION', totalSec: 1200, accent: '#38bdf8' }
+                : { maxAlt: 420, maxVel: 7.7, finalPhase: 'SECO · LEO INSERTION', totalSec: 540, accent: '#38bdf8' }
+      const secs = Math.round(t * cfg.totalSec)
       const mm = String(Math.floor(secs / 60)).padStart(2, '0')
       const ss = String(secs % 60).padStart(2, '0')
-      const alt = Math.round(Math.pow(t, 1.35) * 240)
-      const vel = (0.1 + Math.pow(t, 1.15) * 7.7).toFixed(2)
+      const alt = Math.round(Math.pow(t, regime === 'leo' ? 1.35 : 2.1) * cfg.maxAlt)
+      const vel = (0.1 + Math.pow(t, 1.15) * cfg.maxVel).toFixed(2)
       const phase =
         t < 0.16
           ? 'LIFTOFF · IGNITION'
@@ -63,15 +78,17 @@ export function getEventFrameState(profile: AnimationProfile, progress: number):
             ? 'MAX-Q · GRAVITY TURN'
             : t < 0.56
               ? 'MECO · STAGE SEP'
-              : t < 0.86
-                ? 'SECOND STAGE BURN'
-                : 'SECO · ORBITAL INSERTION'
+              : t < 0.84
+                ? regime === 'deep-space' || regime === 'lunar'
+                  ? 'ESCAPE / TLI BURN'
+                  : 'SECOND STAGE BURN'
+                : cfg.finalPhase
       return {
         phase,
-        altitudeLabel: `ALT ${alt} KM`,
+        altitudeLabel: `ALT ${alt.toLocaleString()} KM`,
         velocityLabel: `VEL ${vel} KM/S`,
         missionClock: `T+${mm}:${ss}`,
-        accent: '#38bdf8',
+        accent: cfg.accent,
       }
     }
     case 'atmo-entry': {
@@ -402,7 +419,7 @@ export function renderEventFrame(
 ): EventFrameState {
   const t = clamp01(progress)
   const seed = hashStr(event.id)
-  const state = getEventFrameState(event.animationProfile, t)
+  const state = getEventFrameState(event.animationProfile, t, event.orbitRegime || null)
   const plate = getCachedPlate(event.bodyPlateUrl)
   const craftPlate = getCachedPlate(event.craftPlateUrl)
   const rocketPlate = getCachedPlate(event.rocketPlateUrl)
@@ -480,15 +497,46 @@ export function renderEventFrame(
     ctx.lineWidth = 1.5
     ctx.stroke()
 
-    // Gravity turn Bezier curve from pad to orbital insertion
+    // Orbit-regime-aware ascent Bezier curve (LEO hugs horizon; GTO/MEO climbs high;
+    // Lunar TLI aims toward miniature Moon; Deep Space breaks steeply into escape).
+    const regime = event.orbitRegime || 'leo'
     const p0x = w * 0.18
     const p0y = earthCy - Math.sqrt(Math.max(0, earthR * earthR - (p0x - earthCx) ** 2))
-    const p1x = w * 0.21
-    const p1y = h * 0.25
-    const p2x = w * 0.56
-    const p2y = h * 0.18
-    const p3x = w * 0.88
-    const p3y = h * 0.34
+    let p1x = w * 0.22
+    let p1y = h * 0.36
+    let p2x = w * 0.56
+    let p2y = h * 0.3
+    let p3x = w * 0.9
+    let p3y = h * 0.48
+    if (regime === 'meo') {
+      p1x = w * 0.22
+      p1y = h * 0.26
+      p2x = w * 0.55
+      p2y = h * 0.2
+      p3x = w * 0.9
+      p3y = h * 0.32
+    } else if (regime === 'geo') {
+      p1x = w * 0.2
+      p1y = h * 0.2
+      p2x = w * 0.52
+      p2y = h * 0.12
+      p3x = w * 0.91
+      p3y = h * 0.22
+    } else if (regime === 'lunar') {
+      p1x = w * 0.2
+      p1y = h * 0.24
+      p2x = w * 0.5
+      p2y = h * 0.16
+      p3x = w * 0.84
+      p3y = h * 0.2
+    } else if (regime === 'deep-space') {
+      p1x = w * 0.2
+      p1y = h * 0.22
+      p2x = w * 0.48
+      p2y = h * 0.14
+      p3x = w * 0.94
+      p3y = h * 0.1
+    }
 
     const evalBezier = (u: number): [number, number] => {
       const m = 1 - u
@@ -497,8 +545,35 @@ export function renderEventFrame(
       return [x, y]
     }
 
+    // Subtle target orbit visual cue for Lunar TLI or GEO transfer
+    if (regime === 'lunar') {
+      ctx.save()
+      const moonGrad = ctx.createRadialGradient(p3x + 3, p3y - 3, 1, p3x, p3y, 12 * scale)
+      moonGrad.addColorStop(0, '#f1f5f9')
+      moonGrad.addColorStop(0.55, '#94a3b8')
+      moonGrad.addColorStop(1, '#1e293b')
+      ctx.fillStyle = moonGrad
+      ctx.beginPath()
+      ctx.arc(p3x, p3y, 10 * scale, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.font = '9px "SF Mono", Consolas, monospace'
+      ctx.fillStyle = 'rgba(203, 213, 225, 0.72)'
+      ctx.fillText('LUNA', p3x - 12, p3y + 18 * scale)
+      ctx.restore()
+    } else if (regime === 'geo') {
+      ctx.save()
+      ctx.strokeStyle = 'rgba(96, 165, 250, 0.22)'
+      ctx.setLineDash([2, 4])
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.arc(earthCx, earthCy, earthR + h * 0.56, -Math.PI * 0.72, -Math.PI * 0.24)
+      ctx.stroke()
+      ctx.setLineDash([])
+      ctx.restore()
+    }
+
     // Guide trajectory hairline
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)'
+    ctx.strokeStyle = `${state.accent}44`
     ctx.setLineDash([4, 5])
     ctx.lineWidth = 1
     ctx.beginPath()
@@ -509,7 +584,7 @@ export function renderEventFrame(
 
     // Glowing traversed ascent arc
     const samples = 44
-    ctx.strokeStyle = '#38bdf8'
+    ctx.strokeStyle = state.accent
     ctx.lineWidth = 2.2
     ctx.beginPath()
     for (let i = 0; i <= samples; i++) {
@@ -520,11 +595,17 @@ export function renderEventFrame(
     }
     ctx.stroke()
 
-    // Launch pad pulse
-    ctx.fillStyle = 'rgba(251, 191, 36, 0.85)'
+    // Launch pad pulse + spaceport label
+    ctx.fillStyle = 'rgba(251, 191, 36, 0.9)'
     ctx.beginPath()
     ctx.arc(p0x, p0y, 3.2, 0, Math.PI * 2)
     ctx.fill()
+    if (event.site) {
+      const shortSite = event.site.split(',')[0].slice(0, 26).toUpperCase()
+      ctx.font = '9px "SF Mono", Consolas, monospace'
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.76)'
+      ctx.fillText(shortSite, p0x + 8, p0y + 12)
+    }
 
     // Current spacecraft position & tangent
     const [cx, cy] = evalBezier(t)

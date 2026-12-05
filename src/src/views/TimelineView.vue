@@ -31,6 +31,7 @@ const kindLabels: Record<EventKind, string> = {
   insertion: 'Orbital Insertion',
   flyby: 'Planetary Flyby',
   launch: 'Launch',
+  rollup: 'Annual Launch Summary',
   book: 'Sci-Fi Book',
 }
 
@@ -201,6 +202,7 @@ onUnmounted(() => {
               ['insertion', 'Orbital Insertions'],
               ['flyby', 'Flybys'],
               ['launch', 'Launches'],
+              ['rollup', 'Yearly Summaries'],
               ['book', 'Sci-Fi Books'],
             ] as const)"
             :key="pill[0]"
@@ -263,6 +265,12 @@ onUnmounted(() => {
                 <div class="card-meta-row">
                   <span class="kind-badge" :class="`badge-${ev.kind}`">{{ kindLabels[ev.kind] }}</span>
                   <span class="event-date">{{ ev.date }}</span>
+                  <span v-if="ev.kind === 'launch' && ev.site" class="site-tag" :title="ev.site">
+                    ◎ {{ ev.site.split(',')[0] }}
+                  </span>
+                  <span v-if="ev.kind === 'launch' && ev.orbitLabel" class="orbit-tag">
+                    {{ ev.orbitLabel }}
+                  </span>
 
                   <button
                     type="button"
@@ -283,6 +291,44 @@ onUnmounted(() => {
                 <h2 class="card-title">{{ ev.title }}</h2>
                 <div class="card-subtitle">{{ ev.subtitle }}</div>
                 <p class="card-summary">{{ ev.summary }}</p>
+
+                <!-- Yearly Orbital Launch Roll-Up Summary Grid -->
+                <div v-if="ev.kind === 'rollup' && ev.rollupStats" class="rollup-box">
+                  <div class="rollup-kpis">
+                    <div class="rollup-kpi">
+                      <span class="rk-val">{{ ev.rollupStats.orbital.toLocaleString() }}</span>
+                      <span class="rk-lbl">ORBITAL FLIGHTS</span>
+                    </div>
+                    <div class="rollup-kpi">
+                      <span class="rk-val">{{ ev.rollupStats.successRate }}%</span>
+                      <span class="rk-lbl">SUCCESS RATE</span>
+                    </div>
+                    <div v-if="ev.rollupStats.deepSpace > 0" class="rollup-kpi">
+                      <span class="rk-val">{{ ev.rollupStats.deepSpace }}</span>
+                      <span class="rk-lbl">DEEP SPACE</span>
+                    </div>
+                    <div v-if="ev.rollupStats.payloadTons > 0" class="rollup-kpi">
+                      <span class="rk-val">{{ Math.round(ev.rollupStats.payloadTons).toLocaleString() }} t</span>
+                      <span class="rk-lbl">MASS TO ORBIT</span>
+                    </div>
+                  </div>
+
+                  <div class="rollup-bar-track" :title="`${ev.rollupStats.successes} successful of ${ev.rollupStats.orbital}`">
+                    <div
+                      class="rollup-bar-fill"
+                      :style="{ width: `${Math.min(100, ev.rollupStats.successRate)}%` }"
+                    />
+                  </div>
+
+                  <div v-if="ev.rollupStats.topOrgs.length || ev.rollupStats.topVehicles.length" class="rollup-chips">
+                    <span v-for="org in ev.rollupStats.topOrgs" :key="`o-${org.name}`" class="rollup-chip">
+                      {{ org.name }} <strong>{{ org.count }}</strong>
+                    </span>
+                    <span v-for="veh in ev.rollupStats.topVehicles" :key="`v-${veh.name}`" class="rollup-chip veh">
+                      {{ veh.name }} <strong>{{ veh.count }}</strong>
+                    </span>
+                  </div>
+                </div>
 
                 <!-- Embedded Live 60fps Historic Event Animation -->
                 <div v-if="ev.hasAnimation" class="card-stage-wrap">
@@ -631,6 +677,7 @@ onUnmounted(() => {
 .dot-insertion { background: #a78bfa; box-shadow: 0 0 10px rgba(167, 139, 250, 0.6); }
 .dot-flyby { background: #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, 0.6); }
 .dot-launch { background: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.6); }
+.dot-rollup { background: #94a3b8; box-shadow: 0 0 8px rgba(148, 163, 184, 0.45); }
 .dot-book { background: #f472b6; box-shadow: 0 0 10px rgba(244, 114, 182, 0.55); }
 
 .card-content {
@@ -659,12 +706,119 @@ onUnmounted(() => {
 .badge-insertion { background: rgba(139, 92, 246, 0.18); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.35); }
 .badge-flyby { background: rgba(6, 182, 212, 0.18); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.4); }
 .badge-launch { background: rgba(14, 165, 233, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+.badge-rollup { background: rgba(100, 116, 139, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
 .badge-book { background: rgba(236, 72, 153, 0.16); color: #f9a8d4; border: 1px solid rgba(244, 114, 182, 0.35); }
+
+.card-rollup {
+  background: rgba(12, 18, 34, 0.72);
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+.rollup-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(4, 8, 18, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rollup-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.rollup-kpi {
+  display: flex;
+  flex-direction: column;
+}
+
+.rk-val {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.rk-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  color: #64748b;
+}
+
+.rollup-bar-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.35);
+  overflow: hidden;
+}
+
+.rollup-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, #10b981, #38bdf8);
+  border-radius: 999px;
+}
+
+.rollup-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rollup-chip {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #cbd5e1;
+}
+
+.rollup-chip.veh {
+  border-color: rgba(56, 189, 248, 0.25);
+  color: #bae6fd;
+}
+
+.rollup-chip strong {
+  color: #f8fafc;
+  margin-left: 3px;
+}
 
 .event-date {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: #94a3b8;
+}
+
+.site-tag {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  color: #fde68a;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.orbit-tag {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #bae6fd;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
 }
 
 .world-link-chip {

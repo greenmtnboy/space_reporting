@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   classifyLanderEvent,
   eraForYear,
+  inferLaunchOrbitRegime,
   parseDateToSortKey,
   SOURCED_DEEP_SPACE_ENCOUNTERS,
   type LanderRecord,
@@ -110,5 +111,16 @@ describe('useCosmicData helpers', () => {
     expect(neptune).toBeDefined()
     expect(neptune?.kind).toBe('flyby')
     expect(neptune?.date).toBe('1989-08-25')
+  })
+
+  it('maps target orbits to distinct launch trajectory regimes', () => {
+    expect(inferLaunchOrbitRegime('LEO', 'earth').regime).toBe('leo')
+    expect(inferLaunchOrbitRegime('GTO', 'earth').regime).toBe('geo')
+    expect(inferLaunchOrbitRegime('MEO', 'earth').regime).toBe('meo')
+    expect(inferLaunchOrbitRegime('CLO', 'luna').regime).toBe('lunar')
+    expect(inferLaunchOrbitRegime('DSO', 'mars', true).regime).toBe('deep-space')
+    expect(getEventFrameState('orbital-launch', 0.95, 'geo').phase).toContain('GEO')
+    expect(getEventFrameState('orbital-launch', 0.95, 'lunar').phase).toContain('TLI')
+    expect(getEventFrameState('orbital-launch', 0.95, 'deep-space').phase).toContain('ESCAPE')
   })
 })

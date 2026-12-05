@@ -19,6 +19,8 @@ const { loading, error, bodies, bodyBySlug, events, eventById, loadAllCosmicData
 
 // --- Constants & deterministic starfield (matching CosmicBackdrop aesthetic) ---
 const SUN_ALIGN_DELTA = -0.32
+const SUN_PLATE_URL =
+  'https://storage.googleapis.com/trilogy_public_models/space/meshes/v1/planets/plates/sun.webp'
 const ICONIC_SLUGS = [
   'saturn',
   'earth',
@@ -389,13 +391,14 @@ function drawProceduralPlanet(
   const seed = hashSlug(body.slug)
 
   if (atmo) {
-    const halo = ctx.createRadialGradient(cx, cy, r * 0.85, cx, cy, r * 1.32)
-    halo.addColorStop(0, `${atmo}4a`)
-    halo.addColorStop(0.5, `${atmo}18`)
+    const outerMult = body.isStar ? 1.85 : 1.32
+    const halo = ctx.createRadialGradient(cx, cy, r * 0.78, cx, cy, r * outerMult)
+    halo.addColorStop(0, body.isStar ? 'rgba(255, 244, 194, 0.65)' : `${atmo}4a`)
+    halo.addColorStop(0.45, body.isStar ? 'rgba(251, 191, 36, 0.24)' : `${atmo}18`)
     halo.addColorStop(1, 'rgba(0,0,0,0)')
     ctx.fillStyle = halo
     ctx.beginPath()
-    ctx.arc(cx, cy, r * 1.32, 0, Math.PI * 2)
+    ctx.arc(cx, cy, r * outerMult, 0, Math.PI * 2)
     ctx.fill()
   }
 
@@ -495,13 +498,25 @@ function renderFrame(dt: number) {
   ctx.fillStyle = bg
   ctx.fillRect(0, 0, w, h)
 
-  // Distant upper-right solar radiance
-  const sunGlow = ctx.createRadialGradient(w * 0.92, h * 0.08, 2, w * 0.92, h * 0.08, Math.max(w, h) * 0.42)
-  sunGlow.addColorStop(0, 'rgba(255, 248, 224, 0.22)')
-  sunGlow.addColorStop(0.25, 'rgba(253, 224, 71, 0.05)')
+  // Distant upper-right solar radiance + textured Sun disc (hidden when visiting the Sun directly)
+  const sunX = w * 0.91
+  const sunY = h * 0.09
+  const sunGlow = ctx.createRadialGradient(sunX, sunY, 2, sunX, sunY, Math.max(w, h) * 0.42)
+  sunGlow.addColorStop(0, 'rgba(255, 248, 224, 0.28)')
+  sunGlow.addColorStop(0.18, 'rgba(253, 224, 71, 0.08)')
   sunGlow.addColorStop(1, 'rgba(0, 0, 0, 0)')
   ctx.fillStyle = sunGlow
   ctx.fillRect(0, 0, w, h)
+
+  if (currentBody.value?.slug !== 'sun' && !activeEvent.value) {
+    const sunPlate = getCachedPlate(SUN_PLATE_URL)
+    if (sunPlate) {
+      ctx.save()
+      ctx.globalAlpha = 0.85
+      ctx.drawImage(sunPlate, sunX - 24, sunY - 24, 48, 48)
+      ctx.restore()
+    }
+  }
 
   // Parallax starfield (stretches into warp streaks during interplanetary swoops!)
   const streakLen = Math.min(48, swoopVel * 14)

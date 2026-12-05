@@ -5,7 +5,7 @@ export const GCS_WEBSITE_BASE =
 export const GCS_MESHES_BASE =
   'https://storage.googleapis.com/trilogy_public_models/space/meshes/v1'
 
-export type EventKind = 'landing' | 'collision' | 'insertion' | 'flyby' | 'launch' | 'book'
+export type EventKind = 'landing' | 'collision' | 'insertion' | 'flyby' | 'launch' | 'rollup' | 'book'
 
 export type AnimationProfile =
   | 'vacuum-landing'
@@ -108,6 +108,8 @@ export interface CosmicBody {
   orbitRegimeLabel?: string | null
 }
 
+export type LaunchOrbitRegime = 'leo' | 'meo' | 'geo' | 'lunar' | 'deep-space'
+
 export interface HistoricEvent {
   id: string
   kind: EventKind
@@ -129,6 +131,8 @@ export interface HistoricEvent {
   owner: string | null
   site: string | null
   vehicle: string | null
+  orbitRegime?: LaunchOrbitRegime | null
+  orbitLabel?: string | null
   sourceLabel?: string | null
   animationProfile: AnimationProfile
   hasAnimation: boolean
@@ -143,6 +147,17 @@ export interface HistoricEvent {
     mentionCount: number | null
     relationship: string
   }>
+  rollupStats?: {
+    orbital: number
+    successes: number
+    successRate: number
+    deepSpace: number
+    payloadTons: number
+    featuredCount: number
+    otherFlights: number
+    topOrgs: Array<{ name: string; count: number }>
+    topVehicles: Array<{ name: string; slug: string | null; count: number }>
+  }
 }
 
 const ATMOSPHERE_COLORS: Record<string, string> = {
@@ -403,6 +418,34 @@ export function classifyLanderEvent(
   return { kind: 'landing', profile: 'vacuum-landing' }
 }
 
+export function inferLaunchOrbitRegime(
+  rawOrbit: string | null | undefined,
+  targetBodySlug: string,
+  isDeepSpaceFlag = false
+): { regime: LaunchOrbitRegime; label: string } {
+  const code = String(rawOrbit || '').toUpperCase().trim()
+  if (targetBodySlug === 'luna' || /\b(CLO|TLI|LTO|LUNAR|CISLUNAR|MOON)\b/.test(code)) {
+    return { regime: 'lunar', label: 'TLI · Cislunar' }
+  }
+  if (
+    isDeepSpaceFlag ||
+    (targetBodySlug !== 'earth' && targetBodySlug !== 'luna') ||
+    /\b(DSO|HCO|HELIOCENTRIC|ESCAPE|DEEP SPACE|SEL1|SEL2|L1|L2)\b/.test(code)
+  ) {
+    return { regime: 'deep-space', label: 'Escape · Deep Space' }
+  }
+  if (/\b(GEO|GTO|GSO|GEOS|GEOSTATIONARY|GEOSYNCHRONOUS|HEO|EEO|MOLNIYA)\b/.test(code)) {
+    return { regime: 'geo', label: code.includes('GTO') ? 'GTO' : 'GEO / High Orbit' }
+  }
+  if (/\b(MEO|MTO|MEDIUM)\b/.test(code)) {
+    return { regime: 'meo', label: 'MEO' }
+  }
+  if (/\b(SSO|SUN-SYNCHRONOUS)\b/.test(code)) {
+    return { regime: 'leo', label: 'SSO · LEO' }
+  }
+  return { regime: 'leo', label: 'LEO' }
+}
+
 function inferCraftTargetSlug(name: string, plName: string | null, primaryBody: string | null): string {
   const text = `${name} ${plName || ''}`
   for (const [re, slug] of CRAFT_DESTINATION_RULES) {
@@ -459,8 +502,9 @@ async function loadAllCosmicData(): Promise<void> {
 
   inflightPromise = (async () => {
     try {
-      const [indexJson, planetMeshJson, asteroidMeshJson, craftMeshJson, rocketMeshJson] = await Promise.all([
+      const [indexJson, homepageJson, planetMeshJson, asteroidMeshJson, craftMeshJson, rocketMeshJson] = await Promise.all([
         fetchJson<any>(`${GCS_WEBSITE_BASE}/catalogues/index.json`),
+        fetchJson<any>(`${GCS_WEBSITE_BASE}/homepage.json`).catch(() => ({})),
         fetchJson<any>(`${GCS_MESHES_BASE}/planets/manifest.json`).catch(() => ({ items: [] })),
         fetchJson<any>(`${GCS_MESHES_BASE}/asteroids/manifest.json`).catch(() => ({ items: [] })),
         fetchJson<any>(`${GCS_MESHES_BASE}/spacecraft/manifest.json`).catch(() => ({ items: [] })),
@@ -743,14 +787,20 @@ async function loadAllCosmicData(): Promise<void> {
 
       // 2. Landmark Launches from objects.json (300 spacecraft) — all launches get live ascent insets
       //    with their matched rocket plate when available, while keeping target worlds linked cleanly.
+      const seenLaunchTags = new Set<string>()
+      const individualLaunchesByYear = new Map<number, number>()
+      const earthWorld = mapBySlug.get('earth')
+
       for (const o of rawObjects) {
         const parsed = parseDateToSortKey(o.launch_date)
         if (!parsed) continue
+        if (o.launch_tag) seenLaunchTags.add(String(o.launch_tag))
+        individualLaunchesByYear.set(parsed.year, (individualLaunchesByYear.get(parsed.year) || 0) + 1)
+
         const slug = String(o.slug)
         const craftName = String(o.pl_name || o.name || slug)
         const targetSlug = inferCraftTargetSlug(String(o.name || ''), o.pl_name || null, o.primary_body || null)
-        const targetWorld = mapBySlug.get(targetSlug) || mapBySlug.get('earth')
-        const earthWorld = mapBySlug.get('earth')
+        const targetWorld = mapBySlug.get(targetSlug) || earthWorld
         const cPlate = craftPlates.get(slug) || null
         const rPlate = resolveRocketPlate(o.vehicle_slug, o.vehicle_name)
         const isDeepSpaceTarget = targetSlug !== 'earth' && targetWorld != null
@@ -764,6 +814,12 @@ async function loadAllCosmicData(): Promise<void> {
         ]
           .filter(Boolean)
           .join(' ')
+
+        const orbitInfo = inferLaunchOrbitRegime(
+          o.orbit_regime || o.op_orbit || o.orbit_regime_label,
+          isDeepSpaceTarget ? targetWorld!.slug : 'earth',
+          o.status === 'DSO'
+        )
 
         allEvents.push({
           id: launchId,
@@ -786,11 +842,159 @@ async function loadAllCosmicData(): Promise<void> {
           owner: o.owner_name || o.state || null,
           site: o.site_name || null,
           vehicle: o.vehicle_name || null,
+          orbitRegime: orbitInfo.regime,
+          orbitLabel: o.orbit_regime_label || orbitInfo.label,
           sourceLabel: 'GCAT Launch Catalog',
           animationProfile: 'orbital-launch',
           hasAnimation: true,
           featured: Boolean(o.is_landmark || rPlate || cPlate || isDeepSpaceTarget),
           compendiumPath: `/objects/${slug}.html`,
+        })
+      }
+
+      // 2a. Latest 30 orbital launches from homepage.json (auto-refreshed daily from launch.parquet)
+      const recentLaunches: any[] = Array.isArray(homepageJson?.recent_launches)
+        ? homepageJson.recent_launches
+        : []
+      let oldestRecentSortKey = Number.MAX_SAFE_INTEGER
+      let latestRecentYear = 0
+      for (const rl of recentLaunches) {
+        const tag = rl.launch_tag ? String(rl.launch_tag) : ''
+        const parsed = parseDateToSortKey(rl.date)
+        if (!parsed) continue
+        if (parsed.year > latestRecentYear) latestRecentYear = parsed.year
+        if (parsed.sortKey < oldestRecentSortKey) oldestRecentSortKey = parsed.sortKey
+        if (tag && seenLaunchTags.has(tag)) continue
+        if (tag) seenLaunchTags.add(tag)
+        individualLaunchesByYear.set(parsed.year, (individualLaunchesByYear.get(parsed.year) || 0) + 1)
+
+        const missionName = String(rl.mission || rl.flight || tag || 'Orbital Launch')
+        const rPlate = resolveRocketPlate(rl.vehicle_slug, rl.vehicle_name)
+        const outcomeNote = rl.success === false ? 'Launch anomaly / failure' : 'Orbital launch'
+        const summary = [
+          rl.vehicle_name ? `${outcomeNote} aboard ${rl.vehicle_name}` : outcomeNote,
+          rl.site_name ? `from ${rl.site_name}` : null,
+          rl.dest && rl.dest !== '-' ? `→ ${rl.dest}` : null,
+        ]
+          .filter(Boolean)
+          .join(' ')
+
+        const recentTargetSlug = inferCraftTargetSlug(missionName, rl.dest || null, null)
+        const recentOrbit = inferLaunchOrbitRegime(
+          rl.dest,
+          recentTargetSlug,
+          Boolean(rl.is_deep_space)
+        )
+
+        allEvents.push({
+          id: makeUniqueId(`recent-launch-${tag || missionName}-${parsed.date}`),
+          kind: 'launch',
+          date: parsed.date,
+          year: parsed.year,
+          sortKey: parsed.sortKey,
+          era: eraForYear(parsed.year),
+          title: `${missionName} Launch`,
+          subtitle: `${rl.org_name || rl.org_code || 'Orbital'}${rl.vehicle_name ? ` · ${rl.vehicle_name}` : ''}`,
+          summary,
+          bodySlug: recentTargetSlug !== 'earth' && mapBySlug.has(recentTargetSlug) ? recentTargetSlug : 'earth',
+          bodyName: recentTargetSlug !== 'earth' && mapBySlug.has(recentTargetSlug) ? mapBySlug.get(recentTargetSlug)!.name : 'Earth',
+          bodyCategory: recentTargetSlug !== 'earth' && mapBySlug.has(recentTargetSlug) ? mapBySlug.get(recentTargetSlug)!.category : 'Planet',
+          bodyPlateUrl: earthWorld?.plateUrl || null,
+          craftPlateUrl: null,
+          rocketPlateUrl: rPlate,
+          hasRings: false,
+          atmosphereColor: ATMOSPHERE_COLORS.earth,
+          owner: rl.org_name || rl.org_code || null,
+          site: rl.site_name || null,
+          vehicle: rl.vehicle_name || null,
+          orbitRegime: recentOrbit.regime,
+          orbitLabel: recentOrbit.label,
+          sourceLabel: 'GCAT Daily Launch Log',
+          animationProfile: 'orbital-launch',
+          hasAnimation: true,
+          featured: true,
+          compendiumPath: rl.vehicle_slug ? `/rockets/${rl.vehicle_slug}.html` : '/rockets/',
+        })
+      }
+
+      // 2b. Yearly orbital launch roll-up summary cards for historic non-featured launches (1957–present)
+      const launchesByYear: any[] = Array.isArray(homepageJson?.launches_by_year)
+        ? homepageJson.launches_by_year
+        : []
+      for (const row of launchesByYear) {
+        const yr = Number(row.year)
+        const orbital = Number(row.orbital || 0)
+        if (!Number.isFinite(yr) || orbital <= 0) continue
+        const successes = Number(row.successes || 0)
+        const deepSpace = Number(row.deep_space || 0)
+        const payloadTons = Number(row.payload_t || 0)
+        const successRate = orbital > 0 ? Math.round((successes / orbital) * 1000) / 10 : 0
+        const featuredCount = individualLaunchesByYear.get(yr) || 0
+        const otherFlights = Math.max(0, orbital - featuredCount)
+        const topOrgs: Array<{ name: string; count: number }> = Array.isArray(row.top_orgs) ? row.top_orgs : []
+        const topVehicles: Array<{ name: string; slug: string | null; count: number }> = Array.isArray(
+          row.top_vehicles
+        )
+          ? row.top_vehicles
+          : []
+
+        // Keep latest individual recent launches at the very top of the current year,
+        // placing that year's YTD roll-up right beneath them; past years lead with their annual rollup.
+        const rollupSortKey =
+          yr === latestRecentYear && oldestRecentSortKey < Number.MAX_SAFE_INTEGER
+            ? oldestRecentSortKey - 1
+            : yr * 10000 + 1231
+
+        const topOrgText = topOrgs.length
+          ? `Top operators: ${topOrgs.map((o) => `${o.name} (${o.count})`).join(', ')}`
+          : null
+        const summaryParts = [
+          `${orbital.toLocaleString()} orbital launches (${successRate}% success)`,
+          deepSpace > 0 ? `${deepSpace} deep-space` : null,
+          payloadTons > 0 ? `${Math.round(payloadTons).toLocaleString()} t to orbit` : null,
+          topOrgText,
+        ].filter(Boolean)
+
+        allEvents.push({
+          id: makeUniqueId(`rollup-${yr}-orbital-launches`),
+          kind: 'rollup',
+          date: yr === latestRecentYear ? `${yr} YTD` : String(yr),
+          year: yr,
+          sortKey: rollupSortKey,
+          era: eraForYear(yr),
+          title: `${yr} Orbital Launch Roll-Up`,
+          subtitle:
+            otherFlights > 0
+              ? `Summarizing ${otherFlights.toLocaleString()} additional orbital flights (${orbital.toLocaleString()} total in ${yr})`
+              : `${orbital.toLocaleString()} orbital launches in ${yr}`,
+          summary: summaryParts.join(' · '),
+          bodySlug: 'earth',
+          bodyName: 'Earth',
+          bodyCategory: 'Planet',
+          bodyPlateUrl: earthWorld?.plateUrl || null,
+          craftPlateUrl: null,
+          rocketPlateUrl: null,
+          hasRings: false,
+          atmosphereColor: ATMOSPHERE_COLORS.earth,
+          owner: topOrgs[0]?.name || null,
+          site: null,
+          vehicle: topVehicles[0]?.name || null,
+          sourceLabel: 'GCAT Annual Summary',
+          animationProfile: 'orbital-launch',
+          hasAnimation: false,
+          featured: false,
+          compendiumPath: '/rockets/',
+          rollupStats: {
+            orbital,
+            successes,
+            successRate,
+            deepSpace,
+            payloadTons,
+            featuredCount,
+            otherFlights,
+            topOrgs,
+            topVehicles,
+          },
         })
       }
 
