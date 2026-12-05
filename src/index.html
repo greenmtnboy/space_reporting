@@ -20,15 +20,23 @@
   <body>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
-    <!-- GoatCounter analytics - only loads on GitHub Pages -->
+    <!-- GoatCounter analytics - only loads on production hosts -->
     <script>
-      if (window.location.hostname.endsWith('github.io')) {
-        var script = document.createElement('script');
-        script.setAttribute('data-goatcounter', 'https://space-reporting.goatcounter.com/count');
-        script.async = true;
-        script.src = '//gc.zgo.at/count.js';
-        document.body.appendChild(script);
-      }
+      (function() {
+        var host = window.location.hostname;
+        var endpoint = host.endsWith('github.io')
+          ? 'https://space-reporting.goatcounter.com/count'
+          : (host === 'compendium.space' || host.endsWith('.compendium.space'))
+            ? 'https://compendium-space.goatcounter.com/count'
+            : null;
+        if (endpoint) {
+          var script = document.createElement('script');
+          script.setAttribute('data-goatcounter', endpoint);
+          script.async = true;
+          script.src = '//gc.zgo.at/count.js';
+          document.body.appendChild(script);
+        }
+      })();
     </script>
   </body>
 </html>

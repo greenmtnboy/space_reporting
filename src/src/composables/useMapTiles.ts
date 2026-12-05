@@ -7,8 +7,8 @@ import {
   CARTO_BASEMAP_STYLE
 } from '../utils/constants'
 
-function tileUrl(zoom: number, tileX: number, tileY: number): string {
-  return `https://a.basemaps.cartocdn.com/${CARTO_BASEMAP_STYLE}/${zoom}/${tileX}/${tileY}.png?api_key=${CARTO_API_KEY}`
+export function tileUrl(zoom: number, tileX: number, tileY: number): string {
+  return `https://a.basemaps.cartocdn.com/${CARTO_BASEMAP_STYLE}/${zoom}/${tileX}/${tileY}.png?key=${CARTO_API_KEY}`
 }
 
 export interface TileData {
