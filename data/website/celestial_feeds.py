@@ -1,8 +1,18 @@
-"""Solar system (GCAT Worlds + Landers + Deep Space) and NASA JPL SBDB website aggregates."""
+"""Solar system website aggregates built from the unified `celestial_bodies` model.
+
+Reads the canonical `celestial_bodies` view (merging GCAT Worlds, NASA JPL SBDB,
+and DAMIT 3D asteroid shape models) alongside GCAT Landercat and Deepcat to
+publish:
+  - `planets`: all GCAT Worlds + all DAMIT 3D asteroids (with full JPL SBDB
+    orbital & physical telemetry) + all curated notable SBDB asteroids & comets
+  - `small_bodies`: population histograms, diameter bins, spectral taxonomy,
+    and the 200 notable small bodies linked to their canonical page slugs.
+"""
 
 from __future__ import annotations
 
 import math
+import re
 from collections import defaultdict
 from typing import Any, Callable
 
@@ -101,7 +111,7 @@ NOTABLE_SBDB_PDES = (
     "90482",   # Orcus
     "99942",   # Apophis
     "101955",  # Bennu
-    "134340",  # Pluto (if present in SBDB)
+    "134340",  # Pluto
     "136108",  # Haumea
     "136199",  # Eris
     "136472",  # Makemake
@@ -137,6 +147,44 @@ def _opt_str(val: Any) -> str | None:
     return None if not s or s in ("-", "?") else s
 
 
+def _bare_slug_token(raw: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", raw.lower()).strip("-")
+
+
+def _resolve_small_body_slug(
+    name: str,
+    pdes: str | None,
+    category: str,
+    used_slugs: set[str],
+    slugify: Callable[[str, set[str], str], str],
+) -> str:
+    """Choose a clean, memorable slug for an asteroid or comet.
+
+    - Numbered asteroids like '14 Irene' prefer bare 'irene' unless it collides
+      with an existing planet/moon (e.g. '52 Europa' -> '52-europa').
+    - Comets like '1P/Halley' use '1p-halley' (or designation + name) so
+      periodic designations stay unambiguous.
+    """
+    if category == "Comet":
+        base = f"{pdes} {name}" if pdes and pdes.lower() not in name.lower() else name
+        return slugify(base, used_slugs, "comet")
+
+    # Strip leading minor-planet number (e.g. '14 Irene' -> 'Irene') for cleaner URLs
+    bare_name = re.sub(r"^\d+\s+", "", name).strip()
+    candidate = _bare_slug_token(bare_name)
+    if candidate and candidate not in used_slugs:
+        used_slugs.add(candidate)
+        return candidate
+
+    if pdes:
+        numbered = _bare_slug_token(f"{pdes}-{bare_name}") if bare_name else _bare_slug_token(pdes)
+        if numbered and numbered not in used_slugs:
+            used_slugs.add(numbered)
+            return numbered
+
+    return slugify(name, used_slugs, "body")
+
+
 def collect_planets_and_small_bodies(
     con,
     slugify: Callable[[str, set[str], str], str],
@@ -144,7 +192,7 @@ def collect_planets_and_small_bodies(
     org_slug_by_code: dict[str, str],
     earth_object_stats: dict[str, Any],
 ) -> tuple[list[dict], dict[str, Any]]:
-    """Aggregate GCAT Worlds + Landercat + Deepcat and NASA JPL SBDB."""
+    """Aggregate unified `celestial_bodies` + Landercat + Deepcat website feeds."""
 
     # ------------------------------------------------------------------
     # 1. Load landers grouped by target world name
@@ -222,99 +270,151 @@ def collect_planets_and_small_bodies(
             deep_by_world[prim].append(entry)
 
     # ------------------------------------------------------------------
-    # 3. Load SBDB crosswalk matches for worlds with a JPL SPK-ID
+    # 3. Identify curated 200 notable SBDB bodies (landmarks, large belt,
+    #    prominent PHAs, famous comets) directly from unified celestial_bodies
     # ------------------------------------------------------------------
-    sbdb_by_spkid: dict[int, dict] = {}
-    for row in con.execute("""
-        SELECT
-            s.spkid, s.pdes, s.orbit_class, s.diameter_km, s.albedo,
-            s.rot_period_h, s.spec_smass, s.spec_tholen, s.h_mag,
-            s.semi_major_axis_au, s.eccentricity, s.inclination_deg,
-            s.n_obs_used, s.first_obs, s.last_obs
-        FROM small_bodies s
-        JOIN (SELECT DISTINCT jpl_spk_id FROM worlds WHERE jpl_spk_id IS NOT NULL) w
-          ON s.spkid = w.jpl_spk_id
-    """).fetchall():
-        sbdb_by_spkid[int(row[0])] = {
-            "spkid": int(row[0]),
-            "pdes": row[1],
-            "orbit_class": row[2],
-            "orbit_class_label": SBDB_CLASS_LABELS.get(row[2] or "", row[2] or ""),
-            "diameter_km": _opt_num(row[3], 2),
-            "albedo": _opt_num(row[4], 3),
-            "rot_period_h": _opt_num(row[5], 2),
-            "spec_smass": _opt_str(row[6]),
-            "spec_tholen": _opt_str(row[7]),
-            "h_mag": _opt_num(row[8], 2),
-            "semi_major_axis_au": _opt_num(row[9], 4),
-            "eccentricity": _opt_num(row[10], 4),
-            "inclination_deg": _opt_num(row[11], 2),
-            "n_obs_used": int(row[12]) if row[12] is not None else None,
-            "first_obs": row[13],
-            "last_obs": row[14],
-        }
+    notable_sql = ", ".join(f"'{p}'" for p in NOTABLE_SBDB_PDES)
+    notable_rows = con.execute(f"""
+        WITH ranked AS (
+            SELECT
+                body_id, spkid, pdes, name, full_name, category, orbit_class,
+                orbit_class_label, is_neo, is_pha, semi_major_axis_au,
+                eccentricity, inclination_deg, perihelion_au, aphelion_au,
+                orb_period_days, h_mag, diameter_km, albedo, rot_period_hours,
+                spec_smass, spec_tholen, moid_au, first_obs, last_obs, n_obs_used,
+                CASE WHEN pdes IN ({notable_sql}) THEN 1 ELSE 0 END AS is_notable
+            FROM celestial_bodies
+            WHERE in_sbdb = true
+              AND (
+                  pdes IN ({notable_sql})
+                  OR (diameter_km IS NOT NULL AND diameter_km >= 110)
+                  OR (is_pha = true AND diameter_km IS NOT NULL AND diameter_km >= 2.2)
+                  OR (category = 'Comet' AND (diameter_km IS NOT NULL OR pdes IN ('1P','2P','9P','67P','81P','103P')))
+              )
+        )
+        SELECT *
+        FROM ranked
+        ORDER BY
+            is_notable DESC,
+            CASE WHEN category = 'Comet' THEN 1 ELSE 0 END DESC,
+            coalesce(diameter_km, 0) DESC,
+            coalesce(h_mag, 99) ASC
+        LIMIT 200
+    """).fetchall()
+    notable_body_ids = {row[0] for row in notable_rows}
 
     # ------------------------------------------------------------------
-    # 4. Build Planets & Worlds catalogue (Sun, Planets, Moons, Dwarf Planets, Visited Small Bodies)
+    # 4. Select all catalogued bodies for full pages from `celestial_bodies`:
+    #    - All GCAT Worlds (Sun, Planets, Moons, Major Worlds/Dwarfs, visited bodies)
+    #    - All DAMIT 3D shape-modeled asteroids (with full JPL SBDB telemetry!)
+    #    - All remaining curated notable SBDB asteroids & comets
     # ------------------------------------------------------------------
-    raw_worlds = con.execute("""
+    notable_ids_sql = ", ".join("'" + bid.replace("'", "''") + "'" for bid in sorted(notable_body_ids))
+    raw_bodies = con.execute(f"""
         SELECT
-            id_name, name, alt_name, id_type, world_type, primary_body,
-            radius_km, polar_radius_km, mass_kg, semi_major_axis_km,
-            periapsis_km, eccentricity, inclination_deg, rot_period_days,
-            orb_period_days, ephemeris, jpl_spk_id
-        FROM worlds
+            body_id, spkid, pdes, gcat_id, name, full_name, alt_name,
+            category, world_type, orbit_class, orbit_class_label,
+            primary_body, is_numbered, is_neo, is_pha,
+            radius_km, polar_radius_km, diameter_km, mass_kg, albedo,
+            h_mag, spec_smass, spec_tholen,
+            semi_major_axis_au, semi_major_axis_km, periapsis_km,
+            perihelion_au, aphelion_au, eccentricity, inclination_deg,
+            orb_period_days, rot_period_hours, moid_au,
+            first_obs, last_obs, n_obs_used, ephemeris,
+            has_3d_model, shape_model_source, has_rings,
+            damit_asteroid_id, damit_model_id, nonconvex,
+            axis_b_ratio, axis_c_ratio, spin_lambda_deg, spin_beta_deg,
+            model_glb_url, model_plate_url, shape_references,
+            moon_count, lander_count, deep_space_count,
+            in_gcat, in_sbdb, in_damit
+        FROM celestial_bodies
+        WHERE (
+            in_gcat = true AND (
+                world_type IN ('*', 'P', 'W', 'M')
+                OR lander_count > 0
+                OR deep_space_count > 0
+            )
+        )
+        OR in_damit = true
+        OR body_id IN ({notable_ids_sql})
     """).fetchall()
 
-    # Keep: Sun (*), Planets (P), Major Worlds / Dwarf Planets / Large Moons (W),
-    # Moons (M), plus any world visited by a lander or deep-space craft.
-    selected_worlds = []
-    for row in raw_worlds:
-        name = _opt_str(row[1]) or row[0]
-        wtype = _opt_str(row[4]) or "-"
-        has_missions = name in landers_by_world or name in deep_by_world
-        if wtype in ("*", "P", "W", "M") or has_missions:
-            selected_worlds.append(row)
-
-    # Sort cleanly: Sun -> 8 Planets in heliocentric order -> Dwarf planets -> Major Moons -> Visited bodies
+    # Sort cleanly:
+    # 0. Sun -> 8 Planets -> Pluto/Ceres/Eris/Haumea/Makemake
+    # 1. Other GCAT Planets / Major Worlds / Dwarfs
+    # 2. GCAT Moons grouped by parent planet
+    # 3. GCAT Visited small bodies
+    # 4. DAMIT 3D asteroids (largest diameter first, then minor-planet number)
+    # 5. Notable SBDB comets & asteroids
     planet_idx = {name: i for i, name in enumerate(PLANET_ORDER)}
 
-    def world_sort_key(row):
-        name = _opt_str(row[1]) or row[0]
-        wtype = _opt_str(row[4]) or "-"
-        prim = _opt_str(row[5])
-        if name in planet_idx:
-            return (0, planet_idx[name], -(row[6] or 0), name)
-        if wtype == "P":
-            return (1, 0, -(row[6] or 0), name)
-        if wtype == "W" and prim in (None, "Sol", "EMB"):
-            return (2, 0, -(row[6] or 0), name)
-        if wtype in ("W", "M") and prim not in (None, "Sol"):
-            return (3, planet_idx.get(prim, 99), -(row[6] or 0), name)
-        return (4, 0, -len(landers_by_world.get(name, [])), -(row[6] or 0), name)
+    def body_sort_key(row):
+        name = _opt_str(row[4]) or row[0]
+        category = row[7]
+        wtype = _opt_str(row[8]) or "-"
+        prim = _opt_str(row[11])
+        radius = row[15] or 0.0
+        landers_n = row[51] or 0
+        in_gcat = bool(row[53])
+        in_damit = bool(row[55])
+        spkid = row[1] or 999_999_999
+        if in_gcat:
+            if name in planet_idx:
+                return (0, planet_idx[name], -radius, 0, name)
+            if wtype == "P":
+                return (1, 0, -radius, 0, name)
+            if wtype == "W" and prim in (None, "Sun", "Sol", "EMB"):
+                return (2, 0, -radius, 0, name)
+            if category == "Moon":
+                return (3, planet_idx.get(prim or "", 99), -radius, 0, name)
+            return (4, 0, -landers_n, -radius, name)
+        if in_damit:
+            return (5, 0, -radius, spkid, name)
+        return (6, 0 if category == "Comet" else 1, -radius, spkid, name)
 
-    selected_worlds.sort(key=world_sort_key)
+    raw_bodies.sort(key=body_sort_key)
 
+    # Assign canonical slugs: GCAT worlds first so planets & moons always keep their
+    # iconic bare slugs (e.g. 'europa', 'io', 'dione'), while colliding asteroids
+    # cleanly disambiguate ('52-europa', '85-io', '106-dione').
     world_slugs: set[str] = set()
+    world_slug_by_body_id: dict[str, str] = {}
     world_slug_by_name: dict[str, str] = {}
-    for row in selected_worlds:
-        name = _opt_str(row[1]) or row[0]
-        world_slug_by_name[name] = slugify(name, world_slugs, "world")
+    world_slug_by_spkid: dict[int, str] = {}
+
+    for row in raw_bodies:
+        body_id = row[0]
+        spkid = int(row[1]) if row[1] is not None else None
+        pdes = _opt_str(row[2])
+        name = _opt_str(row[4]) or body_id
+        category = row[7]
+        in_gcat = bool(row[53])
+        if in_gcat and category not in ("Asteroid", "Comet"):
+            sl = slugify(name, world_slugs, "world")
+            world_slug_by_name[name] = sl
+        else:
+            sl = _resolve_small_body_slug(name, pdes, category, world_slugs, slugify)
+            if in_gcat and name not in world_slug_by_name:
+                world_slug_by_name[name] = sl
+        world_slug_by_body_id[body_id] = sl
+        if spkid is not None:
+            world_slug_by_spkid[spkid] = sl
 
     # Group moons by parent planet/world
     moons_by_parent: dict[str, list[dict]] = defaultdict(list)
-    for row in selected_worlds:
-        name = _opt_str(row[1]) or row[0]
-        prim = _opt_str(row[5])
-        wtype = _opt_str(row[4]) or "-"
-        if prim and prim not in ("Sol", "EMB") and wtype in ("W", "M", "AS"):
+    for row in raw_bodies:
+        if row[7] != "Moon":
+            continue
+        name = _opt_str(row[4]) or row[0]
+        prim = _opt_str(row[11])
+        if prim and prim != "Sun":
             moons_by_parent[prim].append(
                 {
                     "name": name,
-                    "slug": world_slug_by_name.get(name),
-                    "radius_km": _opt_num(row[6], 1),
-                    "orb_period_days": _opt_num(row[14], 2),
-                    "semi_major_axis_km": _opt_num(row[9], 0) if (row[9] and row[9] > 0) else None,
+                    "slug": world_slug_by_body_id.get(row[0]),
+                    "radius_km": _opt_num(row[15], 1),
+                    "orb_period_days": _opt_num(row[30], 2),
+                    "semi_major_axis_km": _opt_num(row[24], 0) if (row[24] and row[24] > 0) else None,
                     "lander_count": len(landers_by_world.get(name, [])),
                 }
             )
@@ -322,83 +422,85 @@ def collect_planets_and_small_bodies(
         prim_list.sort(key=lambda m: -(m["radius_km"] or 0))
 
     planets: list[dict] = []
-    for rank, row in enumerate(selected_worlds, 1):
-        id_name = row[0]
-        name = _opt_str(row[1]) or id_name
-        wtype = _opt_str(row[4]) or "-"
-        prim = _opt_str(row[5])
-        if prim == "EMB":
-            prim = "Sol"
-        is_moon = bool(prim and prim != "Sol" and wtype in ("W", "M", "AS"))
-        category = (
-            "Star"
-            if wtype == "*"
-            else "Planet"
-            if wtype == "P"
-            else "Moon"
-            if is_moon
-            else "Dwarf Planet / Major World"
-            if wtype == "W"
-            else WORLD_TYPE_LABELS.get(wtype, "Small Body")
-        )
-
-        sma_km = float(row[9]) if (row[9] is not None and float(row[9]) > 0) else None
-        peri_km = float(row[10]) if (row[10] is not None and float(row[10]) > 0) else None
-        orb_days = float(row[14]) if (row[14] is not None and float(row[14]) > 0) else None
-        spkid = int(row[16]) if row[16] is not None else None
-        sbdb_match = sbdb_by_spkid.get(spkid) if spkid is not None else None
-
-        # Derive heliocentric semi-major axis in AU when GCAT leaves SemiMajorAxis=0
-        sma_au: float | None = None
-        if not is_moon and wtype != "*":
-            if sbdb_match and sbdb_match.get("semi_major_axis_au"):
-                sma_au = sbdb_match["semi_major_axis_au"]
-            elif sma_km:
-                sma_au = round(sma_km / AU_KM, 4)
-            elif orb_days:
-                sma_au = round((orb_days / 365.25) ** (2.0 / 3.0), 4)
-                sma_km = round(sma_au * AU_KM, 0)
-            elif peri_km:
-                sma_au = round(peri_km / AU_KM, 4)
-        elif name == "Luna" and sma_km is None:
-            sma_km = 384_400.0
+    for rank, row in enumerate(raw_bodies, 1):
+        body_id = row[0]
+        spkid = int(row[1]) if row[1] is not None else None
+        pdes = _opt_str(row[2])
+        gcat_id = _opt_str(row[3])
+        name = _opt_str(row[4]) or body_id
+        full_name = _opt_str(row[5]) or name
+        alt_name = _opt_str(row[6])
+        category = row[7]
+        wtype = _opt_str(row[8]) or "-"
+        orbit_class = _opt_str(row[9])
+        orbit_class_label = _opt_str(row[10])
+        prim = _opt_str(row[11])
+        in_gcat = bool(row[53])
+        in_sbdb = bool(row[54])
+        in_damit = bool(row[55])
+        rot_h = _opt_num(row[31], 3)
 
         landers = landers_by_world.get(name, [])
         deep_craft = deep_by_world.get(name, [])[:40]
         moons = moons_by_parent.get(name, [])
 
-        # Earth carries the full GCAT satcat summary
         orbiting_summary = None
-        if name == "Earth":
+        if name == "Earth" and in_gcat:
             orbiting_summary = {
                 "total_catalogued": earth_object_stats["total_objects"],
                 "in_orbit": earth_object_stats["objects_in_orbit"],
                 "active_payloads": earth_object_stats["active_payloads"],
             }
 
+        sbdb_block = None
+        if in_sbdb and pdes:
+            sbdb_block = {
+                "spkid": spkid,
+                "pdes": pdes,
+                "orbit_class": orbit_class or "",
+                "orbit_class_label": orbit_class_label or orbit_class or "",
+                "diameter_km": _opt_num(row[17], 2),
+                "albedo": _opt_num(row[19], 3),
+                "rot_period_h": rot_h,
+                "spec_smass": _opt_str(row[21]),
+                "spec_tholen": _opt_str(row[22]),
+                "h_mag": _opt_num(row[20], 2),
+                "semi_major_axis_au": _opt_num(row[23], 4),
+                "eccentricity": _opt_num(row[28], 4),
+                "inclination_deg": _opt_num(row[29], 2),
+                "n_obs_used": int(row[35]) if row[35] is not None else None,
+                "first_obs": row[33],
+                "last_obs": row[34],
+            }
+
         planets.append(
             {
                 "rank": rank,
-                "slug": world_slug_by_name[name],
-                "id_name": id_name,
+                "slug": world_slug_by_body_id[body_id],
+                "body_id": body_id,
+                "id_name": gcat_id or pdes or (str(spkid) if spkid is not None else body_id),
                 "name": name,
-                "alt_name": _opt_str(row[2]),
+                "alt_name": alt_name or (full_name if full_name != name else None),
                 "world_type": wtype,
                 "category": category,
-                "primary_body": prim if prim and prim != "Sol" else ("Sun" if wtype != "*" else None),
-                "primary_slug": world_slug_by_name.get(prim) if prim and prim != "Sol" else (world_slug_by_name.get("Sun") if wtype != "*" else None),
-                "radius_km": _opt_num(row[6], 2),
-                "polar_radius_km": _opt_num(row[7], 2),
-                "mass_kg": float(row[8]) if row[8] is not None else None,
-                "semi_major_axis_km": _opt_num(sma_km, 1),
-                "semi_major_axis_au": sma_au,
-                "periapsis_km": _opt_num(peri_km, 1),
-                "eccentricity": _opt_num(row[11], 4),
-                "inclination_deg": _opt_num(row[12], 2),
-                "rot_period_days": _opt_num(row[13], 4),
-                "orb_period_days": _opt_num(orb_days, 2),
-                "ephemeris": _opt_str(row[15]),
+                "primary_body": prim,
+                "primary_slug": world_slug_by_name.get(prim) if prim else None,
+                "radius_km": _opt_num(row[15], 2),
+                "polar_radius_km": _opt_num(row[16], 2),
+                "mass_kg": float(row[18]) if row[18] is not None else None,
+                "semi_major_axis_km": _opt_num(row[24], 1),
+                "semi_major_axis_au": _opt_num(row[23], 4),
+                "periapsis_km": _opt_num(row[25], 1),
+                "eccentricity": _opt_num(row[28], 4),
+                "inclination_deg": _opt_num(row[29], 2),
+                "rot_period_days": _opt_num(rot_h / 24.0, 4) if rot_h is not None else None,
+                "orb_period_days": _opt_num(row[30], 2),
+                "ephemeris": _opt_str(row[36]),
                 "jpl_spk_id": spkid,
+                "has_3d_model": bool(row[37]),
+                "in_gcat": in_gcat,
+                "in_sbdb": in_sbdb,
+                "in_damit": in_damit,
                 "moon_count": len(moons),
                 "moons": moons,
                 "lander_count": len(landers),
@@ -406,28 +508,29 @@ def collect_planets_and_small_bodies(
                 "deep_space_count": len(deep_by_world.get(name, [])),
                 "deep_space_craft": deep_craft,
                 "orbiting_summary": orbiting_summary,
-                "sbdb": sbdb_match,
+                "sbdb": sbdb_block,
             }
         )
 
     # ------------------------------------------------------------------
-    # 5. Aggregate NASA JPL Small-Body Database (1.594M objects)
+    # 5. Aggregate NASA JPL Small-Body population statistics from unified table
     # ------------------------------------------------------------------
     sb_totals = con.execute("""
         SELECT
             count(*) AS total,
-            count(*) FILTER (WHERE kind = 'a') AS asteroids,
-            count(*) FILTER (WHERE kind = 'a' AND is_numbered) AS numbered_asteroids,
-            count(*) FILTER (WHERE kind = 'a' AND NOT is_numbered) AS unnumbered_asteroids,
-            count(*) FILTER (WHERE kind = 'c') AS comets,
-            count(*) FILTER (WHERE neo) AS neos,
-            count(*) FILTER (WHERE pha) AS phas,
+            count(*) FILTER (WHERE category != 'Comet') AS asteroids,
+            count(*) FILTER (WHERE category != 'Comet' AND is_numbered) AS numbered_asteroids,
+            count(*) FILTER (WHERE category != 'Comet' AND NOT is_numbered) AS unnumbered_asteroids,
+            count(*) FILTER (WHERE category = 'Comet') AS comets,
+            count(*) FILTER (WHERE is_neo) AS neos,
+            count(*) FILTER (WHERE is_pha) AS phas,
             count(*) FILTER (WHERE diameter_km IS NOT NULL) AS with_diameter,
             count(*) FILTER (WHERE albedo IS NOT NULL) AS with_albedo,
-            count(*) FILTER (WHERE rot_period_h IS NOT NULL) AS with_rot,
+            count(*) FILTER (WHERE rot_period_hours IS NOT NULL) AS with_rot,
             count(*) FILTER (WHERE spec_smass IS NOT NULL OR spec_tholen IS NOT NULL) AS with_spectral,
-            max(sbdb_updated_through)::VARCHAR AS updated_at
-        FROM small_bodies
+            max(celestial_updated_through)::VARCHAR AS updated_at
+        FROM celestial_bodies
+        WHERE in_sbdb = true
     """).fetchone()
 
     orbit_classes = [
@@ -443,11 +546,11 @@ def collect_planets_and_small_bodies(
             SELECT
                 orbit_class,
                 count(*) AS n,
-                count(*) FILTER (WHERE neo) AS neos,
-                count(*) FILTER (WHERE pha) AS phas,
+                count(*) FILTER (WHERE is_neo) AS neos,
+                count(*) FILTER (WHERE is_pha) AS phas,
                 count(*) FILTER (WHERE diameter_km IS NOT NULL) AS with_diam
-            FROM small_bodies
-            WHERE orbit_class IS NOT NULL
+            FROM celestial_bodies
+            WHERE in_sbdb = true AND orbit_class IS NOT NULL
             GROUP BY 1
             ORDER BY 2 DESC
         """).fetchall()
@@ -457,8 +560,8 @@ def collect_planets_and_small_bodies(
         {"taxonomy": row[0], "count": int(row[1])}
         for row in con.execute("""
             SELECT coalesce(spec_smass, spec_tholen) AS tax, count(*) AS n
-            FROM small_bodies
-            WHERE spec_smass IS NOT NULL OR spec_tholen IS NOT NULL
+            FROM celestial_bodies
+            WHERE in_sbdb = true AND (spec_smass IS NOT NULL OR spec_tholen IS NOT NULL)
             GROUP BY 1
             ORDER BY 2 DESC
             LIMIT 16
@@ -486,23 +589,23 @@ def collect_planets_and_small_bodies(
                     WHEN diameter_km < 100 THEN 5
                     ELSE 6
                 END AS ord
-                FROM small_bodies
-                WHERE diameter_km IS NOT NULL AND diameter_km > 0
+                FROM celestial_bodies
+                WHERE in_sbdb = true AND diameter_km IS NOT NULL AND diameter_km > 0
             )
             GROUP BY bucket, ord
             ORDER BY ord
         """).fetchall()
     ]
 
-    # Semi-major axis distribution (0.5 to 5.6 AU in 0.05 AU bins -> Kirkwood gaps + Jupiter Trojans!)
     sma_histogram = [
         {"au": round(float(row[0]), 2), "count": int(row[1])}
         for row in con.execute("""
             SELECT
                 floor(semi_major_axis_au * 20.0) / 20.0 AS bin_au,
                 count(*) AS n
-            FROM small_bodies
-            WHERE kind = 'a'
+            FROM celestial_bodies
+            WHERE in_sbdb = true
+              AND category != 'Comet'
               AND semi_major_axis_au >= 0.5
               AND semi_major_axis_au < 5.6
             GROUP BY 1
@@ -510,70 +613,41 @@ def collect_planets_and_small_bodies(
         """).fetchall()
     ]
 
-    # Curated 200 notable small bodies: landmarks + largest asteroids/TNOs + prominent PHAs + famous comets
-    notable_sql = ", ".join(f"'{p}'" for p in NOTABLE_SBDB_PDES)
-    notable_rows = con.execute(f"""
-        WITH ranked AS (
-            SELECT
-                spkid, pdes, name, full_name, kind, orbit_class, neo, pha,
-                semi_major_axis_au, eccentricity, inclination_deg, perihelion_au,
-                aphelion_au, period_years, h_mag, diameter_km, albedo, rot_period_h,
-                spec_smass, spec_tholen, moid_au, first_obs, last_obs, n_obs_used,
-                CASE WHEN pdes IN ({notable_sql}) THEN 1 ELSE 0 END AS is_notable
-            FROM small_bodies
-            WHERE pdes IN ({notable_sql})
-               OR (diameter_km IS NOT NULL AND diameter_km >= 110)
-               OR (pha = true AND diameter_km IS NOT NULL AND diameter_km >= 2.2)
-               OR (kind = 'c' AND (diameter_km IS NOT NULL OR pdes IN ('1P','2P','9P','67P','81P','103P')))
-        )
-        SELECT *
-        FROM ranked
-        ORDER BY
-            is_notable DESC,
-            CASE WHEN kind = 'c' THEN 1 ELSE 0 END DESC,
-            coalesce(diameter_km, 0) DESC,
-            coalesce(h_mag, 99) ASC
-        LIMIT 200
-    """).fetchall()
-
     notable_small_bodies = []
     for row in notable_rows:
-        spkid = int(row[0]) if row[0] is not None else None
-        world_slug = None
-        for p in planets:
-            if spkid is not None and p["jpl_spk_id"] == spkid:
-                world_slug = p["slug"]
-                break
+        body_id = row[0]
+        spkid = int(row[1]) if row[1] is not None else None
+        orb_days = row[15]
         notable_small_bodies.append(
             {
                 "spkid": spkid,
-                "pdes": row[1],
-                "name": _opt_str(row[2]) or _opt_str(row[3]) or row[1],
-                "full_name": _opt_str(row[3]) or row[1],
-                "kind": row[4],
-                "kind_label": "Comet" if row[4] == "c" else "Asteroid",
-                "orbit_class": row[5],
-                "orbit_class_label": SBDB_CLASS_LABELS.get(row[5] or "", row[5] or ""),
-                "neo": bool(row[6]),
-                "pha": bool(row[7]),
-                "semi_major_axis_au": _opt_num(row[8], 3),
-                "eccentricity": _opt_num(row[9], 4),
-                "inclination_deg": _opt_num(row[10], 2),
-                "perihelion_au": _opt_num(row[11], 3),
-                "aphelion_au": _opt_num(row[12], 3),
-                "period_years": _opt_num(row[13], 2),
-                "h_mag": _opt_num(row[14], 2),
-                "diameter_km": _opt_num(row[15], 2),
-                "albedo": _opt_num(row[16], 3),
-                "rot_period_h": _opt_num(row[17], 2),
-                "spec_smass": _opt_str(row[18]),
-                "spec_tholen": _opt_str(row[19]),
-                "moid_au": _opt_num(row[20], 4),
-                "first_obs": row[21],
-                "last_obs": row[22],
-                "n_obs_used": int(row[23]) if row[23] is not None else None,
-                "is_notable": bool(row[24]),
-                "world_slug": world_slug,
+                "pdes": row[2],
+                "name": _opt_str(row[3]) or _opt_str(row[4]) or row[2],
+                "full_name": _opt_str(row[4]) or row[2],
+                "kind": "c" if row[5] == "Comet" else "a",
+                "kind_label": "Comet" if row[5] == "Comet" else "Asteroid",
+                "orbit_class": row[6] or "",
+                "orbit_class_label": row[7] or SBDB_CLASS_LABELS.get(row[6] or "", row[6] or ""),
+                "neo": bool(row[8]),
+                "pha": bool(row[9]),
+                "semi_major_axis_au": _opt_num(row[10], 3),
+                "eccentricity": _opt_num(row[11], 4),
+                "inclination_deg": _opt_num(row[12], 2),
+                "perihelion_au": _opt_num(row[13], 3),
+                "aphelion_au": _opt_num(row[14], 3),
+                "period_years": _opt_num(orb_days / 365.25, 2) if orb_days is not None else None,
+                "h_mag": _opt_num(row[16], 2),
+                "diameter_km": _opt_num(row[17], 2),
+                "albedo": _opt_num(row[18], 3),
+                "rot_period_h": _opt_num(row[19], 2),
+                "spec_smass": _opt_str(row[20]),
+                "spec_tholen": _opt_str(row[21]),
+                "moid_au": _opt_num(row[22], 4),
+                "first_obs": row[23],
+                "last_obs": row[24],
+                "n_obs_used": int(row[25]) if row[25] is not None else None,
+                "is_notable": bool(row[26]),
+                "world_slug": world_slug_by_body_id.get(body_id) or (world_slug_by_spkid.get(spkid) if spkid is not None else None),
             }
         )
 

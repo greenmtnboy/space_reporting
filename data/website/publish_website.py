@@ -74,6 +74,8 @@ PARQUET_FILES = (
     "deepcat.parquet",
     "landercat.parquet",
     "small_bodies.parquet",
+    "damit_models.parquet",
+    "celestial_bodies.parquet",
 )
 
 PARQUET_DESCRIPTIONS = {
@@ -90,6 +92,8 @@ PARQUET_DESCRIPTIONS = {
     "deepcat.parquet": "GCAT Deep Space Catalog: planetary orbiters, flyby probes, and heliocentric spacecraft beyond Earth orbit.",
     "landercat.parquet": "GCAT Lander Catalog: lunar, planetary, and small-body surface landers, rovers, and impactors.",
     "small_bodies.parquet": "NASA JPL Small-Body Database (~1.59M catalogued asteroids, TNOs, dwarf planets, and comets with orbital & physical data).",
+    "damit_models.parquet": "DAMIT 3D asteroid shape inversions (spin poles, triaxial axis ratios, convex/non-convex flags, and literature references joined to JPL SPK-IDs).",
+    "celestial_bodies.parquet": "Unified consumer-facing Solar System Bodies catalog merging GCAT Worlds, NASA JPL SBDB (~1.6M bodies), DAMIT 3D shape models, and planetary mission counts.",
 }
 
 ORBIT_REGIME_LABELS = {
@@ -608,6 +612,8 @@ def connect_and_register(sources: dict[str, tuple[int, int]]):
         "deepcat": "deepcat.parquet",
         "landercat": "landercat.parquet",
         "small_bodies": "small_bodies.parquet",
+        "damit_models": "damit_models.parquet",
+        "celestial_bodies": "celestial_bodies.parquet",
     }
     for view, fname in views.items():
         gen, _ = sources[fname]
@@ -643,6 +649,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         "deepcat.parquet": "deepcat",
         "landercat.parquet": "landercat",
         "small_bodies.parquet": "small_bodies",
+        "damit_models.parquet": "damit_models",
+        "celestial_bodies.parquet": "celestial_bodies",
     }
     latest_data_update = started
     for fname in PARQUET_FILES:
@@ -653,6 +661,10 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
             if v == "satcat"
             else "sbdb_updated_through"
             if v == "small_bodies"
+            else "damit_updated_through"
+            if v == "damit_models"
+            else "celestial_updated_through"
+            if v == "celestial_bodies"
             else "data_updated_through"
         )
         row_count, updated_str = con.execute(
@@ -2081,6 +2093,11 @@ def build_catalogue_index(catalogues: dict, revision: str) -> dict:
                 "inclination_deg": p["inclination_deg"],
                 "orb_period_days": p["orb_period_days"],
                 "rot_period_days": p["rot_period_days"],
+                "jpl_spk_id": p["jpl_spk_id"],
+                "has_3d_model": p["has_3d_model"],
+                "in_gcat": p["in_gcat"],
+                "in_sbdb": p["in_sbdb"],
+                "in_damit": p["in_damit"],
                 "moon_count": p["moon_count"],
                 "lander_count": p["lander_count"],
                 "deep_space_count": p["deep_space_count"],
