@@ -102,7 +102,7 @@ TARGETS: tuple[TargetBody, ...] = (
     TargetBody("gcat:(136199):Eris", "Eris", "Dwarf Planet / Major World", ("Eris",), ("pluto", "kuiper", "dwarf", "planet", "orbit", "sedna"), "strict_parent", ()),
     TargetBody("gcat:(90377):Sedna", "Sedna", "Dwarf Planet / Major World", ("Sedna",), ("pluto", "kuiper", "oort", "planetoid", "orbit"), "strict_parent", ()),
     # Famous comets
-    TargetBody("sbdb:1P", "Halley", "Comet", ("Halley",), ("comet", "comets", "tail", "orbit", "perihelion", "solar"), "high", ("halley",)),
+    TargetBody("gcat:1P/:Halley", "Halley", "Comet", ("Halley",), ("comet", "comets", "tail", "orbit", "perihelion", "solar"), "high", ("halley",)),
     TargetBody("sbdb:2P", "Encke", "Comet", ("Encke",), ("comet", "comets", "orbit", "perihelion"), "strict_parent", ()),
 )
 
