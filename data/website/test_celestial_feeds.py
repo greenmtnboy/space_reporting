@@ -20,11 +20,18 @@ sys.path.insert(0, str(DATA_DIR / "website"))
 from celestial_feeds import (  # noqa: E402
     NOTABLE_SBDB_PDES,
     body_world_keys,
+    collect_literary_references,
     collect_planets_and_small_bodies,
     normalize_world_alias,
 )
 from ingest_celestial_bodies import build_celestial_bodies_table  # noqa: E402
-from literary_core import MODERN_SF_SUPPLEMENT, TARGETS as LITERARY_TARGETS  # noqa: E402
+from literary_core import (  # noqa: E402
+    MODERN_SF_SUPPLEMENT,
+    STRICT_PARENT_CORE,
+    TARGETS as LITERARY_TARGETS,
+    _dedup_key,
+    load_first_editions,
+)
 
 
 def _slugify(raw: str, used: set[str], fallback: str) -> str:
@@ -352,6 +359,97 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
             for bid, _, _ in book["bodies"]:
                 self.assertIn(bid, target_ids)
         self.assertIn("1566", NOTABLE_SBDB_PDES)
+
+    def test_literary_disambiguation_guardrails_and_first_editions(self):
+        by_id = {t.body_id: t for t in LITERARY_TARGETS}
+
+        # Pre-discovery guards on key post-antiquity worlds
+        self.assertEqual(by_id["gcat:901:Charon"].discovery_year, 1978)
+        self.assertEqual(by_id["gcat:901:Charon"].ambiguity, "strict_parent")
+        self.assertIn("pluto", STRICT_PARENT_CORE["gcat:901:Charon"])
+        self.assertNotIn("moon", by_id["gcat:901:Charon"].parent_cues)
+
+        # Uranian Shakespearean moons must require Uranus, not mutual fairy names
+        for uranian_id in ("gcat:701:Ariel", "gcat:703:Titania", "gcat:704:Oberon", "gcat:705:Miranda"):
+            core = STRICT_PARENT_CORE[uranian_id]
+            self.assertEqual(core, frozenset({"uranus", "uranian"}))
+
+        # Neptune should not use Pluto as a parent cue (Neptune & Pluto co-occur as Roman gods)
+        self.assertNotIn("pluto", by_id["gcat:008:Neptune"].parent_cues)
+
+        # Subtitle-aware deduplication merges identical books while keeping short numeric titles distinct
+        self.assertEqual(
+            _dedup_key("The man who sold the moon.", "Heinlein, Robert A."),
+            _dedup_key("The man who sold the moon; Harriman and the escape from Earth to the Moon!", "Heinlein, Robert A."),
+        )
+        self.assertNotEqual(
+            _dedup_key("2001: a space odyssey", "Clarke, Arthur C."),
+            _dedup_key("2010: odyssey two", "Clarke, Arthur C."),
+        )
+
+        # Checked-in first-edition lookup table integrity
+        fe = load_first_editions()
+        self.assertGreaterEqual(len(fe), 400)
+        for htid, rec in fe.items():
+            fpy = rec.get("first_pub_year")
+            ey = rec.get("edition_year")
+            self.assertIsInstance(fpy, int, f"{htid} missing int first_pub_year")
+            self.assertGreaterEqual(fpy, 1700, f"{htid} implausibly early year {fpy}")
+            if ey is not None:
+                self.assertLessEqual(fpy, ey, f"{htid} first_pub_year {fpy} > edition_year {ey}")
+        # Key verified landmarks & corrected Open Library catalog typos
+        self.assertEqual(fe["uc1.b3186573"]["first_pub_year"], 1865)
+        self.assertEqual(fe["coo.31924006462125"]["first_pub_year"], 1877)
+        self.assertEqual(fe["osu.32435059734038"]["first_pub_year"], 1953)
+        self.assertEqual(fe["mdp.39015003449090"]["first_pub_year"], 1976)
+
+    def test_collect_literary_references_emits_first_and_edition_years(self):
+        con = duckdb.connect(":memory:")
+        con.execute("""
+            CREATE TABLE literary_books AS
+            SELECT
+                'ht:coo.31924006462125' AS book_id,
+                'coo.31924006462125' AS htid,
+                'Off on a comet!' AS title,
+                'Jules Verne' AS author,
+                'Verne, Jules' AS author_sort,
+                1877::BIGINT AS pub_year,
+                1877::BIGINT AS first_pub_year,
+                1976::BIGINT AS edition_year,
+                'Verified Bibliographic Override' AS first_pub_year_source,
+                320::BIGINT AS page_count,
+                0.243::DOUBLE AS space_page_ratio,
+                1::BIGINT AS referenced_body_count,
+                18::BIGINT AS total_body_mentions,
+                'HathiTrust EF v2.5' AS book_source,
+                'https://babel.hathitrust.org/cgi/pt?id=coo.31924006462125' AS hathitrust_url
+        """)
+        con.execute("""
+            CREATE TABLE literary_body_references AS
+            SELECT
+                'ht:coo.31924006462125' AS book_id,
+                'gcat:006:Saturn' AS body_id,
+                'Saturn' AS body_name,
+                'Planet' AS body_category,
+                'featured' AS relationship,
+                18::BIGINT AS mention_count,
+                11::BIGINT AS ref_page_count,
+                11::BIGINT AS parent_cue_pages,
+                0.95::DOUBLE AS confidence,
+                false AS in_title,
+                'HathiTrust EF v2.5' AS ref_source
+        """)
+        planets = [{"body_id": "gcat:006:Saturn", "slug": "saturn", "name": "Saturn", "category": "Planet"}]
+        books, stats = collect_literary_references(con, _slugify, planets)
+        self.assertEqual(len(books), 1)
+        self.assertEqual(books[0]["pub_year"], 1877)
+        self.assertEqual(books[0]["first_pub_year"], 1877)
+        self.assertEqual(books[0]["edition_year"], 1976)
+        self.assertEqual(books[0]["first_pub_year_source"], "Verified Bibliographic Override")
+        self.assertEqual(planets[0]["literary_references"]["earliest_year"], 1877)
+        self.assertEqual(planets[0]["literary_references"]["books"][0]["first_pub_year"], 1877)
+        self.assertEqual(planets[0]["literary_references"]["books"][0]["edition_year"], 1976)
+        self.assertEqual(stats["earliest_year"], 1877)
 
 
 if __name__ == "__main__":

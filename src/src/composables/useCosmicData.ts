@@ -53,6 +53,8 @@ export interface CosmicBook {
   title: string
   author: string
   pubYear: number | null
+  firstPubYear?: number | null
+  editionYear?: number | null
   totalMentions: number | null
   primaryBodySlug: string | null
   primaryBodyName: string | null
@@ -589,6 +591,8 @@ async function loadAllCosmicData(): Promise<void> {
         title: String(b.title),
         author: String(b.author || 'Unknown'),
         pubYear: b.pub_year != null ? Number(b.pub_year) : null,
+        firstPubYear: b.first_pub_year != null ? Number(b.first_pub_year) : null,
+        editionYear: b.edition_year != null ? Number(b.edition_year) : null,
         totalMentions: b.total_body_mentions != null ? Number(b.total_body_mentions) : null,
         primaryBodySlug: b.primary_body_slug || null,
         primaryBodyName: b.primary_body_name || null,

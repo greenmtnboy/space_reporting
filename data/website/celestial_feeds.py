@@ -791,11 +791,19 @@ def collect_literary_references(
     planet_by_body_id = {p["body_id"]: p for p in planets if p.get("body_id")}
     planet_by_name = {p["name"].lower(): p for p in planets if p.get("name")}
 
-    raw_books = con.execute("""
+    book_cols = {row[0] for row in con.execute("DESCRIBE literary_books").fetchall()}
+    has_first_ed = "first_pub_year" in book_cols and "edition_year" in book_cols
+    has_first_src = "first_pub_year_source" in book_cols
+    first_pub_expr = "first_pub_year" if has_first_ed else "NULL::BIGINT AS first_pub_year"
+    edition_yr_expr = "edition_year" if has_first_ed else "pub_year AS edition_year"
+    first_src_expr = "first_pub_year_source" if has_first_src else "NULL::VARCHAR AS first_pub_year_source"
+
+    raw_books = con.execute(f"""
         SELECT
             book_id, htid, title, author, author_sort, pub_year, page_count,
             space_page_ratio, referenced_body_count, total_body_mentions,
-            book_source, hathitrust_url
+            book_source, hathitrust_url,
+            {first_pub_expr}, {edition_yr_expr}, {first_src_expr}
         FROM literary_books
         ORDER BY
             coalesce(total_body_mentions, 0) DESC,
@@ -861,6 +869,9 @@ def collect_literary_references(
             "title": title,
             "author": author,
             "pub_year": int(row[5]) if row[5] is not None else None,
+            "first_pub_year": int(row[12]) if row[12] is not None else None,
+            "edition_year": int(row[13]) if row[13] is not None else None,
+            "first_pub_year_source": row[14],
             "page_count": int(row[6]) if row[6] is not None else None,
             "space_page_ratio": _opt_num(row[7], 3),
             "referenced_body_count": len(b_refs),
@@ -881,6 +892,8 @@ def collect_literary_references(
                     "title": title,
                     "author": author,
                     "pub_year": book_rec["pub_year"],
+                    "first_pub_year": book_rec["first_pub_year"],
+                    "edition_year": book_rec["edition_year"],
                     "relationship": r["relationship"],
                     "mention_count": r["mention_count"],
                     "page_count": r["page_count"],
