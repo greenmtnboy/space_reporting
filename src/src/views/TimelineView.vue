@@ -19,6 +19,8 @@ const animatedOnly = ref(false)
 const newestFirst = ref(true)
 const searchQuery = ref('')
 const bodyFilterSlug = ref<string | null>(null)
+const windowStart = ref(0)
+const activeEra = ref<string | null>(null)
 const visibleCount = ref(28)
 
 const feedScrollRef = ref<HTMLElement | null>(null)
@@ -64,7 +66,13 @@ const filteredEvents = computed<HistoricEvent[]>(() => {
   return out
 })
 
-const visibleEvents = computed(() => filteredEvents.value.slice(0, visibleCount.value))
+const visibleEvents = computed(() =>
+  filteredEvents.value.slice(windowStart.value, windowStart.value + visibleCount.value)
+)
+
+const remainingAfterWindow = computed(() =>
+  Math.max(0, filteredEvents.value.length - (windowStart.value + visibleCount.value))
+)
 
 const eraCounts = computed(() => {
   const map = new Map<string, number>()
@@ -82,22 +90,35 @@ function showYearDivider(idx: number): boolean {
 }
 
 function loadMore() {
-  if (visibleCount.value < filteredEvents.value.length) {
-    visibleCount.value = Math.min(filteredEvents.value.length, visibleCount.value + 30)
+  if (remainingAfterWindow.value > 0) {
+    visibleCount.value = Math.min(filteredEvents.value.length - windowStart.value, visibleCount.value + 28)
   }
+}
+
+function loadNewerAbove() {
+  if (windowStart.value <= 0) return
+  const step = Math.min(28, windowStart.value)
+  windowStart.value -= step
+  visibleCount.value += step
+  if (windowStart.value === 0) activeEra.value = null
+}
+
+function jumpToTop() {
+  windowStart.value = 0
+  visibleCount.value = 28
+  activeEra.value = null
+  feedScrollRef.value?.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 async function jumpToEra(era: string) {
   const targetIdx = filteredEvents.value.findIndex((ev) => ev.era === era)
   if (targetIdx < 0) return
-  if (targetIdx + 12 > visibleCount.value) {
-    visibleCount.value = Math.min(filteredEvents.value.length, targetIdx + 24)
-  }
+  // Window directly to the chosen decade instead of mounting hundreds of earlier cards
+  windowStart.value = targetIdx
+  visibleCount.value = 28
+  activeEra.value = era
   await nextTick()
-  const el = feedScrollRef.value?.querySelector(`[data-era="${era}"]`)
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+  feedScrollRef.value?.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 function openEventInExplorer(ev: HistoricEvent) {
@@ -121,6 +142,8 @@ function compendiumLink(path: string): string {
 }
 
 watch([kindFilter, animatedOnly, newestFirst, searchQuery, bodyFilterSlug], () => {
+  windowStart.value = 0
+  activeEra.value = null
   visibleCount.value = 28
   feedScrollRef.value?.scrollTo({ top: 0 })
 })
@@ -249,6 +272,21 @@ onUnmounted(() => {
         </div>
 
         <div v-else class="feed-stream">
+          <div v-if="windowStart > 0" class="window-banner">
+            <span>
+              Jumped to <strong>{{ activeEra || visibleEvents[0]?.era }}</strong>
+              ({{ windowStart.toLocaleString() }} {{ newestFirst ? 'newer' : 'earlier' }} milestones above)
+            </span>
+            <div class="window-banner-actions">
+              <button type="button" class="card-btn" @click="loadNewerAbove">
+                ↑ Load 28 Above
+              </button>
+              <button type="button" class="card-btn primary" @click="jumpToTop">
+                ⤒ Back to {{ newestFirst ? 'Latest' : 'Start' }}
+              </button>
+            </div>
+          </div>
+
           <template v-for="(ev, idx) in visibleEvents" :key="ev.id">
             <div v-if="showYearDivider(idx)" class="year-divider" :data-era="ev.era">
               <span class="year-badge">{{ ev.year }}</span>
@@ -395,15 +433,15 @@ onUnmounted(() => {
 
           <div ref="sentinelRef" class="feed-sentinel">
             <button
-              v-if="visibleCount < filteredEvents.length"
+              v-if="remainingAfterWindow > 0"
               type="button"
               class="load-more-btn"
               @click="loadMore"
             >
-              Load more ({{ (filteredEvents.length - visibleCount).toLocaleString() }} remaining)
+              Load more ({{ remainingAfterWindow.toLocaleString() }} remaining)
             </button>
             <span v-else class="end-note">
-              End of chronicle · {{ filteredEvents.length.toLocaleString() }} milestones shown
+              End of chronicle · {{ filteredEvents.length.toLocaleString() }} total milestones
             </span>
           </div>
         </div>
@@ -417,6 +455,7 @@ onUnmounted(() => {
           :key="era"
           type="button"
           class="era-btn"
+          :class="{ active: activeEra === era }"
           :disabled="!eraCounts.get(era)"
           @click="jumpToEra(era)"
         >
@@ -610,6 +649,26 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.window-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: rgba(14, 165, 233, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #bae6fd;
+}
+
+.window-banner-actions {
+  display: flex;
+  gap: 6px;
 }
 
 .year-divider {
@@ -1008,7 +1067,8 @@ onUnmounted(() => {
   cursor: pointer;
 }
 
-.era-btn:hover:not(:disabled) {
+.era-btn:hover:not(:disabled),
+.era-btn.active {
   background: rgba(14, 165, 233, 0.16);
   border-color: rgba(56, 189, 248, 0.35);
   color: #f0f9ff;

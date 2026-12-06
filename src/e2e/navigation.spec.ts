@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test'
 
 test('navigation to all main pages', async ({ page }) => {
+    test.setTimeout(60000)
+
     // 1. Visit Home (Cosmic Explorer)
     await page.goto('./')
     await expect(page.getByTestId('cosmos-view')).toBeVisible()

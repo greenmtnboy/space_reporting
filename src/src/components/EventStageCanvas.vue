@@ -24,7 +24,7 @@ const emit = defineEmits<{
 const containerRef = ref<HTMLElement | null>(null)
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const isPlaying = ref(props.autoplay)
-const isVisible = ref(true)
+const isVisible = ref(typeof IntersectionObserver === 'undefined')
 const progress = ref(0.18)
 const frameState = ref<EventFrameState>(
   getEventFrameState(props.event.animationProfile, 0.18, props.event.orbitRegime || null, props.event.vehicle || null)
@@ -35,7 +35,20 @@ let lastTs = 0
 let observer: IntersectionObserver | null = null
 let resizeObs: ResizeObserver | null = null
 
+function startLoop() {
+  if (rafId || !isVisible.value || !isPlaying.value) return
+  lastTs = 0
+  rafId = requestAnimationFrame(tick)
+}
+
+function stopLoop() {
+  if (!rafId) return
+  cancelAnimationFrame(rafId)
+  rafId = 0
+}
+
 function draw() {
+  if (!isVisible.value) return
   const canvas = canvasRef.value
   const wrap = containerRef.value
   if (!canvas || !wrap) return
@@ -58,21 +71,26 @@ function draw() {
 }
 
 function tick(ts: number) {
+  rafId = 0
+  if (!isVisible.value || !isPlaying.value) return
   if (!lastTs) lastTs = ts
   const dt = Math.min(ts - lastTs, 80)
   lastTs = ts
 
-  if (isPlaying.value && isVisible.value) {
-    progress.value = (progress.value + dt / props.durationMs) % 1
-    draw()
-  }
+  progress.value = (progress.value + dt / props.durationMs) % 1
+  draw()
   rafId = requestAnimationFrame(tick)
 }
 
 function togglePlay() {
   isPlaying.value = !isPlaying.value
-  if (isPlaying.value) lastTs = 0
-  draw()
+  if (isPlaying.value) {
+    draw()
+    startLoop()
+  } else {
+    stopLoop()
+    draw()
+  }
 }
 
 function seek(e: MouseEvent) {
@@ -91,29 +109,33 @@ watch(
 )
 
 onMounted(() => {
-  draw()
   if (containerRef.value && typeof IntersectionObserver !== 'undefined') {
     observer = new IntersectionObserver(
       (entries) => {
-        isVisible.value = entries.some((e) => e.isIntersecting)
-        if (isVisible.value) {
-          lastTs = 0
+        const nowVisible = entries.some((e) => e.isIntersecting)
+        isVisible.value = nowVisible
+        if (nowVisible) {
           draw()
+          startLoop()
+        } else {
+          stopLoop()
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.05 }
     )
     observer.observe(containerRef.value)
+  } else {
+    draw()
+    startLoop()
   }
   if (containerRef.value && typeof ResizeObserver !== 'undefined') {
     resizeObs = new ResizeObserver(() => draw())
     resizeObs.observe(containerRef.value)
   }
-  rafId = requestAnimationFrame(tick)
 })
 
 onUnmounted(() => {
-  cancelAnimationFrame(rafId)
+  stopLoop()
   observer?.disconnect()
   resizeObs?.disconnect()
 })
