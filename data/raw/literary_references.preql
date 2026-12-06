@@ -27,7 +27,10 @@ property book_id.htid string; # HathiTrust Volume ID when backed by HTRC Extract
 property book_id.title string; # Book title
 property book_id.author string; # Author display name ('First Last')
 property book_id.author_sort string; # Author sort name ('Last, First')
-property book_id.pub_year int; # Publication year
+property book_id.pub_year int; # Canonical publication year (first-edition year when verified, else scanned edition year)
+property book_id.first_pub_year int; # Original first-publication year (from Open Library / bibliographic metadata)
+property book_id.edition_year int; # Scanned HathiTrust edition publication year
+property book_id.first_pub_year_source string; # Provenance of first_pub_year ('Open Library', 'Modern SF Supplement', etc.)
 property book_id.page_count int; # Total page count in HathiTrust volume
 property book_id.space_page_ratio float; # Fraction of pages containing astronomical / spaceflight context
 property book_id.referenced_body_count int; # Distinct Solar System bodies confidently referenced
@@ -60,6 +63,9 @@ root datasource literary_books_raw (
     author: author,
     author_sort: author_sort,
     pub_year: ?pub_year,
+    first_pub_year: ?first_pub_year,
+    edition_year: ?edition_year,
+    first_pub_year_source: ?first_pub_year_source,
     page_count: ?page_count,
     space_page_ratio: ?space_page_ratio,
     referenced_body_count: referenced_body_count,
@@ -78,6 +84,9 @@ datasource literary_books (
     author,
     author_sort,
     ?pub_year,
+    ?first_pub_year,
+    ?edition_year,
+    ?first_pub_year_source,
     ?page_count,
     ?space_page_ratio,
     referenced_body_count,

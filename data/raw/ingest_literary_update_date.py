@@ -14,9 +14,9 @@ import pyarrow as pa
 
 from ingest_core import emit
 
-# Bump when the HathiTrust EF snapshot (`features-2025.04`), SF workset, or
-# canonical target body_id mappings change.
-LITERARY_CORPUS_VERSION_DATE = datetime(2025, 4, 15, 0, 1, 0, tzinfo=timezone.utc)
+# Bump when the HathiTrust EF snapshot (`features-2025.04`), SF workset,
+# disambiguation rules, first-edition date table, or target body_id mappings change.
+LITERARY_CORPUS_VERSION_DATE = datetime(2025, 4, 15, 0, 2, 0, tzinfo=timezone.utc)
 
 
 if __name__ == "__main__":

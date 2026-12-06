@@ -51,59 +51,60 @@ class TargetBody:
     parent_cues: tuple[str, ...]
     ambiguity: str  # 'low' | 'medium' | 'high' | 'strict_parent'
     title_tokens: tuple[str, ...] = ()
+    discovery_year: int | None = None
 
 
-# ~45 canonical off-world solar system bodies grounded to `celestial_bodies.body_id`
+# ~41 canonical off-world solar system bodies grounded to `celestial_bodies.body_id`
 TARGETS: tuple[TargetBody, ...] = (
     # Planets (excluding Earth & Sun to avoid generic noise)
     TargetBody("gcat:001:Mercury", "Mercury", "Planet", ("Mercury",), ("venus", "mars", "sun", "planet", "orbit", "solar", "mercurian"), "high", ("mercury",)),
-    TargetBody("gcat:002:Venus", "Venus", "Planet", ("Venus",), ("venusian", "mars", "mercury", "earth", "planet", "orbit", "clouds", "atmosphere"), "medium", ("venus",)),
-    TargetBody("gcat:004:Mars", "Mars", "Planet", ("Mars",), ("martian", "phobos", "deimos", "earth", "orbit", "planet", "venus", "jupiter"), "medium", ("mars", "martian")),
-    TargetBody("gcat:005:Jupiter", "Jupiter", "Planet", ("Jupiter",), ("jovian", "saturn", "mars", "europa", "ganymede", "io", "callisto", "planet", "orbit"), "medium", ("jupiter", "jovian")),
-    TargetBody("gcat:006:Saturn", "Saturn", "Planet", ("Saturn",), ("saturnian", "titan", "rings", "jupiter", "enceladus", "iapetus", "planet", "orbit"), "medium", ("saturn",)),
-    TargetBody("gcat:007:Uranus", "Uranus", "Planet", ("Uranus",), ("neptune", "saturn", "jupiter", "titania", "oberon", "miranda", "planet", "orbit"), "low", ("uranus",)),
-    TargetBody("gcat:008:Neptune", "Neptune", "Planet", ("Neptune",), ("uranus", "pluto", "triton", "saturn", "planet", "orbit"), "medium", ("neptune",)),
+    TargetBody("gcat:002:Venus", "Venus", "Planet", ("Venus",), ("venusian", "mars", "mercury", "planet", "orbit", "clouds", "atmosphere", "solar"), "medium", ("venus",)),
+    TargetBody("gcat:004:Mars", "Mars", "Planet", ("Mars",), ("martian", "phobos", "deimos", "orbit", "planet", "venus", "jupiter", "solar"), "medium", ("mars", "martian")),
+    TargetBody("gcat:005:Jupiter", "Jupiter", "Planet", ("Jupiter",), ("jovian", "saturn", "mars", "europa", "ganymede", "io", "callisto", "planet", "orbit", "solar"), "medium", ("jupiter", "jovian")),
+    TargetBody("gcat:006:Saturn", "Saturn", "Planet", ("Saturn",), ("saturnian", "titan", "rings", "jupiter", "enceladus", "iapetus", "planet", "orbit", "solar"), "medium", ("saturn",)),
+    TargetBody("gcat:007:Uranus", "Uranus", "Planet", ("Uranus",), ("neptune", "saturn", "jupiter", "titania", "oberon", "miranda", "planet", "orbit", "solar"), "low", ("uranus",), 1781),
+    TargetBody("gcat:008:Neptune", "Neptune", "Planet", ("Neptune",), ("uranus", "triton", "saturn", "jupiter", "planet", "planets", "orbit", "solar", "telescope"), "medium", ("neptune",), 1846),
     # Earth's Moon (strict astronomical cues to avoid poetic "the moon")
-    TargetBody("gcat:301:Luna", "Luna", "Moon", ("Luna", "Moon"), ("lunar", "crater", "craters", "tycho", "mare", "apollo", "earth", "orbit", "spaceship", "dome", "airlock", "colony", "tranquility"), "strict_parent", ("luna", "moondust", "moon")),
+    TargetBody("gcat:301:Luna", "Luna", "Moon", ("Luna", "Moon"), ("lunar", "crater", "craters", "tycho", "mare", "apollo", "orbit", "spaceship", "dome", "airlock", "colony", "tranquility", "selenite", "selenites", "cavorite", "projectile", "telescope"), "strict_parent", ("luna", "moondust", "moon")),
     # Mars moons
-    TargetBody("gcat:401:Phobos", "Phobos", "Moon", ("Phobos",), ("mars", "martian", "deimos", "moon", "moons", "orbit"), "low", ("phobos",)),
-    TargetBody("gcat:402:Deimos", "Deimos", "Moon", ("Deimos",), ("mars", "martian", "phobos", "moon", "moons", "orbit"), "low", ("deimos",)),
+    TargetBody("gcat:401:Phobos", "Phobos", "Moon", ("Phobos",), ("mars", "martian", "deimos", "moon", "moons", "orbit"), "low", ("phobos",), 1877),
+    TargetBody("gcat:402:Deimos", "Deimos", "Moon", ("Deimos",), ("mars", "martian", "phobos", "moon", "moons", "orbit"), "low", ("deimos",), 1877),
     # Galilean moons
-    TargetBody("gcat:501:Io", "Io", "Moon", ("Io",), ("jupiter", "jovian", "europa", "ganymede", "callisto", "moon", "volcano", "sulfur", "orbit"), "strict_parent", ()),
-    TargetBody("gcat:502:Europa", "Europa", "Moon", ("Europa",), ("jupiter", "jovian", "ganymede", "io", "callisto", "moon", "ice", "orbit", "ocean"), "high", ("europa",)),
-    TargetBody("gcat:503:Ganymede", "Ganymede", "Moon", ("Ganymede",), ("jupiter", "jovian", "europa", "io", "callisto", "moon", "orbit"), "low", ("ganymede",)),
-    TargetBody("gcat:504:Callisto", "Callisto", "Moon", ("Callisto",), ("jupiter", "jovian", "europa", "ganymede", "io", "moon", "orbit"), "low", ("callisto",)),
+    TargetBody("gcat:501:Io", "Io", "Moon", ("Io",), ("jupiter", "jovian", "europa", "ganymede", "callisto", "moon", "volcano", "sulfur", "orbit"), "strict_parent", (), 1610),
+    TargetBody("gcat:502:Europa", "Europa", "Moon", ("Europa",), ("jupiter", "jovian", "ganymede", "io", "callisto", "moon", "ice", "orbit", "ocean"), "high", ("europa",), 1610),
+    TargetBody("gcat:503:Ganymede", "Ganymede", "Moon", ("Ganymede",), ("jupiter", "jovian", "europa", "io", "callisto", "moon", "orbit"), "low", ("ganymede",), 1610),
+    TargetBody("gcat:504:Callisto", "Callisto", "Moon", ("Callisto",), ("jupiter", "jovian", "europa", "ganymede", "io", "moon", "orbit"), "low", ("callisto",), 1610),
     # Saturn moons
-    TargetBody("gcat:606:Titan", "Titan", "Moon", ("Titan",), ("saturn", "saturnian", "enceladus", "iapetus", "methane", "moon", "orbit", "rings"), "high", ("titan",)),
-    TargetBody("gcat:602:Enceladus", "Enceladus", "Moon", ("Enceladus",), ("saturn", "saturnian", "titan", "iapetus", "moon", "ice", "orbit"), "low", ("enceladus",)),
-    TargetBody("gcat:608:Iapetus", "Iapetus", "Moon", ("Iapetus",), ("saturn", "saturnian", "titan", "enceladus", "moon", "orbit"), "low", ("iapetus",)),
-    TargetBody("gcat:605:Rhea", "Rhea", "Moon", ("Rhea",), ("saturn", "saturnian", "titan", "dione", "tethys", "moon", "orbit"), "strict_parent", ()),
-    TargetBody("gcat:604:Dione", "Dione", "Moon", ("Dione",), ("saturn", "saturnian", "titan", "rhea", "tethys", "moon", "orbit"), "strict_parent", ()),
-    TargetBody("gcat:603:Tethys", "Tethys", "Moon", ("Tethys",), ("saturn", "saturnian", "titan", "rhea", "dione", "moon", "orbit"), "strict_parent", ()),
-    TargetBody("gcat:601:Mimas", "Mimas", "Moon", ("Mimas",), ("saturn", "saturnian", "titan", "enceladus", "moon", "orbit"), "strict_parent", ()),
-    TargetBody("gcat:607:Hyperion", "Hyperion", "Moon", ("Hyperion",), ("saturn", "saturnian", "titan", "iapetus", "moon", "orbit"), "strict_parent", ()),
-    TargetBody("gcat:609:Phoebe", "Phoebe", "Moon", ("Phoebe",), ("saturn", "saturnian", "titan", "iapetus", "moon", "orbit"), "strict_parent", ()),
+    TargetBody("gcat:606:Titan", "Titan", "Moon", ("Titan",), ("saturn", "saturnian", "enceladus", "iapetus", "methane", "moon", "orbit", "rings"), "high", ("titan",), 1655),
+    TargetBody("gcat:602:Enceladus", "Enceladus", "Moon", ("Enceladus",), ("saturn", "saturnian", "titan", "iapetus", "moon", "ice", "orbit"), "low", ("enceladus",), 1789),
+    TargetBody("gcat:608:Iapetus", "Iapetus", "Moon", ("Iapetus",), ("saturn", "saturnian", "titan", "enceladus", "moon", "orbit"), "low", ("iapetus",), 1671),
+    TargetBody("gcat:605:Rhea", "Rhea", "Moon", ("Rhea",), ("saturn", "saturnian", "titan", "dione", "tethys", "moon", "orbit"), "strict_parent", (), 1672),
+    TargetBody("gcat:604:Dione", "Dione", "Moon", ("Dione",), ("saturn", "saturnian", "titan", "rhea", "tethys", "moon", "orbit"), "strict_parent", (), 1684),
+    TargetBody("gcat:603:Tethys", "Tethys", "Moon", ("Tethys",), ("saturn", "saturnian", "titan", "rhea", "dione", "moon", "orbit"), "strict_parent", (), 1684),
+    TargetBody("gcat:601:Mimas", "Mimas", "Moon", ("Mimas",), ("saturn", "saturnian", "titan", "enceladus", "moon", "orbit"), "strict_parent", (), 1789),
+    TargetBody("gcat:607:Hyperion", "Hyperion", "Moon", ("Hyperion",), ("saturn", "saturnian", "titan", "iapetus", "moon", "orbit"), "strict_parent", (), 1848),
+    TargetBody("gcat:609:Phoebe", "Phoebe", "Moon", ("Phoebe",), ("saturn", "saturnian", "titan", "iapetus", "moon", "orbit"), "strict_parent", (), 1898),
     # Uranus, Neptune & Pluto moons
-    TargetBody("gcat:703:Titania", "Titania", "Moon", ("Titania",), ("uranus", "oberon", "miranda", "umbriel", "moon", "orbit"), "strict_parent", ()),
-    TargetBody("gcat:704:Oberon", "Oberon", "Moon", ("Oberon",), ("uranus", "titania", "miranda", "umbriel", "moon", "orbit"), "strict_parent", ()),
-    TargetBody("gcat:705:Miranda", "Miranda", "Moon", ("Miranda",), ("uranus", "titania", "oberon", "ariel", "moon", "orbit"), "strict_parent", ()),
-    TargetBody("gcat:701:Ariel", "Ariel", "Moon", ("Ariel",), ("uranus", "titania", "oberon", "umbriel", "moon", "orbit"), "strict_parent", ()),
-    TargetBody("gcat:702:Umbriel", "Umbriel", "Moon", ("Umbriel",), ("uranus", "titania", "oberon", "ariel", "moon", "orbit"), "low", ()),
-    TargetBody("gcat:801:Triton", "Triton", "Moon", ("Triton",), ("neptune", "neptunian", "pluto", "moon", "orbit"), "high", ("triton",)),
-    TargetBody("gcat:901:Charon", "Charon", "Moon", ("Charon",), ("pluto", "plutonian", "moon", "orbit", "kuiper"), "high", ("charon",)),
+    TargetBody("gcat:703:Titania", "Titania", "Moon", ("Titania",), ("uranus", "uranian", "oberon", "miranda", "umbriel", "moon", "orbit"), "strict_parent", (), 1787),
+    TargetBody("gcat:704:Oberon", "Oberon", "Moon", ("Oberon",), ("uranus", "uranian", "titania", "miranda", "umbriel", "moon", "orbit"), "strict_parent", (), 1787),
+    TargetBody("gcat:705:Miranda", "Miranda", "Moon", ("Miranda",), ("uranus", "uranian", "titania", "oberon", "ariel", "moon", "orbit"), "strict_parent", (), 1948),
+    TargetBody("gcat:701:Ariel", "Ariel", "Moon", ("Ariel",), ("uranus", "uranian", "titania", "oberon", "umbriel", "moon", "orbit"), "strict_parent", (), 1851),
+    TargetBody("gcat:702:Umbriel", "Umbriel", "Moon", ("Umbriel",), ("uranus", "uranian", "saturn", "jupiter", "neptune", "titan", "moon", "moons", "orbit"), "strict_parent", (), 1851),
+    TargetBody("gcat:801:Triton", "Triton", "Moon", ("Triton",), ("neptune", "neptunian", "pluto", "moon", "orbit"), "high", ("triton",), 1846),
+    TargetBody("gcat:901:Charon", "Charon", "Moon", ("Charon",), ("pluto", "plutonian", "kuiper", "orbit"), "strict_parent", ("charon",), 1978),
     # Dwarf planets & major asteroids
-    TargetBody("gcat:009:Pluto", "Pluto", "Dwarf Planet / Major World", ("Pluto",), ("neptune", "uranus", "charon", "planet", "orbit", "solar", "kuiper"), "medium", ("pluto",)),
-    TargetBody("gcat:(1):Ceres", "Ceres", "Dwarf Planet / Major World", ("Ceres",), ("asteroid", "asteroids", "belt", "vesta", "pallas", "mars", "jupiter", "orbit", "planetoid"), "medium", ("ceres",)),
-    TargetBody("gcat:(4):Vesta", "Vesta", "Dwarf Planet / Major World", ("Vesta",), ("asteroid", "asteroids", "belt", "ceres", "pallas", "juno", "orbit", "planetoid"), "high", ("vesta",)),
-    TargetBody("gcat:(2):Pallas", "Pallas", "Dwarf Planet / Major World", ("Pallas",), ("asteroid", "asteroids", "belt", "ceres", "vesta", "juno", "orbit", "planetoid"), "strict_parent", ()),
-    TargetBody("sbdb:3", "3 Juno", "Asteroid", ("Juno",), ("asteroid", "asteroids", "belt", "ceres", "vesta", "pallas", "planetoid"), "strict_parent", ()),
-    TargetBody("gcat:(433):Eros", "Eros", "Asteroid", ("Eros",), ("asteroid", "asteroids", "belt", "orbit", "mars", "planetoid", "spacecraft"), "strict_parent", ()),
-    TargetBody("sbdb:1566", "1566 Icarus", "Asteroid", ("Icarus",), ("asteroid", "asteroids", "orbit", "perihelion", "sun", "planetoid"), "strict_parent", ()),
-    TargetBody("gcat:(136199):Eris", "Eris", "Dwarf Planet / Major World", ("Eris",), ("pluto", "kuiper", "dwarf", "planet", "orbit", "sedna"), "strict_parent", ()),
-    TargetBody("gcat:(90377):Sedna", "Sedna", "Dwarf Planet / Major World", ("Sedna",), ("pluto", "kuiper", "oort", "planetoid", "orbit"), "strict_parent", ()),
+    TargetBody("gcat:009:Pluto", "Pluto", "Dwarf Planet / Major World", ("Pluto",), ("neptune", "uranus", "charon", "planet", "orbit", "solar", "kuiper"), "medium", ("pluto",), 1930),
+    TargetBody("gcat:(1):Ceres", "Ceres", "Dwarf Planet / Major World", ("Ceres",), ("asteroid", "asteroids", "belt", "vesta", "pallas", "mars", "jupiter", "orbit", "planetoid"), "medium", ("ceres",), 1801),
+    TargetBody("gcat:(4):Vesta", "Vesta", "Dwarf Planet / Major World", ("Vesta",), ("asteroid", "asteroids", "belt", "ceres", "pallas", "juno", "orbit", "planetoid"), "high", ("vesta",), 1807),
+    TargetBody("gcat:(2):Pallas", "Pallas", "Dwarf Planet / Major World", ("Pallas",), ("asteroid", "asteroids", "belt", "ceres", "vesta", "juno", "orbit", "planetoid"), "strict_parent", (), 1802),
+    TargetBody("sbdb:3", "3 Juno", "Asteroid", ("Juno",), ("asteroid", "asteroids", "belt", "ceres", "vesta", "pallas", "planetoid"), "strict_parent", (), 1804),
+    TargetBody("gcat:(433):Eros", "Eros", "Asteroid", ("Eros",), ("asteroid", "asteroids", "belt", "orbit", "mars", "planetoid", "spacecraft"), "strict_parent", (), 1898),
+    TargetBody("sbdb:1566", "1566 Icarus", "Asteroid", ("Icarus",), ("asteroid", "asteroids", "orbit", "perihelion", "sun", "planetoid"), "strict_parent", (), 1949),
+    TargetBody("gcat:(136199):Eris", "Eris", "Dwarf Planet / Major World", ("Eris",), ("pluto", "kuiper", "dwarf", "planet", "orbit", "sedna"), "strict_parent", (), 2005),
+    TargetBody("gcat:(90377):Sedna", "Sedna", "Dwarf Planet / Major World", ("Sedna",), ("pluto", "kuiper", "oort", "planetoid", "orbit"), "strict_parent", (), 2003),
     # Famous comets
-    TargetBody("gcat:1P/:Halley", "Halley", "Comet", ("Halley",), ("comet", "comets", "tail", "orbit", "perihelion", "solar"), "high", ("halley",)),
-    TargetBody("sbdb:2P", "Encke", "Comet", ("Encke",), ("comet", "comets", "orbit", "perihelion"), "strict_parent", ()),
+    TargetBody("gcat:1P/:Halley", "Halley", "Comet", ("Halley",), ("comet", "comets", "tail", "orbit", "perihelion", "solar"), "high", ("halley",), 1705),
+    TargetBody("sbdb:2P", "Encke", "Comet", ("Encke",), ("comet", "comets", "orbit", "perihelion"), "strict_parent", (), 1819),
 )
 
 # Transparent post-2010 + iconic solar-system SF supplement for works absent from HathiTrust
@@ -290,22 +291,41 @@ MODERN_SF_SUPPLEMENT: tuple[dict[str, Any], ...] = (
 SPACE_CUES = frozenset({
     "orbit", "orbital", "orbits", "orbiting", "planet", "planets", "planetary",
     "moon", "moons", "lunar", "asteroid", "asteroids", "comet", "comets",
-    "spacecraft", "spaceship", "ship", "rocket", "rockets", "shuttle", "lander",
+    "spacecraft", "spaceship", "rocket", "rockets", "shuttle", "lander",
     "crater", "craters", "gravity", "atmosphere", "vacuum", "airlock", "spacesuit",
     "dome", "domes", "colony", "colonies", "colonists", "astronaut", "astronauts",
-    "solar", "sun", "earth", "mars", "martian", "jupiter", "jovian", "saturn",
-    "venus", "mercury", "neptune", "uranus", "pluto", "telescope", "trajectory",
-    "fuel", "thrusters", "propulsion", "kilometers", "km", "surface", "dust",
+    "solar", "sun", "mars", "martian", "jupiter", "jovian", "saturn", "saturnian",
+    "venus", "venusian", "mercury", "mercurian", "neptune", "neptunian", "uranus",
+    "uranian", "pluto", "plutonian", "telescope", "observatory", "astronomer",
+    "astronomy", "trajectory", "satellite", "satellites", "selenite", "selenites",
+    "cavorite", "fuel", "thrusters", "propulsion", "kilometers", "km", "surface", "dust",
+})
+
+# Explicit astronomical/spaceflight terms that genuinely indicate planetary context
+# (excludes ambiguous god names, nautical words, or generic words like "earth"/"surface").
+ASTRO_HARD_CUES = frozenset({
+    "orbit", "orbital", "orbits", "orbiting", "planet", "planets", "planetary",
+    "asteroid", "asteroids", "comet", "comets", "spacecraft", "spaceship",
+    "rocket", "rockets", "astronaut", "astronauts", "telescope", "observatory",
+    "astronomer", "astronomy", "solar", "satellite", "satellites", "crater", "craters",
+    "gravity", "atmosphere", "vacuum", "airlock", "spacesuit", "lunar", "martian",
+    "jovian", "saturnian", "venusian", "mercurian", "uranian", "neptunian",
+    "plutonian", "kuiper", "perihelion", "planetoid", "selenite", "selenites",
+    "cavorite", "moons", "trajectory", "thrusters", "propulsion",
 })
 
 MYTH_OR_NONSPACE_CUES = frozenset({
-    "zeus", "olympus", "goddess", "mythology", "myth", "greek", "roman", "temple",
+    "zeus", "olympus", "goddess", "gods", "deity", "mythology", "myth",
+    "greek", "greeks", "roman", "romans", "temple", "bible",
     "apollo", "athena", "aphrodite", "hera", "hermes", "poseidon", "hades",
+    "proteus", "nautilus", "neptuni", "ocean", "sea", "sailor", "mermaid",
+    "faerie", "fairy", "shakespeare", "prospero", "midsummer",
+    "astrology", "alchemy", "conj", "martis",
     "thermometer", "barometer", "poison", "chemical", "europe", "european",
 })
 
 STRICT_PARENT_CORE: dict[str, frozenset[str]] = {
-    "gcat:301:Luna": frozenset({"lunar", "crater", "craters", "tycho", "mare", "apollo", "dome", "airlock", "colony", "tranquility", "spacesuit", "spaceship", "rocket", "orbit"}),
+    "gcat:301:Luna": frozenset({"lunar", "crater", "craters", "tycho", "mare", "apollo", "dome", "airlock", "colony", "tranquility", "spacesuit", "spaceship", "rocket", "orbit", "selenite", "selenites", "cavorite", "projectile", "telescope", "observatory"}),
     "gcat:501:Io": frozenset({"jupiter", "jovian", "europa", "ganymede", "callisto"}),
     "gcat:605:Rhea": frozenset({"saturn", "saturnian", "titan", "dione", "tethys", "enceladus"}),
     "gcat:604:Dione": frozenset({"saturn", "saturnian", "titan", "rhea", "tethys", "enceladus"}),
@@ -313,10 +333,15 @@ STRICT_PARENT_CORE: dict[str, frozenset[str]] = {
     "gcat:601:Mimas": frozenset({"saturn", "saturnian", "titan", "enceladus", "rings"}),
     "gcat:607:Hyperion": frozenset({"saturn", "saturnian", "titan", "iapetus", "rings"}),
     "gcat:609:Phoebe": frozenset({"saturn", "saturnian", "titan", "iapetus", "rings"}),
-    "gcat:703:Titania": frozenset({"uranus", "oberon", "miranda", "umbriel"}),
-    "gcat:704:Oberon": frozenset({"uranus", "titania", "miranda", "umbriel"}),
-    "gcat:705:Miranda": frozenset({"uranus", "titania", "oberon", "ariel", "umbriel"}),
-    "gcat:701:Ariel": frozenset({"uranus", "titania", "oberon", "umbriel"}),
+    # Uranian moons: require Uranus itself (never let Shakespeare's fairies Titania/Oberon/Ariel/Miranda validate each other!)
+    "gcat:703:Titania": frozenset({"uranus", "uranian"}),
+    "gcat:704:Oberon": frozenset({"uranus", "uranian"}),
+    "gcat:705:Miranda": frozenset({"uranus", "uranian"}),
+    "gcat:701:Ariel": frozenset({"uranus", "uranian"}),
+    # Umbriel is not a common Shakespearean/human name, but still require outer-planet context (excludes spaceships named Umbriel)
+    "gcat:702:Umbriel": frozenset({"uranus", "uranian", "neptune", "saturn", "jupiter", "titan"}),
+    # Charon must co-occur with Pluto / Kuiper context (never generic Earth's Moon!)
+    "gcat:901:Charon": frozenset({"pluto", "plutonian", "kuiper"}),
     "gcat:(2):Pallas": frozenset({"asteroid", "asteroids", "belt", "ceres", "vesta", "juno", "planetoid"}),
     "sbdb:3": frozenset({"asteroid", "asteroids", "belt", "ceres", "vesta", "pallas", "planetoid"}),
     "gcat:(433):Eros": frozenset({"asteroid", "asteroids", "belt", "planetoid", "orbit", "spacecraft"}),
@@ -327,6 +352,18 @@ STRICT_PARENT_CORE: dict[str, frozenset[str]] = {
 }
 
 TARGET_BY_ID = {t.body_id: t for t in TARGETS}
+FIRST_EDITIONS_PATH = Path(__file__).resolve().parent / "literary_first_editions.json"
+
+
+def load_first_editions() -> dict[str, dict[str, Any]]:
+    """Load checked-in first-publication year metadata keyed by HathiTrust ID."""
+    if not FIRST_EDITIONS_PATH.is_file():
+        return {}
+    try:
+        data = json.loads(FIRST_EDITIONS_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
 
 
 def _cache_dir() -> Path:
@@ -371,7 +408,16 @@ def clean_title_display(raw: str) -> str:
 
 
 def _dedup_key(title: str, author: str) -> tuple[str, str]:
-    t = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+    base = title.strip()
+    # Strip long subtitles after ":" or ";" so identical works with/without subtitles deduplicate,
+    # while keeping short prefixes like "2001: a space odyssey" intact.
+    for sep in (":", ";"):
+        if sep in base:
+            prefix = base.split(sep, 1)[0].strip()
+            if len(re.sub(r"[^a-z0-9]+", "", prefix.lower())) >= 10:
+                base = prefix
+                break
+    t = re.sub(r"[^a-z0-9]+", " ", base.lower()).strip()
     t = re.sub(r"^(the|a|an)\s+", "", t)
     a = re.sub(r"[^a-z0-9]+", " ", author.lower()).strip().split(" ")[0] if author else ""
     return (t[:48], a)
@@ -405,13 +451,26 @@ def _fetch_ef_volume_cached(htid: str, cache_dir: Path) -> dict | None:
         return None
 
 
-def _analyze_volume(htid: str, author_sort: str, raw_title: str, cache_dir: Path) -> dict | None:
+def _analyze_volume(
+    htid: str,
+    author_sort: str,
+    raw_title: str,
+    cache_dir: Path,
+    first_editions: dict[str, dict[str, Any]] | None = None,
+) -> dict | None:
     doc = _fetch_ef_volume_cached(htid, cache_dir)
     if not doc:
         return None
 
     meta = doc.get("metadata") or {}
-    pub_year = _parse_pub_year(meta.get("pubDate"))
+    edition_year = _parse_pub_year(meta.get("pubDate"))
+    fe_rec = (first_editions or {}).get(htid) or {}
+    raw_first = fe_rec.get("first_pub_year")
+    first_pub_year = int(raw_first) if isinstance(raw_first, int) else None
+    first_pub_year_source = fe_rec.get("source") if first_pub_year is not None else None
+    # Canonical display/timeline year prefers verified original first-publication year over reprint scan year
+    pub_year = first_pub_year if first_pub_year is not None else edition_year
+
     pages = (doc.get("features") or {}).get("pages") or []
     total_pages = len(pages)
     if total_pages == 0:
@@ -437,13 +496,20 @@ def _analyze_volume(htid: str, author_sort: str, raw_title: str, cache_dir: Path
 
     refs: list[dict[str, Any]] = []
     for target in TARGETS:
+        # An astronomical body cannot be referenced before its historical discovery year.
+        # (Uses original first_pub_year when known, otherwise edition_year.)
+        if target.discovery_year is not None and pub_year is not None and pub_year < target.discovery_year:
+            continue
+
         confident_mentions = 0
         confident_pages: list[int] = []
         parent_cue_pages = 0
+        hard_astro_pages = 0
         confidence_sum = 0.0
 
         strict_core = STRICT_PARENT_CORE.get(target.body_id)
         parent_set = set(target.parent_cues)
+        target_lower = {tok.lower() for tok in target.tokens}
 
         for seq, tpc, lower_words in page_caches:
             page_nnp = 0
@@ -456,7 +522,7 @@ def _analyze_volume(htid: str, author_sort: str, raw_title: str, cache_dir: Path
                 c_nnp = pos_map.get("NNP", 0) + pos_map.get("NNPS", 0)
                 # For "Moon" under Luna, require explicit NNP + space-flight book density
                 if target.body_id == "gcat:301:Luna" and tok == "Moon":
-                    if space_ratio < 0.14 or c_nnp == 0:
+                    if space_ratio < 0.08 or c_nnp == 0:
                         continue
                     page_nnp += c_nnp
                     page_any += c_nnp
@@ -474,17 +540,26 @@ def _analyze_volume(htid: str, author_sort: str, raw_title: str, cache_dir: Path
             if effective == 0:
                 continue
 
-            space_overlap = len(lower_words & SPACE_CUES)
-            parent_overlap = len(lower_words & parent_set)
-            myth_overlap = len(lower_words & MYTH_OR_NONSPACE_CUES)
+            # Exclude the target's own token so a planet's own name never self-boosts space_overlap
+            other_words = lower_words - target_lower
+            space_overlap = len(other_words & SPACE_CUES)
+            hard_astro_overlap = len(other_words & ASTRO_HARD_CUES)
+            parent_overlap = len(other_words & parent_set)
+            myth_overlap = len(other_words & MYTH_OR_NONSPACE_CUES)
 
             if strict_core is not None:
-                # Must have explicit astronomical parent/sibling cue on the page
-                if len(lower_words & strict_core) == 0:
+                # Must have explicit astronomical parent cue on the page
+                if len(other_words & strict_core) == 0:
                     continue
+                # For Umbriel without explicit "uranus" on the page, also require astronomical mechanics cue
+                if target.body_id == "gcat:702:Umbriel" and not (other_words & {"uranus", "uranian"}):
+                    if hard_astro_overlap == 0:
+                        continue
 
-            if parent_overlap > 0:
-                parent_cue_pages += 1
+            # Even low-ambiguity mythological names (Ganymede, Uranus, Phobos, Iapetus) need at least
+            # one space or parent cue on the page so isolated classical/mythic references never leak.
+            if target.ambiguity == "low" and space_overlap == 0 and parent_overlap == 0:
+                continue
 
             score = 0.0
             if target.ambiguity == "low":
@@ -499,8 +574,12 @@ def _analyze_volume(htid: str, author_sort: str, raw_title: str, cache_dir: Path
             score += min(0.35, space_overlap * 0.09)
             score += min(0.40, parent_overlap * 0.22)
             score += min(0.20, space_ratio * 0.50)
-            if myth_overlap >= 2 and parent_overlap == 0:
+
+            # Penalize mythological / nautical / astrological pages unless strong hard astronomical cues exist
+            if myth_overlap >= 2 and hard_astro_overlap < 2:
                 score -= 0.45
+            elif myth_overlap >= 1 and hard_astro_overlap == 0 and target.ambiguity in ("medium", "high"):
+                score -= 0.30
 
             threshold = (
                 0.50
@@ -513,14 +592,25 @@ def _analyze_volume(htid: str, author_sort: str, raw_title: str, cache_dir: Path
                 confident_mentions += effective
                 confident_pages.append(seq)
                 confidence_sum += min(1.0, score)
+                if parent_overlap > 0:
+                    parent_cue_pages += 1
+                if hard_astro_overlap > 0:
+                    hard_astro_pages += 1
 
         # Book-level sanity gate for high-ambiguity terms (require at least 1 parent cue
         # across the book so non-space novels like "Titan's Daughter" or "Body of Glass" never leak!)
         if target.ambiguity in ("high", "strict_parent") and parent_cue_pages == 0:
             continue
 
+        # Non-space books (space_ratio < 0.03) must have both an explicit parent cue and a hard
+        # astronomical cue (e.g. "orbit", "planet", "telescope") to prevent fantasy/mythology leaks
+        # while still preserving genuine astronomical metaphors (e.g. Verne's Uranus/Neptune orbit).
+        if space_ratio < 0.03 and (parent_cue_pages == 0 or hard_astro_pages == 0):
+            continue
+
         # Require >=2 mentions for medium/high/strict terms, or >=1 for unambiguous bodies (Phobos, Ganymede, etc.)
-        min_mentions = 1 if target.ambiguity == "low" else 2
+        # and Umbriel (which already passed strict outer-planet + astronomical-mechanics page gating).
+        min_mentions = 1 if (target.ambiguity == "low" or target.body_id == "gcat:702:Umbriel") else 2
         if confident_mentions < min_mentions:
             continue
 
@@ -566,6 +656,9 @@ def _analyze_volume(htid: str, author_sort: str, raw_title: str, cache_dir: Path
             "author": author_display,
             "author_sort": author_sort.strip(),
             "pub_year": pub_year,
+            "first_pub_year": first_pub_year,
+            "edition_year": edition_year,
+            "first_pub_year_source": first_pub_year_source,
             "page_count": total_pages,
             "space_page_ratio": round(space_ratio, 3),
             "referenced_body_count": len(refs),
@@ -581,6 +674,7 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
     """Run the two-phase SF discovery + HathiTrust EF v2.5 scan and return
     (books_table, references_table)."""
     cache_dir = _cache_dir()
+    first_editions = load_first_editions()
 
     # Phase 1: load & deduplicate curated SF workset
     req = urllib.request.Request(SCIFI_TSV_URL, headers=HEADERS)
@@ -609,7 +703,7 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
     covered_works: set[tuple[str, str]] = set()
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
-        futs = [pool.submit(_analyze_volume, h, a, t, cache_dir) for h, a, t in candidates]
+        futs = [pool.submit(_analyze_volume, h, a, t, cache_dir, first_editions) for h, a, t in candidates]
         for fut in concurrent.futures.as_completed(futs):
             res = fut.result()
             if not res:
@@ -653,6 +747,9 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
                     "author": entry["author"],
                     "author_sort": entry["author_sort"],
                     "pub_year": entry["pub_year"],
+                    "first_pub_year": entry["pub_year"],
+                    "edition_year": entry["pub_year"],
+                    "first_pub_year_source": "Modern SF Supplement",
                     "page_count": None,
                     "space_page_ratio": None,
                     "referenced_body_count": len(entry_refs),
@@ -689,6 +786,9 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
             ("author", pa.string()),
             ("author_sort", pa.string()),
             ("pub_year", pa.int64()),
+            ("first_pub_year", pa.int64()),
+            ("edition_year", pa.int64()),
+            ("first_pub_year_source", pa.string()),
             ("page_count", pa.int64()),
             ("space_page_ratio", pa.float64()),
             ("referenced_body_count", pa.int64()),

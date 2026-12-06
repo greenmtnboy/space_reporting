@@ -1,0 +1,3272 @@
+{
+  "coo.31924006462125": {
+    "first_pub_year": 1877,
+    "edition_year": 1976,
+    "source": "Verified Bibliographic Override",
+    "note": "Jules Verne, Hector Servadac / Off on a Comet! (original French 1877; OL had 1878 English)"
+  },
+  "dul1.ark:/13960/t5gb2ss8d": {
+    "first_pub_year": 1901,
+    "edition_year": 1901,
+    "source": "Verified Bibliographic Override",
+    "note": "H. G. Wells, The First Men in the Moon (first book ed. 1901; serialized 1900-1901)"
+  },
+  "hvd.hn5bf5": {
+    "first_pub_year": 1872,
+    "edition_year": 1876,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL41887439W",
+    "ol_title": "Around the World in Eighty Days",
+    "edition_count": 9
+  },
+  "inu.30000007095734": {
+    "first_pub_year": 1971,
+    "edition_year": 1972,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL467288W",
+    "ol_title": "The Stainless Steel Rat Saves the World",
+    "edition_count": 18
+  },
+  "inu.30000009621628": {
+    "first_pub_year": 1982,
+    "edition_year": 1991,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2683595W",
+    "ol_title": "Memoirs of a space traveller",
+    "edition_count": 6
+  },
+  "inu.30000009648548": {
+    "first_pub_year": 1968,
+    "edition_year": 1990,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL16253354W",
+    "ol_title": "More Tales of Pirx the Pilot",
+    "edition_count": 9
+  },
+  "inu.30000035592983": {
+    "first_pub_year": 1994,
+    "edition_year": 1994,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL73320W",
+    "ol_title": "Lyon's pride",
+    "edition_count": 19
+  },
+  "inu.30000081157426": {
+    "first_pub_year": 1968,
+    "edition_year": 2002,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL56833W",
+    "ol_title": "Nova",
+    "edition_count": 31
+  },
+  "inu.30000094835844": {
+    "first_pub_year": 1986,
+    "edition_year": 2004,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46190W",
+    "ol_title": "Robot Dreams",
+    "edition_count": 26
+  },
+  "inu.32000000128217": {
+    "first_pub_year": 1959,
+    "edition_year": 1959,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46387W",
+    "ol_title": "Nine tomorrows",
+    "edition_count": 24
+  },
+  "inu.32000000636839": {
+    "first_pub_year": 1972,
+    "edition_year": 1972,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15072620W",
+    "ol_title": "Un-man, and other novellas",
+    "edition_count": 1
+  },
+  "inu.39000001553515": {
+    "first_pub_year": 1980,
+    "edition_year": 1981,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL8366753W",
+    "ol_title": "Fundamental Disch",
+    "edition_count": 2
+  },
+  "inu.39000002436611": {
+    "first_pub_year": 1951,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL103128W",
+    "ol_title": "The Illustrated Man",
+    "edition_count": 82
+  },
+  "inu.39000002610124": {
+    "first_pub_year": 1977,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL60924W",
+    "ol_title": "Gateway",
+    "edition_count": 25
+  },
+  "inu.39000002841497": {
+    "first_pub_year": 1932,
+    "edition_year": 1963,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3290755W",
+    "ol_title": "Last men in London",
+    "edition_count": 43
+  },
+  "inu.39000003706418": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL13976W",
+    "ol_title": "My name is legion",
+    "edition_count": 5
+  },
+  "mdp.39015000549199": {
+    "first_pub_year": 1968,
+    "edition_year": 1968,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL14924200W",
+    "ol_title": "Digits and Dastards",
+    "edition_count": 5
+  },
+  "mdp.39015000608953": {
+    "first_pub_year": 1967,
+    "edition_year": 1967,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59722W",
+    "ol_title": "The past through tomorrow",
+    "edition_count": 25
+  },
+  "mdp.39015000622822": {
+    "first_pub_year": 1970,
+    "edition_year": 1978,
+    "source": "Verified Bibliographic Override",
+    "note": "Robert A. Heinlein, I Will Fear No Evil (1970; OL had typo 1960)"
+  },
+  "mdp.39015000625254": {
+    "first_pub_year": 1957,
+    "edition_year": 1967,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL34636219W",
+    "ol_title": "Three Novels",
+    "edition_count": 3
+  },
+  "mdp.39015001151276": {
+    "first_pub_year": 1955,
+    "edition_year": 1978,
+    "source": "Verified Bibliographic Override",
+    "note": "Philip K. Dick, A Handful of Darkness (1955; OL had 1966)"
+  },
+  "mdp.39015002289877": {
+    "first_pub_year": 1971,
+    "edition_year": 1971,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59858W",
+    "ol_title": "The Lathe of Heaven",
+    "edition_count": 40
+  },
+  "mdp.39015002701798": {
+    "first_pub_year": 1951,
+    "edition_year": 1952,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17406W",
+    "ol_title": "The Sands of Mars",
+    "edition_count": 37
+  },
+  "mdp.39015003449090": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Verified Bibliographic Override",
+    "note": "Ray Bradbury, Long After Midnight (1976; OL had author birth year 1920)"
+  },
+  "mdp.39015003465583": {
+    "first_pub_year": 1971,
+    "edition_year": 1973,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL265520W",
+    "ol_title": "Vermilion Sands",
+    "edition_count": 8
+  },
+  "mdp.39015003491696": {
+    "first_pub_year": 1973,
+    "edition_year": 1973,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL29311724W",
+    "ol_title": "The Queen of Air and Darkness and Other Stories",
+    "edition_count": 1
+  },
+  "mdp.39015003491720": {
+    "first_pub_year": 1970,
+    "edition_year": 1970,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL90522W",
+    "ol_title": "Tales of the Flying Mountains",
+    "edition_count": 3
+  },
+  "mdp.39015003665547": {
+    "first_pub_year": 1974,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL271163W",
+    "ol_title": "The Forever War",
+    "edition_count": 44
+  },
+  "mdp.39015003756627": {
+    "first_pub_year": 1955,
+    "edition_year": 1955,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17401W",
+    "ol_title": "Earthlight",
+    "edition_count": 15
+  },
+  "mdp.39015003862292": {
+    "first_pub_year": 1955,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL473292W",
+    "ol_title": "Sargasso of Space",
+    "edition_count": 25
+  },
+  "mdp.39015003900720": {
+    "first_pub_year": 1981,
+    "edition_year": 1981,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15335839W",
+    "ol_title": "The cosmic carnival of Stanisław Lem",
+    "edition_count": 1
+  },
+  "mdp.39015003928853": {
+    "first_pub_year": 1925,
+    "edition_year": 1950,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL150798W",
+    "ol_title": "Ralph 124C 41+",
+    "edition_count": 13
+  },
+  "mdp.39015003972067": {
+    "first_pub_year": 1975,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL90531W",
+    "ol_title": "The long way home",
+    "edition_count": 4
+  },
+  "mdp.39015003972075": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15072618W",
+    "ol_title": "Two worlds",
+    "edition_count": 1
+  },
+  "mdp.39015004264415": {
+    "first_pub_year": 1970,
+    "edition_year": 1970,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL53400W",
+    "ol_title": "Cities in Flight",
+    "edition_count": 22
+  },
+  "mdp.39015004265453": {
+    "first_pub_year": 1983,
+    "edition_year": 1983,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL108289W",
+    "ol_title": "Against infinity",
+    "edition_count": 9
+  },
+  "mdp.39015004691096": {
+    "first_pub_year": 1968,
+    "edition_year": 1968,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1960450W",
+    "ol_title": "Men and machines",
+    "edition_count": 5
+  },
+  "mdp.39015004821446": {
+    "first_pub_year": 1977,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL4088382W",
+    "ol_title": "A Heritage of Stars",
+    "edition_count": 11
+  },
+  "mdp.39015004878867": {
+    "first_pub_year": 1963,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2172473W",
+    "ol_title": "The Game-players of Titan",
+    "edition_count": 19
+  },
+  "mdp.39015004924760": {
+    "first_pub_year": 1966,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59850W",
+    "ol_title": "Rocannon's World",
+    "edition_count": 26
+  },
+  "mdp.39015005014173": {
+    "first_pub_year": 1968,
+    "edition_year": 1968,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL73869W",
+    "ol_title": "Fun With Your New Head",
+    "edition_count": 5
+  },
+  "mdp.39015005085272": {
+    "first_pub_year": 1964,
+    "edition_year": 1964,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL44156094W",
+    "ol_title": "The Rest of the Robots",
+    "edition_count": 1
+  },
+  "mdp.39015005104842": {
+    "first_pub_year": 1967,
+    "edition_year": 1967,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL53391W",
+    "ol_title": "A torrent of faces",
+    "edition_count": 12
+  },
+  "mdp.39015005165686": {
+    "first_pub_year": 1952,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17416W",
+    "ol_title": "Islands in the Sky",
+    "edition_count": 28
+  },
+  "mdp.39015005179976": {
+    "first_pub_year": 1977,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL20886280W",
+    "ol_title": "The Early Science Fiction Stories of Thomas M. Disch",
+    "edition_count": 1
+  },
+  "mdp.39015005228989": {
+    "first_pub_year": 1973,
+    "edition_year": 1973,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1960548W",
+    "ol_title": "Other Dimensions",
+    "edition_count": 2
+  },
+  "mdp.39015005320745": {
+    "first_pub_year": 1966,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL56834W",
+    "ol_title": "Babel-17",
+    "edition_count": 46
+  },
+  "mdp.39015005461473": {
+    "first_pub_year": 1972,
+    "edition_year": 1972,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46191W",
+    "ol_title": "The early Asimov ; or, Eleven years of trying",
+    "edition_count": 9
+  },
+  "mdp.39015005513612": {
+    "first_pub_year": 1977,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL21808W",
+    "ol_title": "Supermind",
+    "edition_count": 5
+  },
+  "mdp.39015005690295": {
+    "first_pub_year": 1947,
+    "edition_year": 1947,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59731W",
+    "ol_title": "Rocket Ship Galileo",
+    "edition_count": 24
+  },
+  "mdp.39015005717510": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL506245W",
+    "ol_title": "Somerset dreams and other fictions",
+    "edition_count": 3
+  },
+  "mdp.39015005766350": {
+    "first_pub_year": 1956,
+    "edition_year": 1956,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17396W",
+    "ol_title": "Reach for Tomorrow",
+    "edition_count": 14
+  },
+  "mdp.39015005791242": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL38946329W",
+    "ol_title": "The Night Face and Other Stories",
+    "edition_count": 1
+  },
+  "mdp.39015005888139": {
+    "first_pub_year": 1980,
+    "edition_year": 1981,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59703W",
+    "ol_title": "Expanded Universe",
+    "edition_count": 9
+  },
+  "mdp.39015005888147": {
+    "first_pub_year": 1963,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15828333W",
+    "ol_title": "The Starchild Trilogy",
+    "edition_count": 18
+  },
+  "mdp.39015006577798": {
+    "first_pub_year": 1960,
+    "edition_year": 1963,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59735W",
+    "ol_title": "Podkayne of Mars",
+    "edition_count": 48
+  },
+  "mdp.39015006577806": {
+    "first_pub_year": 1951,
+    "edition_year": 1951,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59734W",
+    "ol_title": "The Green Hills of Earth",
+    "edition_count": 34
+  },
+  "mdp.39015007043006": {
+    "first_pub_year": 1948,
+    "edition_year": 1948,
+    "source": "Verified Bibliographic Override",
+    "note": "Robert A. Heinlein, Beyond This Horizon (first book ed. 1948; serialized 1942; OL had typo 1940)"
+  },
+  "mdp.39015008096565": {
+    "first_pub_year": 1983,
+    "edition_year": 1983,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL510446W",
+    "ol_title": "The integral trees",
+    "edition_count": 15
+  },
+  "mdp.39015008199468": {
+    "first_pub_year": 1968,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL90545W",
+    "ol_title": "Satan’s World",
+    "edition_count": 8
+  },
+  "mdp.39015008380167": {
+    "first_pub_year": 1978,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17403W",
+    "ol_title": "The Fountains of Paradise",
+    "edition_count": 35
+  },
+  "mdp.39015008381033": {
+    "first_pub_year": 1970,
+    "edition_year": 1981,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL893504W",
+    "ol_title": "The worlds of Frank Herbert",
+    "edition_count": 10
+  },
+  "mdp.39015008384243": {
+    "first_pub_year": 1975,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46345W",
+    "ol_title": "Buy Jupiter, and other stories",
+    "edition_count": 25
+  },
+  "mdp.39015008513858": {
+    "first_pub_year": 1968,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL273065W",
+    "ol_title": "Flesh",
+    "edition_count": 12
+  },
+  "mdp.39015008543418": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL510443W",
+    "ol_title": "A world out of time",
+    "edition_count": 12
+  },
+  "mdp.39015008551809": {
+    "first_pub_year": 1983,
+    "edition_year": 1983,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL461318W",
+    "ol_title": "Worlds apart",
+    "edition_count": 9
+  },
+  "mdp.39015008600119": {
+    "first_pub_year": 1984,
+    "edition_year": 1984,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL10570487W",
+    "ol_title": "Stars in my pocket like grains of sand",
+    "edition_count": 11
+  },
+  "mdp.39015008613708": {
+    "first_pub_year": 1961,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1840405W",
+    "ol_title": "The lovers",
+    "edition_count": 8
+  },
+  "mdp.39015008633565": {
+    "first_pub_year": 1967,
+    "edition_year": 1967,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL155442W",
+    "ol_title": "Soldier, Ask Not",
+    "edition_count": 14
+  },
+  "mdp.39015008635644": {
+    "first_pub_year": 1960,
+    "edition_year": 1962,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL43382431W",
+    "ol_title": "The Twenty-Second Century",
+    "edition_count": 2
+  },
+  "mdp.39015008639448": {
+    "first_pub_year": 1977,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL108296W",
+    "ol_title": "If the stars are gods",
+    "edition_count": 10
+  },
+  "mdp.39015008806088": {
+    "first_pub_year": 1969,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL34708472W",
+    "ol_title": "Across a billion years",
+    "edition_count": 1
+  },
+  "mdp.39015008806955": {
+    "first_pub_year": 1980,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL108288W",
+    "ol_title": "Timescape",
+    "edition_count": 18
+  },
+  "mdp.39015008817374": {
+    "first_pub_year": 1961,
+    "edition_year": 1961,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59688W",
+    "ol_title": "Stranger in a Strange Land",
+    "edition_count": 80
+  },
+  "mdp.39015008903448": {
+    "first_pub_year": 1980,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL58711W",
+    "ol_title": "Sundiver",
+    "edition_count": 22
+  },
+  "mdp.39015008909361": {
+    "first_pub_year": 1980,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL45222110W",
+    "ol_title": "The best of Walter M. Miller, Jr",
+    "edition_count": 1
+  },
+  "mdp.39015008915004": {
+    "first_pub_year": 1957,
+    "edition_year": 1957,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46099W",
+    "ol_title": "Earth is Room Enough",
+    "edition_count": 34
+  },
+  "mdp.39015008920335": {
+    "first_pub_year": 1969,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46166W",
+    "ol_title": "Nightfall and Other Stories",
+    "edition_count": 13
+  },
+  "mdp.39015008955943": {
+    "first_pub_year": 1971,
+    "edition_year": 1971,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL56820W",
+    "ol_title": "Driftglass",
+    "edition_count": 13
+  },
+  "mdp.39015009018329": {
+    "first_pub_year": 1969,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2697371W",
+    "ol_title": "Lord of the Spiders/Blades of Mars",
+    "edition_count": 8
+  },
+  "mdp.39015009049894": {
+    "first_pub_year": 1970,
+    "edition_year": 1970,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL47508W",
+    "ol_title": "The last hurrah of the Golden Horde",
+    "edition_count": 10
+  },
+  "mdp.39015009054787": {
+    "first_pub_year": 1971,
+    "edition_year": 1971,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL31229W",
+    "ol_title": "Briefing for a Descent into Hell",
+    "edition_count": 20
+  },
+  "mdp.39015009101497": {
+    "first_pub_year": 1973,
+    "edition_year": 1973,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL510444W",
+    "ol_title": "Flight of the Horse",
+    "edition_count": 9
+  },
+  "mdp.39015009131031": {
+    "first_pub_year": 1980,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15822W",
+    "ol_title": "The Exiles Trilogy",
+    "edition_count": 6
+  },
+  "mdp.39015010224510": {
+    "first_pub_year": 1937,
+    "edition_year": 1972,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3290739W",
+    "ol_title": "Star Maker",
+    "edition_count": 77
+  },
+  "mdp.39015010314923": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2071476W",
+    "ol_title": "The Best of Jack Vance",
+    "edition_count": 6
+  },
+  "mdp.39015010368176": {
+    "first_pub_year": 1977,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL109500W",
+    "ol_title": "Mortal Engines",
+    "edition_count": 5
+  },
+  "mdp.39015010481029": {
+    "first_pub_year": 1957,
+    "edition_year": 1957,
+    "source": "Verified Bibliographic Override",
+    "note": "Arthur C. Clarke, Tales from the White Hart (1957; OL had typo 1940)"
+  },
+  "mdp.39015010537812": {
+    "first_pub_year": 1967,
+    "edition_year": 1967,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL16046648W",
+    "ol_title": "Thorns",
+    "edition_count": 17
+  },
+  "mdp.39015010691577": {
+    "first_pub_year": 1958,
+    "edition_year": 1958,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL263027W",
+    "ol_title": "The Other Side of the Sky",
+    "edition_count": 8
+  },
+  "mdp.39015010745563": {
+    "first_pub_year": 1969,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL103156W",
+    "ol_title": "I Sing the Body Electric!",
+    "edition_count": 39
+  },
+  "mdp.39015010749433": {
+    "first_pub_year": 1954,
+    "edition_year": 1954,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59720W",
+    "ol_title": "The star beast",
+    "edition_count": 26
+  },
+  "mdp.39015010862301": {
+    "first_pub_year": 1966,
+    "edition_year": 1973,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL13990W",
+    "ol_title": "The Dream Master",
+    "edition_count": 25
+  },
+  "mdp.39015010930090": {
+    "first_pub_year": 1975,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1960630W",
+    "ol_title": "The Feast of St Dionysus",
+    "edition_count": 6
+  },
+  "mdp.39015010933433": {
+    "first_pub_year": 1986,
+    "edition_year": 1986,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46077W",
+    "ol_title": "The Alternate Asimovs (Belief / The End of Eternity / Grow Old Along with Me)",
+    "edition_count": 6
+  },
+  "mdp.39015011054155": {
+    "first_pub_year": 1951,
+    "edition_year": 1953,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL16027965W",
+    "ol_title": "The Demolished Man",
+    "edition_count": 32
+  },
+  "mdp.39015011317164": {
+    "first_pub_year": 1975,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17404W",
+    "ol_title": "Imperial Earth",
+    "edition_count": 15
+  },
+  "mdp.39015011802215": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL155466W",
+    "ol_title": "Home from the Shore",
+    "edition_count": 3
+  },
+  "mdp.39015011815134": {
+    "first_pub_year": 1979,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL20082866W",
+    "ol_title": "Titan",
+    "edition_count": 4
+  },
+  "mdp.39015011820779": {
+    "first_pub_year": 1970,
+    "edition_year": 1982,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL155455W",
+    "ol_title": "Dorsai!",
+    "edition_count": 13
+  },
+  "mdp.39015011874131": {
+    "first_pub_year": 1971,
+    "edition_year": 1971,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL510429W",
+    "ol_title": "All the Myriad Ways",
+    "edition_count": 7
+  },
+  "mdp.39015011876854": {
+    "first_pub_year": 1986,
+    "edition_year": 1986,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17383W",
+    "ol_title": "The Songs of Distant Earth",
+    "edition_count": 12
+  },
+  "mdp.39015011926196": {
+    "first_pub_year": 1970,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL41834W",
+    "ol_title": "Three from the legion",
+    "edition_count": 4
+  },
+  "mdp.39015012064146": {
+    "first_pub_year": 1974,
+    "edition_year": 1974,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL10564205W",
+    "ol_title": "The eighty-minute hour",
+    "edition_count": 7
+  },
+  "mdp.39015012204890": {
+    "first_pub_year": 1977,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL90534W",
+    "ol_title": "Mirkheim",
+    "edition_count": 4
+  },
+  "mdp.39015012204916": {
+    "first_pub_year": 1962,
+    "edition_year": 1962,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL103186W",
+    "ol_title": "R is for Rocket",
+    "edition_count": 21
+  },
+  "mdp.39015012212620": {
+    "first_pub_year": 1974,
+    "edition_year": 1974,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15331302W",
+    "ol_title": "The Mote in God's Eye",
+    "edition_count": 31
+  },
+  "mdp.39015012296722": {
+    "first_pub_year": 1966,
+    "edition_year": 1966,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL103178W",
+    "ol_title": "S is for space",
+    "edition_count": 19
+  },
+  "mdp.39015012296821": {
+    "first_pub_year": 1964,
+    "edition_year": 1976,
+    "source": "Verified Bibliographic Override",
+    "note": "Ray Bradbury, The Machineries of Joy (1964; OL had 1949)"
+  },
+  "mdp.39015012309145": {
+    "first_pub_year": 1965,
+    "edition_year": 1965,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL24194188W",
+    "ol_title": "The winds of limbo",
+    "edition_count": 1
+  },
+  "mdp.39015012428291": {
+    "first_pub_year": 1980,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL103174W",
+    "ol_title": "The Stories of Ray Bradbury",
+    "edition_count": 7
+  },
+  "mdp.39015012910165": {
+    "first_pub_year": 1962,
+    "edition_year": 1962,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL14924295W",
+    "ol_title": "The Wonder Effect",
+    "edition_count": 2
+  },
+  "mdp.39015012974294": {
+    "first_pub_year": 1987,
+    "edition_year": 1987,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46296W",
+    "ol_title": "Fantastic Voyage II",
+    "edition_count": 14
+  },
+  "mdp.39015012994136": {
+    "first_pub_year": 1961,
+    "edition_year": 1961,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL45236457W",
+    "ol_title": "For the flag",
+    "edition_count": 1
+  },
+  "mdp.39015013004034": {
+    "first_pub_year": 1953,
+    "edition_year": 1963,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1911328W",
+    "ol_title": "Stowaway to Mars",
+    "edition_count": 9
+  },
+  "mdp.39015013255701": {
+    "first_pub_year": 1979,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL14868301W",
+    "ol_title": "The stars are the Styx",
+    "edition_count": 3
+  },
+  "mdp.39015013282846": {
+    "first_pub_year": 1972,
+    "edition_year": 1972,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL7920635W",
+    "ol_title": "Entry to elsewhen",
+    "edition_count": 4
+  },
+  "mdp.39015013291920": {
+    "first_pub_year": 1965,
+    "edition_year": 1965,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL90568W",
+    "ol_title": "The Star Fox",
+    "edition_count": 11
+  },
+  "mdp.39015013433738": {
+    "first_pub_year": 1954,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL60884W",
+    "ol_title": "Mission of gravity",
+    "edition_count": 21
+  },
+  "mdp.39015013527448": {
+    "first_pub_year": 1955,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2172509W",
+    "ol_title": "Solar Lottery",
+    "edition_count": 17
+  },
+  "mdp.39015013946481": {
+    "first_pub_year": 1943,
+    "edition_year": 1943,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL43075954W",
+    "ol_title": "Earth's last Citadel",
+    "edition_count": 1
+  },
+  "mdp.39015013952323": {
+    "first_pub_year": 1975,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL60919W",
+    "ol_title": "The best of Frederik Pohl",
+    "edition_count": 7
+  },
+  "mdp.39015013972214": {
+    "first_pub_year": 1961,
+    "edition_year": 1966,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL483565W",
+    "ol_title": "The Soft Machine",
+    "edition_count": 15
+  },
+  "mdp.39015013976405": {
+    "first_pub_year": 1972,
+    "edition_year": 1972,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17389W",
+    "ol_title": "The wind from the sun",
+    "edition_count": 11
+  },
+  "mdp.39015014137973": {
+    "first_pub_year": 1950,
+    "edition_year": 1950,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL101949W",
+    "ol_title": "Gather, darkness!",
+    "edition_count": 24
+  },
+  "mdp.39015014158185": {
+    "first_pub_year": 1988,
+    "edition_year": 1988,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL103185W",
+    "ol_title": "The Toynbee Convector",
+    "edition_count": 21
+  },
+  "mdp.39015014366226": {
+    "first_pub_year": 1951,
+    "edition_year": 1951,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59729W",
+    "ol_title": "The Puppet Masters",
+    "edition_count": 45
+  },
+  "mdp.39015014493129": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15828W",
+    "ol_title": "Millennium",
+    "edition_count": 10
+  },
+  "mdp.39015014493152": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL8260456W",
+    "ol_title": "Colony",
+    "edition_count": 15
+  },
+  "mdp.39015014504024": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL90511W",
+    "ol_title": "The avatar",
+    "edition_count": 5
+  },
+  "mdp.39015014585601": {
+    "first_pub_year": 1968,
+    "edition_year": 1968,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46383W",
+    "ol_title": "Asimov's Mysteries",
+    "edition_count": 22
+  },
+  "mdp.39015014863545": {
+    "first_pub_year": 1961,
+    "edition_year": 1961,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL4088370W",
+    "ol_title": "The trouble with Tycho",
+    "edition_count": 5
+  },
+  "mdp.39015015203865": {
+    "first_pub_year": 1963,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL579067W",
+    "ol_title": "Space Viking",
+    "edition_count": 51
+  },
+  "mdp.39015015344891": {
+    "first_pub_year": 1962,
+    "edition_year": 1962,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL4088353W",
+    "ol_title": "All the traps of earth",
+    "edition_count": 5
+  },
+  "mdp.39015015344909": {
+    "first_pub_year": 1967,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15857795W",
+    "ol_title": "To open the sky",
+    "edition_count": 13
+  },
+  "mdp.39015015386355": {
+    "first_pub_year": 1970,
+    "edition_year": 1970,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL21807W",
+    "ol_title": "Quest for the Future",
+    "edition_count": 6
+  },
+  "mdp.39015016423827": {
+    "first_pub_year": 1964,
+    "edition_year": 1964,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL11360882W",
+    "ol_title": "Tongues of the moon",
+    "edition_count": 6
+  },
+  "mdp.39015016450242": {
+    "first_pub_year": 1973,
+    "edition_year": 1973,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL31395294W",
+    "ol_title": "Time-Jump",
+    "edition_count": 1
+  },
+  "mdp.39015016450267": {
+    "first_pub_year": 1969,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL43376624W",
+    "ol_title": "Timescoop",
+    "edition_count": 2
+  },
+  "mdp.39015016451737": {
+    "first_pub_year": 1962,
+    "edition_year": 1962,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL53397W",
+    "ol_title": "A life for the stars",
+    "edition_count": 10
+  },
+  "mdp.39015016466511": {
+    "first_pub_year": 1964,
+    "edition_year": 1964,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL16196787W",
+    "ol_title": "The Dark Light Years",
+    "edition_count": 2
+  },
+  "mdp.39015016889605": {
+    "first_pub_year": 1986,
+    "edition_year": 1986,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1960573W",
+    "ol_title": "Beyond the Safe Zone",
+    "edition_count": 4
+  },
+  "mdp.39015016903075": {
+    "first_pub_year": 1964,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL892512W",
+    "ol_title": "Starswarm",
+    "edition_count": 9
+  },
+  "mdp.39015016915616": {
+    "first_pub_year": 1963,
+    "edition_year": 1963,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15345935W",
+    "ol_title": "The Beast",
+    "edition_count": 12
+  },
+  "mdp.39015016917729": {
+    "first_pub_year": 1965,
+    "edition_year": 1965,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15345933W",
+    "ol_title": "Rogue Ship",
+    "edition_count": 8
+  },
+  "mdp.39015017656862": {
+    "first_pub_year": 1951,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL21832W",
+    "ol_title": "The Weapon Shops of Isher",
+    "edition_count": 16
+  },
+  "mdp.39015017656870": {
+    "first_pub_year": 1947,
+    "edition_year": 1952,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15345936W",
+    "ol_title": "The Weapon Makers",
+    "edition_count": 9
+  },
+  "mdp.39015018624778": {
+    "first_pub_year": 1953,
+    "edition_year": 1953,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17410W",
+    "ol_title": "Expedition to Earth",
+    "edition_count": 22
+  },
+  "mdp.39015018858186": {
+    "first_pub_year": 1990,
+    "edition_year": 1990,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2089646W",
+    "ol_title": "Voyage to the Red Planet",
+    "edition_count": 3
+  },
+  "mdp.39015019045841": {
+    "first_pub_year": 1948,
+    "edition_year": 1948,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2685469W",
+    "ol_title": "Triplanetary",
+    "edition_count": 68
+  },
+  "mdp.39015019059081": {
+    "first_pub_year": 1979,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL8266431W",
+    "ol_title": "Riverworld",
+    "edition_count": 3
+  },
+  "mdp.39015019147258": {
+    "first_pub_year": 1939,
+    "edition_year": 1951,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3292443W",
+    "ol_title": "Gray Lensman",
+    "edition_count": 5
+  },
+  "mdp.39015019801821": {
+    "first_pub_year": 1975,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3533114W",
+    "ol_title": "Galaxies",
+    "edition_count": 3
+  },
+  "mdp.39015019934069": {
+    "first_pub_year": 1947,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL41835W",
+    "ol_title": "The Legion of Space",
+    "edition_count": 5
+  },
+  "mdp.39015019978298": {
+    "first_pub_year": 1973,
+    "edition_year": 1973,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL20879553W",
+    "ol_title": "Survival Ship and Other Stories",
+    "edition_count": 1
+  },
+  "mdp.39015020677442": {
+    "first_pub_year": 1986,
+    "edition_year": 1986,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL27254W",
+    "ol_title": "Burning Chrome",
+    "edition_count": 24
+  },
+  "mdp.39015020680461": {
+    "first_pub_year": 1961,
+    "edition_year": 1961,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17402W",
+    "ol_title": "A Fall of Moondust",
+    "edition_count": 32
+  },
+  "mdp.39015020690858": {
+    "first_pub_year": 1969,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46909W",
+    "ol_title": "The Andromeda Strain",
+    "edition_count": 69
+  },
+  "mdp.39015020691203": {
+    "first_pub_year": 1982,
+    "edition_year": 1982,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46368W",
+    "ol_title": "The Complete Robot",
+    "edition_count": 16
+  },
+  "mdp.39015020695527": {
+    "first_pub_year": 1971,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL273079W",
+    "ol_title": "The fabulous riverboat",
+    "edition_count": 17
+  },
+  "mdp.39015020697598": {
+    "first_pub_year": 1972,
+    "edition_year": 1983,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2172411W",
+    "ol_title": "The Unteleported Man",
+    "edition_count": 6
+  },
+  "mdp.39015020709617": {
+    "first_pub_year": 1969,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL10570221W",
+    "ol_title": "The preserving machine",
+    "edition_count": 5
+  },
+  "mdp.39015020729649": {
+    "first_pub_year": 1972,
+    "edition_year": 1972,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46395W",
+    "ol_title": "The Gods Themselves",
+    "edition_count": 49
+  },
+  "mdp.39015020731991": {
+    "first_pub_year": 1950,
+    "edition_year": 1950,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL4088360W",
+    "ol_title": "Cosmic engineers",
+    "edition_count": 7
+  },
+  "mdp.39015020770437": {
+    "first_pub_year": 1985,
+    "edition_year": 1985,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL892507W",
+    "ol_title": "Helliconia Winter",
+    "edition_count": 6
+  },
+  "mdp.39015021570927": {
+    "first_pub_year": 1983,
+    "edition_year": 1983,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46274W",
+    "ol_title": "The Winds of Change and Other Stories",
+    "edition_count": 18
+  },
+  "mdp.39015022220324": {
+    "first_pub_year": 1966,
+    "edition_year": 1968,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL14868311W",
+    "ol_title": "Starshine",
+    "edition_count": 9
+  },
+  "mdp.39015024842075": {
+    "first_pub_year": 1983,
+    "edition_year": 1983,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1929098W",
+    "ol_title": "The alien upstairs",
+    "edition_count": 3
+  },
+  "mdp.39015025029078": {
+    "first_pub_year": 1982,
+    "edition_year": 1982,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2798204W",
+    "ol_title": "Blooded on Arachne",
+    "edition_count": 1
+  },
+  "mdp.39015025382444": {
+    "first_pub_year": 1992,
+    "edition_year": 1992,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15833W",
+    "ol_title": "Mars",
+    "edition_count": 15
+  },
+  "mdp.39015027236150": {
+    "first_pub_year": 1986,
+    "edition_year": 1986,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46347W",
+    "ol_title": "Foundation and Earth",
+    "edition_count": 48
+  },
+  "mdp.39015027254021": {
+    "first_pub_year": 1950,
+    "edition_year": 1950,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59713W",
+    "ol_title": "Farmer in the Sky",
+    "edition_count": 25
+  },
+  "mdp.39015028779604": {
+    "first_pub_year": 1957,
+    "edition_year": 1957,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL53403W",
+    "ol_title": "The seedling stars",
+    "edition_count": 17
+  },
+  "mdp.39015028909813": {
+    "first_pub_year": 1992,
+    "edition_year": 1992,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL80855W",
+    "ol_title": "Fractal Mode",
+    "edition_count": 11
+  },
+  "mdp.39015029211250": {
+    "first_pub_year": 1992,
+    "edition_year": 1992,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL73342W",
+    "ol_title": "Damia",
+    "edition_count": 19
+  },
+  "mdp.39015029899484": {
+    "first_pub_year": 1956,
+    "edition_year": 1956,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1819353W",
+    "ol_title": "The Stars My Destination",
+    "edition_count": 25
+  },
+  "mdp.39015030708716": {
+    "first_pub_year": 1957,
+    "edition_year": 1957,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL473476W",
+    "ol_title": "Star Born",
+    "edition_count": 89
+  },
+  "mdp.39015030710662": {
+    "first_pub_year": 1969,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL60930W",
+    "ol_title": "The Age of the Pussyfoot",
+    "edition_count": 16
+  },
+  "mdp.39015030712197": {
+    "first_pub_year": 1971,
+    "edition_year": 1971,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL4088388W",
+    "ol_title": "Destiny doll",
+    "edition_count": 11
+  },
+  "mdp.39015031213500": {
+    "first_pub_year": 1967,
+    "edition_year": 1967,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL31403263W",
+    "ol_title": "Born Under Mars",
+    "edition_count": 3
+  },
+  "mdp.39015031213559": {
+    "first_pub_year": 1973,
+    "edition_year": 1973,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3521947W",
+    "ol_title": "More things in heaven",
+    "edition_count": 2
+  },
+  "mdp.39015031213609": {
+    "first_pub_year": 1971,
+    "edition_year": 1971,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3521961W",
+    "ol_title": "The wrong end of time",
+    "edition_count": 9
+  },
+  "mdp.39015031299426": {
+    "first_pub_year": 1955,
+    "edition_year": 1955,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL5604994W",
+    "ol_title": "Men, Martians and Machines",
+    "edition_count": 9
+  },
+  "mdp.39015031301982": {
+    "first_pub_year": 1954,
+    "edition_year": 1954,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1932389W",
+    "ol_title": "Untouched by human hands",
+    "edition_count": 5
+  },
+  "mdp.39015032584073": {
+    "first_pub_year": 1986,
+    "edition_year": 1986,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1882196W",
+    "ol_title": "A Door into Ocean",
+    "edition_count": 7
+  },
+  "mdp.39015032813472": {
+    "first_pub_year": 1994,
+    "edition_year": 1994,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1960619W",
+    "ol_title": "Hot sky at midnight",
+    "edition_count": 9
+  },
+  "mdp.39015033871719": {
+    "first_pub_year": 1969,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15072591W",
+    "ol_title": "Seven conquests",
+    "edition_count": 4
+  },
+  "mdp.39015033871727": {
+    "first_pub_year": 1959,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL33661548W",
+    "ol_title": "We Claim These Stars",
+    "edition_count": 2
+  },
+  "mdp.39015034227507": {
+    "first_pub_year": 1994,
+    "edition_year": 1994,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL56825W",
+    "ol_title": "The Mad Man",
+    "edition_count": 6
+  },
+  "mdp.39015034258619": {
+    "first_pub_year": 1994,
+    "edition_year": 1994,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL92871W",
+    "ol_title": "The engines of God",
+    "edition_count": 7
+  },
+  "mdp.39015034261498": {
+    "first_pub_year": 1992,
+    "edition_year": 1993,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL478037W",
+    "ol_title": "Rude astronauts",
+    "edition_count": 6
+  },
+  "mdp.39015034356439": {
+    "first_pub_year": 1953,
+    "edition_year": 1954,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17394W",
+    "ol_title": "Prelude to Space",
+    "edition_count": 14
+  },
+  "mdp.39015034521867": {
+    "first_pub_year": 1967,
+    "edition_year": 1967,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL43187421W",
+    "ol_title": "echo round his bones",
+    "edition_count": 1
+  },
+  "mdp.39015035341471": {
+    "first_pub_year": 1987,
+    "edition_year": 1987,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL11383050W",
+    "ol_title": "Dayworld rebel",
+    "edition_count": 6
+  },
+  "mdp.39015035342586": {
+    "first_pub_year": 1958,
+    "edition_year": 1958,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46719111W",
+    "ol_title": "Have Space Suit-Will Travel",
+    "edition_count": 1
+  },
+  "mdp.39015037443838": {
+    "first_pub_year": 1996,
+    "edition_year": 1996,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2360685W",
+    "ol_title": "Magnificat",
+    "edition_count": 4
+  },
+  "mdp.39015038075829": {
+    "first_pub_year": 1958,
+    "edition_year": 1958,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL33316227W",
+    "ol_title": "Invaders from earth",
+    "edition_count": 2
+  },
+  "mdp.39015038166594": {
+    "first_pub_year": 1968,
+    "edition_year": 1968,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2172356W",
+    "ol_title": "Do Androids Dream of Electric Sheep?",
+    "edition_count": 90
+  },
+  "mdp.39015038888775": {
+    "first_pub_year": 1985,
+    "edition_year": 1985,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2950903W",
+    "ol_title": "Contact",
+    "edition_count": 50
+  },
+  "mdp.39015038916857": {
+    "first_pub_year": 1968,
+    "edition_year": 1968,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL43125206W",
+    "ol_title": "2001 A SPACE ODYSSEY",
+    "edition_count": 2
+  },
+  "mdp.39015038919323": {
+    "first_pub_year": 1988,
+    "edition_year": 1988,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL42957025W",
+    "ol_title": "2061 Odyssey three",
+    "edition_count": 1
+  },
+  "mdp.39015040121744": {
+    "first_pub_year": 1972,
+    "edition_year": 1972,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL31354470W",
+    "ol_title": "The Adventures of the Stainless Steel Rat",
+    "edition_count": 1
+  },
+  "mdp.39015040123906": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46283W",
+    "ol_title": "The Bicentennial Man and Other Stories [12 works]",
+    "edition_count": 21
+  },
+  "mdp.39015041007413": {
+    "first_pub_year": 1996,
+    "edition_year": 1996,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1888032W",
+    "ol_title": "Schismatrix Plus",
+    "edition_count": 8
+  },
+  "mdp.39015041008585": {
+    "first_pub_year": 1996,
+    "edition_year": 1996,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15808W",
+    "ol_title": "Moonrise",
+    "edition_count": 4
+  },
+  "mdp.39015041058465": {
+    "first_pub_year": 1997,
+    "edition_year": 1997,
+    "source": "Verified Bibliographic Override",
+    "note": "Arthur C. Clarke, 3001: The Final Odyssey (1997)"
+  },
+  "mdp.39015041888606": {
+    "first_pub_year": 1999,
+    "edition_year": 1999,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL81669W",
+    "ol_title": "The Martians",
+    "edition_count": 17
+  },
+  "mdp.39015042475130": {
+    "first_pub_year": 1985,
+    "edition_year": 1985,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL510434W",
+    "ol_title": "Limits",
+    "edition_count": 7
+  },
+  "mdp.39015042857329": {
+    "first_pub_year": 1977,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL108300W",
+    "ol_title": "In the Ocean of Night",
+    "edition_count": 24
+  },
+  "mdp.39015043202087": {
+    "first_pub_year": 1980,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59705W",
+    "ol_title": "The Number of the Beast",
+    "edition_count": 19
+  },
+  "mdp.39015046424795": {
+    "first_pub_year": 1959,
+    "edition_year": 1959,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59725W",
+    "ol_title": "The Menace from Earth",
+    "edition_count": 28
+  },
+  "mdp.39015046792886": {
+    "first_pub_year": 1965,
+    "edition_year": 1966,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59704W",
+    "ol_title": "The moon is a harsh mistress",
+    "edition_count": 53
+  },
+  "mdp.39015046826668": {
+    "first_pub_year": 1962,
+    "edition_year": 1962,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17385W",
+    "ol_title": "Tales of Ten Worlds",
+    "edition_count": 20
+  },
+  "mdp.39015046831882": {
+    "first_pub_year": 1971,
+    "edition_year": 1971,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL35341572W",
+    "ol_title": "Chronopolis and Other Stories",
+    "edition_count": 1
+  },
+  "mdp.39015046832849": {
+    "first_pub_year": 1954,
+    "edition_year": 1954,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL4439902W",
+    "ol_title": "A mirror for observers",
+    "edition_count": 8
+  },
+  "mdp.39015047065514": {
+    "first_pub_year": 1998,
+    "edition_year": 1998,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL58699W",
+    "ol_title": "Heaven's reach",
+    "edition_count": 11
+  },
+  "mdp.39015047443000": {
+    "first_pub_year": 1999,
+    "edition_year": 1999,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL14918860W",
+    "ol_title": "The Icarus Hunt",
+    "edition_count": 2
+  },
+  "mdp.39015047546232": {
+    "first_pub_year": 1950,
+    "edition_year": 1953,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59717W",
+    "ol_title": "The man who sold the moon",
+    "edition_count": 36
+  },
+  "mdp.39015047597136": {
+    "first_pub_year": 1975,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3332541W",
+    "ol_title": "The Female Man",
+    "edition_count": 19
+  },
+  "mdp.39015047607174": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL510431W",
+    "ol_title": "The long arm of Gil Hamilton",
+    "edition_count": 6
+  },
+  "mdp.39015047760072": {
+    "first_pub_year": 1969,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL155502W",
+    "ol_title": "None but man",
+    "edition_count": 6
+  },
+  "mdp.39015047865228": {
+    "first_pub_year": 2000,
+    "edition_year": 2000,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL73373W",
+    "ol_title": "Pegasus in Space",
+    "edition_count": 18
+  },
+  "mdp.39015047866861": {
+    "first_pub_year": 1997,
+    "edition_year": 1997,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1963248W",
+    "ol_title": "The Rise of Endymion",
+    "edition_count": 14
+  },
+  "mdp.39015047868271": {
+    "first_pub_year": 2000,
+    "edition_year": 2000,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL99984W",
+    "ol_title": "The quiet invasion",
+    "edition_count": 2
+  },
+  "mdp.39015047874857": {
+    "first_pub_year": 1997,
+    "edition_year": 1997,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15331317W",
+    "ol_title": "Illegal alien",
+    "edition_count": 6
+  },
+  "mdp.39015049498192": {
+    "first_pub_year": 1982,
+    "edition_year": 1982,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59706W",
+    "ol_title": "Friday",
+    "edition_count": 25
+  },
+  "mdp.39015049499166": {
+    "first_pub_year": 1977,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1860114W",
+    "ol_title": "The Ophiuchi Hotline",
+    "edition_count": 7
+  },
+  "mdp.39015050134215": {
+    "first_pub_year": 2000,
+    "edition_year": 2000,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL14912493W",
+    "ol_title": "The Light of Other Days",
+    "edition_count": 15
+  },
+  "mdp.39015050521072": {
+    "first_pub_year": 1989,
+    "edition_year": 1989,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL82511W",
+    "ol_title": "Women as demons",
+    "edition_count": 4
+  },
+  "mdp.39015050605990": {
+    "first_pub_year": 1967,
+    "edition_year": 1967,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL506211W",
+    "ol_title": "The killer thing",
+    "edition_count": 6
+  },
+  "mdp.39015051347287": {
+    "first_pub_year": 1970,
+    "edition_year": 1970,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL53396W",
+    "ol_title": "Anywhen",
+    "edition_count": 9
+  },
+  "mdp.39015052394841": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1860111W",
+    "ol_title": "The persistence of vision",
+    "edition_count": 6
+  },
+  "mdp.39015052398800": {
+    "first_pub_year": 1980,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1860100W",
+    "ol_title": "The Barbie murders",
+    "edition_count": 2
+  },
+  "mdp.39015052544965": {
+    "first_pub_year": 1955,
+    "edition_year": 1959,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1960551W",
+    "ol_title": "Revolt on Alpha C",
+    "edition_count": 3
+  },
+  "mdp.39015053114784": {
+    "first_pub_year": 2001,
+    "edition_year": 2001,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL72829W",
+    "ol_title": "Origin",
+    "edition_count": 13
+  },
+  "mdp.39015053140193": {
+    "first_pub_year": 1964,
+    "edition_year": 1964,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL56817W",
+    "ol_title": "The towers of Toron",
+    "edition_count": 12
+  },
+  "mdp.39015053231513": {
+    "first_pub_year": 1982,
+    "edition_year": 1982,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL41822W",
+    "ol_title": "Manseed",
+    "edition_count": 3
+  },
+  "mdp.39015053764299": {
+    "first_pub_year": 1990,
+    "edition_year": 1990,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL73338W",
+    "ol_title": "The Rowan",
+    "edition_count": 29
+  },
+  "mdp.39015053774355": {
+    "first_pub_year": 1997,
+    "edition_year": 1998,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL271152W",
+    "ol_title": "Forever Peace",
+    "edition_count": 11
+  },
+  "mdp.39015054285773": {
+    "first_pub_year": 2002,
+    "edition_year": 2002,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL81659W",
+    "ol_title": "The years of rice and salt",
+    "edition_count": 13
+  },
+  "mdp.39015055883048": {
+    "first_pub_year": 1985,
+    "edition_year": 1991,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL49488W",
+    "ol_title": "Ender's Game",
+    "edition_count": 105
+  },
+  "mdp.39015056163242": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15130423W",
+    "ol_title": "Kirlian Quest",
+    "edition_count": 9
+  },
+  "mdp.39015056228656": {
+    "first_pub_year": 2002,
+    "edition_year": 2002,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL478034W",
+    "ol_title": "Coyote",
+    "edition_count": 5
+  },
+  "mdp.39015056248035": {
+    "first_pub_year": 1967,
+    "edition_year": 2002,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2172429W",
+    "ol_title": "Counter-clock world",
+    "edition_count": 13
+  },
+  "mdp.39015056666087": {
+    "first_pub_year": 2003,
+    "edition_year": 2003,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL56809W",
+    "ol_title": "Aye, and Gomorrah",
+    "edition_count": 4
+  },
+  "mdp.39015056670014": {
+    "first_pub_year": 2002,
+    "edition_year": 2002,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL461308W",
+    "ol_title": "Guardian",
+    "edition_count": 3
+  },
+  "mdp.39015057610332": {
+    "first_pub_year": 2003,
+    "edition_year": 2004,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17387W",
+    "ol_title": "Time’s Eye",
+    "edition_count": 3
+  },
+  "mdp.39015057659172": {
+    "first_pub_year": 2004,
+    "edition_year": 2004,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59697W",
+    "ol_title": "For us, the living",
+    "edition_count": 11
+  },
+  "mdp.39015058011183": {
+    "first_pub_year": 1986,
+    "edition_year": 1986,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46282W",
+    "ol_title": "The best science fiction of Isaac Asimov",
+    "edition_count": 5
+  },
+  "mdp.39015058229801": {
+    "first_pub_year": 2003,
+    "edition_year": 2004,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL5730139W",
+    "ol_title": "Broken Angels",
+    "edition_count": 16
+  },
+  "mdp.39015058394282": {
+    "first_pub_year": 1975,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1819365W",
+    "ol_title": "The Computer Connection",
+    "edition_count": 11
+  },
+  "mdp.39015058795439": {
+    "first_pub_year": 2004,
+    "edition_year": 2004,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL461302W",
+    "ol_title": "Camouflage",
+    "edition_count": 5
+  },
+  "mdp.39015059120009": {
+    "first_pub_year": 2003,
+    "edition_year": 2004,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL81653W",
+    "ol_title": "Forty signs of rain",
+    "edition_count": 9
+  },
+  "mdp.39015059124514": {
+    "first_pub_year": 2004,
+    "edition_year": 2004,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1888039W",
+    "ol_title": "The zenith angle",
+    "edition_count": 3
+  },
+  "mdp.39015059964455": {
+    "first_pub_year": 2003,
+    "edition_year": 2003,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL14951010W",
+    "ol_title": "Blind Lake",
+    "edition_count": 3
+  },
+  "mdp.39015060111138": {
+    "first_pub_year": 1964,
+    "edition_year": 2004,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2172396W",
+    "ol_title": "The penultimate truth",
+    "edition_count": 21
+  },
+  "mdp.39015060593897": {
+    "first_pub_year": 2003,
+    "edition_year": 2003,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL20098348W",
+    "ol_title": "Natural History",
+    "edition_count": 2
+  },
+  "mdp.39015060899435": {
+    "first_pub_year": 2005,
+    "edition_year": 2005,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL8339214W",
+    "ol_title": "Sunstorm",
+    "edition_count": 11
+  },
+  "mdp.39015061142611": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2113796W",
+    "ol_title": "The best of L. Sprague de Camp",
+    "edition_count": 3
+  },
+  "mdp.39015062063618": {
+    "first_pub_year": 1979,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL510404W",
+    "ol_title": "The Ringworld Engineers (Ringworld)",
+    "edition_count": 22
+  },
+  "mdp.39015062083947": {
+    "first_pub_year": 1948,
+    "edition_year": 1948,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59710W",
+    "ol_title": "Space Cadet",
+    "edition_count": 26
+  },
+  "mdp.39015062108892": {
+    "first_pub_year": 1956,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59715W",
+    "ol_title": "Double Star",
+    "edition_count": 44
+  },
+  "mdp.39015062547180": {
+    "first_pub_year": 1960,
+    "edition_year": 2005,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2172493W",
+    "ol_title": "Dr. Futurity",
+    "edition_count": 10
+  },
+  "mdp.39015063676988": {
+    "first_pub_year": 2005,
+    "edition_year": 2005,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15176712W",
+    "ol_title": "Fifty Degrees Below",
+    "edition_count": 7
+  },
+  "mdp.39015066055297": {
+    "first_pub_year": 1954,
+    "edition_year": 1954,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL5604986W",
+    "ol_title": "Deep space",
+    "edition_count": 3
+  },
+  "mdp.39015066110555": {
+    "first_pub_year": 1952,
+    "edition_year": 1953,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17415W",
+    "ol_title": "Childhood’s End",
+    "edition_count": 81
+  },
+  "mdp.39015066408991": {
+    "first_pub_year": 1965,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2172402W",
+    "ol_title": "The three stigmata of Palmer Eldritch",
+    "edition_count": 44
+  },
+  "mdp.39015066651012": {
+    "first_pub_year": 1946,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2685476W",
+    "ol_title": "The Skylark of Space",
+    "edition_count": 49
+  },
+  "mdp.39015066706428": {
+    "first_pub_year": 1949,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2685465W",
+    "ol_title": "Skylark Of Valeron",
+    "edition_count": 29
+  },
+  "mdp.39015066897003": {
+    "first_pub_year": 2006,
+    "edition_year": 2006,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL5724843W",
+    "ol_title": "Galactic North",
+    "edition_count": 13
+  },
+  "mdp.39015069253121": {
+    "first_pub_year": 1930,
+    "edition_year": 1934,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3290731W",
+    "ol_title": "Last and First Men",
+    "edition_count": 72
+  },
+  "mdp.39015073992755": {
+    "first_pub_year": 2008,
+    "edition_year": 2008,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL16201911W",
+    "ol_title": "Identity theft and other stories",
+    "edition_count": 2
+  },
+  "mdp.39015077649880": {
+    "first_pub_year": 2007,
+    "edition_year": 2007,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL522185W",
+    "ol_title": "Metal Swarm",
+    "edition_count": 8
+  },
+  "mdp.39015079288901": {
+    "first_pub_year": 1962,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2172403W",
+    "ol_title": "The Man in the High Castle",
+    "edition_count": 84
+  },
+  "mdp.39015080820684": {
+    "first_pub_year": 2009,
+    "edition_year": 2009,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL21733121W",
+    "ol_title": "This Is Not a Game",
+    "edition_count": 5
+  },
+  "mdp.39015080836201": {
+    "first_pub_year": 2006,
+    "edition_year": 2009,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL5724846W",
+    "ol_title": "Zima Blue and Other Stories",
+    "edition_count": 6
+  },
+  "mdp.39015080873352": {
+    "first_pub_year": 2009,
+    "edition_year": 2009,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15072588W",
+    "ol_title": "Rise of the Terran Empire",
+    "edition_count": 1
+  },
+  "mdp.39015082657167": {
+    "first_pub_year": 2008,
+    "edition_year": 2008,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL49485W",
+    "ol_title": "Ender in Exile",
+    "edition_count": 18
+  },
+  "mdp.39015082679633": {
+    "first_pub_year": 2008,
+    "edition_year": 2008,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2465692W",
+    "ol_title": "Saturn's Children",
+    "edition_count": 11
+  },
+  "mdp.39015082682785": {
+    "first_pub_year": 2008,
+    "edition_year": 2008,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15166696W",
+    "ol_title": "The Ashes of Worlds",
+    "edition_count": 5
+  },
+  "mdp.39015082723266": {
+    "first_pub_year": 2008,
+    "edition_year": 2008,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL474053W",
+    "ol_title": "The Temporal Void",
+    "edition_count": 12
+  },
+  "mdp.39015084104812": {
+    "first_pub_year": 2009,
+    "edition_year": 2009,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2465681W",
+    "ol_title": "Wireless",
+    "edition_count": 6
+  },
+  "mdp.39015084108342": {
+    "first_pub_year": 2009,
+    "edition_year": 2009,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL14912446W",
+    "ol_title": "Ark",
+    "edition_count": 6
+  },
+  "mdp.39076006259126": {
+    "first_pub_year": 1963,
+    "edition_year": 1963,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1418008W",
+    "ol_title": "The pirates of Venus, and Lost on Venus",
+    "edition_count": 1
+  },
+  "mdp.49015000320532": {
+    "first_pub_year": 1988,
+    "edition_year": 1988,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2089624W",
+    "ol_title": "Fire on the mountain",
+    "edition_count": 4
+  },
+  "mdp.49015000528811": {
+    "first_pub_year": 1912,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1418187W",
+    "ol_title": "A Princess of Mars",
+    "edition_count": 456
+  },
+  "mdp.49015000617416": {
+    "first_pub_year": 1981,
+    "edition_year": 1981,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1955943W",
+    "ol_title": "Sandkings",
+    "edition_count": 10
+  },
+  "mdp.49015000670696": {
+    "first_pub_year": 1948,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3892381W",
+    "ol_title": "Who Goes There?",
+    "edition_count": 14
+  },
+  "mdp.49015000675919": {
+    "first_pub_year": 1965,
+    "edition_year": 1980,
+    "source": "Verified Bibliographic Override",
+    "note": "Philip K. Dick, Dr. Bloodmoney (1965; OL had 1970)"
+  },
+  "mdp.49015000722596": {
+    "first_pub_year": 1970,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL510405W",
+    "ol_title": "Ringworld",
+    "edition_count": 51
+  },
+  "mdp.49015000995796": {
+    "first_pub_year": 1964,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL101950W",
+    "ol_title": "The Wanderer",
+    "edition_count": 22
+  },
+  "mdp.49015001042838": {
+    "first_pub_year": 1986,
+    "edition_year": 1986,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL108292W",
+    "ol_title": "Heart of the Comet",
+    "edition_count": 16
+  },
+  "mdp.49015001218263": {
+    "first_pub_year": 1959,
+    "edition_year": 1967,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1911326W",
+    "ol_title": "The Outward Urge",
+    "edition_count": 5
+  },
+  "mdp.49015001300590": {
+    "first_pub_year": 1952,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL4088358W",
+    "ol_title": "City",
+    "edition_count": 50
+  },
+  "mdp.49015001396358": {
+    "first_pub_year": 1956,
+    "edition_year": 1993,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15395094W",
+    "ol_title": "Empire of the atom",
+    "edition_count": 16
+  },
+  "mdp.49015001409755": {
+    "first_pub_year": 1993,
+    "edition_year": 1993,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46299W",
+    "ol_title": "Forward the Foundation",
+    "edition_count": 42
+  },
+  "mdp.49015002042977": {
+    "first_pub_year": 1993,
+    "edition_year": 1993,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1847201W",
+    "ol_title": "The aliens of earth",
+    "edition_count": 2
+  },
+  "mdp.49015002595743": {
+    "first_pub_year": 1979,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15831W",
+    "ol_title": "Kinsman",
+    "edition_count": 10
+  },
+  "mdp.49015002815232": {
+    "first_pub_year": 1988,
+    "edition_year": 1988,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46172W",
+    "ol_title": "Prelude to Foundation",
+    "edition_count": 44
+  },
+  "mdp.49015002931849": {
+    "first_pub_year": 2003,
+    "edition_year": 2003,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL4191339W",
+    "ol_title": "Budayeen nights",
+    "edition_count": 1
+  },
+  "mdp.49015002963750": {
+    "first_pub_year": 2004,
+    "edition_year": 2004,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1960591W",
+    "ol_title": "Phases of the Moon",
+    "edition_count": 3
+  },
+  "mdp.49015003132090": {
+    "first_pub_year": 1985,
+    "edition_year": 1985,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59700W",
+    "ol_title": "The cat who walks through walls",
+    "edition_count": 15
+  },
+  "osu.32435017685082": {
+    "first_pub_year": 1919,
+    "edition_year": 1919,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL45380778W",
+    "ol_title": "The warlord of Mars",
+    "edition_count": 1
+  },
+  "osu.32435018600130": {
+    "first_pub_year": 1918,
+    "edition_year": 1918,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1417942W",
+    "ol_title": "The Gods of Mars",
+    "edition_count": 315
+  },
+  "osu.32435053306510": {
+    "first_pub_year": 1963,
+    "edition_year": 1963,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL7920634W",
+    "ol_title": "The Dreaming Earth",
+    "edition_count": 4
+  },
+  "osu.32435053307864": {
+    "first_pub_year": 1953,
+    "edition_year": 1953,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3892387W",
+    "ol_title": "The Black Star Passes",
+    "edition_count": 25
+  },
+  "osu.32435053572764": {
+    "first_pub_year": 1956,
+    "edition_year": 1956,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL33438293W",
+    "ol_title": "The world Jones made",
+    "edition_count": 1
+  },
+  "osu.32435055416515": {
+    "first_pub_year": 1963,
+    "edition_year": 1963,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL60890W",
+    "ol_title": "The abominable earthman",
+    "edition_count": 2
+  },
+  "osu.32435055419790": {
+    "first_pub_year": 1962,
+    "edition_year": 1962,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL33315418W",
+    "ol_title": "Journey beyond tomorrow",
+    "edition_count": 1
+  },
+  "osu.32435057546228": {
+    "first_pub_year": 1963,
+    "edition_year": 1963,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL33431120W",
+    "ol_title": "The mile-long spaceship",
+    "edition_count": 1
+  },
+  "osu.32435059734038": {
+    "first_pub_year": 1953,
+    "edition_year": 1953,
+    "source": "Verified Bibliographic Override",
+    "note": "Robert A. Heinlein, Revolt in 2100 (first book ed. 1953; OL had typo 1777)"
+  },
+  "osu.32435059969030": {
+    "first_pub_year": 1952,
+    "edition_year": 1963,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL41831W",
+    "ol_title": "The legion of time",
+    "edition_count": 5
+  },
+  "osu.32435060535390": {
+    "first_pub_year": 1960,
+    "edition_year": 1960,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL273077W",
+    "ol_title": "Strange Relations",
+    "edition_count": 10
+  },
+  "osu.32435074817214": {
+    "first_pub_year": 1959,
+    "edition_year": 1959,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL10521648W",
+    "ol_title": "Galactic cluster",
+    "edition_count": 9
+  },
+  "pst.000000015790": {
+    "first_pub_year": 1971,
+    "edition_year": 1971,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL892416W",
+    "ol_title": "Brian Aldiss omnibus (2)",
+    "edition_count": 1
+  },
+  "pst.000000186520": {
+    "first_pub_year": 1943,
+    "edition_year": 1944,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL71163W",
+    "ol_title": "Perelandra",
+    "edition_count": 43
+  },
+  "pst.000005477456": {
+    "first_pub_year": 1973,
+    "edition_year": 1973,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3055283W",
+    "ol_title": "The embedding",
+    "edition_count": 13
+  },
+  "pst.000007041129": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL19145301W",
+    "ol_title": "Perilous planets",
+    "edition_count": 2
+  },
+  "pst.000007408274": {
+    "first_pub_year": 1953,
+    "edition_year": 1953,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2046149W",
+    "ol_title": "The Sword of Rhiannon",
+    "edition_count": 4
+  },
+  "pst.000010923580": {
+    "first_pub_year": 1984,
+    "edition_year": 1984,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL14924284W",
+    "ol_title": "Venus, inc",
+    "edition_count": 1
+  },
+  "pst.000012778621": {
+    "first_pub_year": 1966,
+    "edition_year": 1966,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL16041097W",
+    "ol_title": "Ensign Flandry",
+    "edition_count": 10
+  },
+  "pst.000013229559": {
+    "first_pub_year": 1972,
+    "edition_year": 1972,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2172520W",
+    "ol_title": "We can build you",
+    "edition_count": 16
+  },
+  "pst.000013229702": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15345908W",
+    "ol_title": "The Gryb",
+    "edition_count": 3
+  },
+  "pst.000014486920": {
+    "first_pub_year": 1955,
+    "edition_year": 1955,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59712W",
+    "ol_title": "Tunnel in the sky",
+    "edition_count": 30
+  },
+  "pst.000016395053": {
+    "first_pub_year": 1989,
+    "edition_year": 1989,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46373W",
+    "ol_title": "Nemesis",
+    "edition_count": 22
+  },
+  "pst.000017895262": {
+    "first_pub_year": 1990,
+    "edition_year": 1990,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL14961000W",
+    "ol_title": "Lifeline",
+    "edition_count": 5
+  },
+  "pst.000020730109": {
+    "first_pub_year": 1977,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15679799W",
+    "ol_title": "Llana of Gathol and John Carter of Mars",
+    "edition_count": 3
+  },
+  "pst.000020730116": {
+    "first_pub_year": 1975,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2816480W",
+    "ol_title": "Fireship",
+    "edition_count": 8
+  },
+  "pst.000021518379": {
+    "first_pub_year": 1991,
+    "edition_year": 1993,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL510360W",
+    "ol_title": "The California voodoo game",
+    "edition_count": 7
+  },
+  "pst.000021680403": {
+    "first_pub_year": 1980,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL60931W",
+    "ol_title": "Beyond the Blue Event Horizon",
+    "edition_count": 15
+  },
+  "pst.000021812668": {
+    "first_pub_year": 1989,
+    "edition_year": 1989,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL478031W",
+    "ol_title": "Orbital Decay",
+    "edition_count": 3
+  },
+  "pst.000021815157": {
+    "first_pub_year": 1983,
+    "edition_year": 1983,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15389967W",
+    "ol_title": "Annals of the time patrol",
+    "edition_count": 1
+  },
+  "pst.000022830753": {
+    "first_pub_year": 1937,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL52233W",
+    "ol_title": "Star-begotten",
+    "edition_count": 20
+  },
+  "pst.000024653916": {
+    "first_pub_year": 1952,
+    "edition_year": 1952,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59702W",
+    "ol_title": "The Rolling Stones",
+    "edition_count": 18
+  },
+  "pst.000026021102": {
+    "first_pub_year": 1984,
+    "edition_year": 1984,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL108284W",
+    "ol_title": "Across the Sea of Suns",
+    "edition_count": 17
+  },
+  "pst.000026189895": {
+    "first_pub_year": 1990,
+    "edition_year": 1990,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL19325227W",
+    "ol_title": "Hyperion Cantos",
+    "edition_count": 3
+  },
+  "pst.000026190907": {
+    "first_pub_year": 1974,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL90543W",
+    "ol_title": "A knight of ghosts and shadows",
+    "edition_count": 6
+  },
+  "pst.000026251400": {
+    "first_pub_year": 1981,
+    "edition_year": 1982,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL7024318W",
+    "ol_title": "The Ceres Solution",
+    "edition_count": 4
+  },
+  "pst.000026522340": {
+    "first_pub_year": 1948,
+    "edition_year": 1948,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL43122096W",
+    "ol_title": "The Players of Null-A",
+    "edition_count": 1
+  },
+  "pst.000027212882": {
+    "first_pub_year": 1962,
+    "edition_year": 1962,
+    "source": "Verified Bibliographic Override",
+    "note": "Madeleine L'Engle, A Wrinkle in Time (1962)"
+  },
+  "pst.000029136407": {
+    "first_pub_year": 1959,
+    "edition_year": 1959,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL98485W",
+    "ol_title": "The Sirens of Titan",
+    "edition_count": 62
+  },
+  "pst.000029273980": {
+    "first_pub_year": 1952,
+    "edition_year": 1953,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL60943W",
+    "ol_title": "The Space Merchants",
+    "edition_count": 26
+  },
+  "pst.000031166706": {
+    "first_pub_year": 1950,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL103134W",
+    "ol_title": "The Martian Chronicles",
+    "edition_count": 138
+  },
+  "pst.000043872565": {
+    "first_pub_year": 1950,
+    "edition_year": 1997,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3292452W",
+    "ol_title": "Galactic Patrol",
+    "edition_count": 10
+  },
+  "pst.000044255312": {
+    "first_pub_year": 1950,
+    "edition_year": 1997,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3292446W",
+    "ol_title": "First Lensman",
+    "edition_count": 59
+  },
+  "pst.000045148910": {
+    "first_pub_year": 1993,
+    "edition_year": 1993,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL73328W",
+    "ol_title": "Damia's Children",
+    "edition_count": 18
+  },
+  "pst.000050247585": {
+    "first_pub_year": 1983,
+    "edition_year": 1996,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17382W",
+    "ol_title": "The Sentinel",
+    "edition_count": 9
+  },
+  "pst.000053928764": {
+    "first_pub_year": 1967,
+    "edition_year": 1967,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL34357858W",
+    "ol_title": "The White Mountains",
+    "edition_count": 10
+  },
+  "pst.000061658905": {
+    "first_pub_year": 1984,
+    "edition_year": 1984,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1860112W",
+    "ol_title": "Demon",
+    "edition_count": 5
+  },
+  "pst.000061659049": {
+    "first_pub_year": 1948,
+    "edition_year": 1970,
+    "source": "Verified Bibliographic Override",
+    "note": "A. E. van Vogt, The World of Null-A (first book ed. 1948; serialized 1945; OL had 1950)"
+  },
+  "pst.000061659094": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL28354713W",
+    "ol_title": "Star Diaries",
+    "edition_count": 3
+  },
+  "pst.000066163282": {
+    "first_pub_year": 1950,
+    "edition_year": 2008,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL46241W",
+    "ol_title": "I, Robot",
+    "edition_count": 99
+  },
+  "pst.000068149192": {
+    "first_pub_year": 1941,
+    "edition_year": 1974,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2113816W",
+    "ol_title": "Lest Darkness Fall",
+    "edition_count": 17
+  },
+  "uc1.$b120176": {
+    "first_pub_year": 1947,
+    "edition_year": 1947,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2778308W",
+    "ol_title": "Greener Than You Think",
+    "edition_count": 18
+  },
+  "uc1.$b286517": {
+    "first_pub_year": 1945,
+    "edition_year": 1965,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL71165W",
+    "ol_title": "That hideous strength",
+    "edition_count": 49
+  },
+  "uc1.$b451142": {
+    "first_pub_year": 1968,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL5211049W",
+    "ol_title": "Daughters of Earth",
+    "edition_count": 5
+  },
+  "uc1.$b604952": {
+    "first_pub_year": 1938,
+    "edition_year": 1943,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL71166W",
+    "ol_title": "Out of the Silent Planet",
+    "edition_count": 65
+  },
+  "uc1.31175033855811": {
+    "first_pub_year": 1898,
+    "edition_year": 1898,
+    "source": "Verified Bibliographic Override",
+    "note": "H. G. Wells, The War of the Worlds (first book ed. 1898)"
+  },
+  "uc1.32106002015425": {
+    "first_pub_year": 1942,
+    "edition_year": 1974,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3290743W",
+    "ol_title": "Darkness and the Light",
+    "edition_count": 37
+  },
+  "uc1.32106002093380": {
+    "first_pub_year": 1962,
+    "edition_year": 1962,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1418165W",
+    "ol_title": "Three Martian Novels",
+    "edition_count": 4
+  },
+  "uc1.32106002159686": {
+    "first_pub_year": 1975,
+    "edition_year": 1975,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL90517W",
+    "ol_title": "Homeward and beyond",
+    "edition_count": 3
+  },
+  "uc1.32106002161534": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1819348W",
+    "ol_title": "The light fantastic",
+    "edition_count": 1
+  },
+  "uc1.32106005888059": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL8027963W",
+    "ol_title": "The Far Call",
+    "edition_count": 6
+  },
+  "uc1.32106006207630": {
+    "first_pub_year": 1958,
+    "edition_year": 1960,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59726W",
+    "ol_title": "Methuselah's children",
+    "edition_count": 37
+  },
+  "uc1.32106006603176": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL892490W",
+    "ol_title": "Enemies of the system",
+    "edition_count": 6
+  },
+  "uc1.32106006839184": {
+    "first_pub_year": 1984,
+    "edition_year": 1984,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL60933W",
+    "ol_title": "Heechee Rendezvous",
+    "edition_count": 12
+  },
+  "uc1.32106007115337": {
+    "first_pub_year": 1968,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL16253354W",
+    "ol_title": "More Tales of Pirx the Pilot",
+    "edition_count": 9
+  },
+  "uc1.32106007159996": {
+    "first_pub_year": 1983,
+    "edition_year": 1983,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3332549W",
+    "ol_title": "The Zanzibar cat",
+    "edition_count": 2
+  },
+  "uc1.32106007696336": {
+    "first_pub_year": 1959,
+    "edition_year": 1986,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2994440W",
+    "ol_title": "Wolfbane",
+    "edition_count": 17
+  },
+  "uc1.32106007711614": {
+    "first_pub_year": 1984,
+    "edition_year": 1985,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15826W",
+    "ol_title": "Orion",
+    "edition_count": 8
+  },
+  "uc1.32106008073303": {
+    "first_pub_year": 1979,
+    "edition_year": 1984,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL492341W",
+    "ol_title": "Star Anchored, Star Angered",
+    "edition_count": 2
+  },
+  "uc1.32106008566652": {
+    "first_pub_year": 1962,
+    "edition_year": 1985,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL683089W",
+    "ol_title": "Memoirs of a Spacewoman",
+    "edition_count": 16
+  },
+  "uc1.32106008842756": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL56826W",
+    "ol_title": "Triton",
+    "edition_count": 15
+  },
+  "uc1.32106009095875": {
+    "first_pub_year": 1980,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1860113W",
+    "ol_title": "Wizard",
+    "edition_count": 4
+  },
+  "uc1.32106009743425": {
+    "first_pub_year": 1949,
+    "edition_year": 1949,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59723W",
+    "ol_title": "Red Planet",
+    "edition_count": 29
+  },
+  "uc1.32106010189048": {
+    "first_pub_year": 1992,
+    "edition_year": 1992,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1860115W",
+    "ol_title": "Steel beach",
+    "edition_count": 5
+  },
+  "uc1.32106010637020": {
+    "first_pub_year": 1986,
+    "edition_year": 1986,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1860108W",
+    "ol_title": "Blue champagne",
+    "edition_count": 2
+  },
+  "uc1.32106012732845": {
+    "first_pub_year": 1963,
+    "edition_year": 1979,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL4088396W",
+    "ol_title": "Way station",
+    "edition_count": 29
+  },
+  "uc1.32106012733827": {
+    "first_pub_year": 1990,
+    "edition_year": 1990,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL7910223W",
+    "ol_title": "Her Smoke Rose Up Forever",
+    "edition_count": 9
+  },
+  "uc1.32106012733850": {
+    "first_pub_year": 1988,
+    "edition_year": 1994,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL35684567W",
+    "ol_title": "Norstrilia",
+    "edition_count": 3
+  },
+  "uc1.32106012964117": {
+    "first_pub_year": 1973,
+    "edition_year": 1973,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL17417W",
+    "ol_title": "Rendezvous with Rama",
+    "edition_count": 60
+  },
+  "uc1.32106013034282": {
+    "first_pub_year": 1990,
+    "edition_year": 1990,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2434997W",
+    "ol_title": "Take back plenty",
+    "edition_count": 3
+  },
+  "uc1.32106013093601": {
+    "first_pub_year": 1964,
+    "edition_year": 1995,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2172408W",
+    "ol_title": "Martian Time-Slip",
+    "edition_count": 27
+  },
+  "uc1.32106013752057": {
+    "first_pub_year": 1997,
+    "edition_year": 1997,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1822413W",
+    "ol_title": "Glimmering",
+    "edition_count": 5
+  },
+  "uc1.32106014246224": {
+    "first_pub_year": 1985,
+    "edition_year": 1985,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL23780W",
+    "ol_title": "The best of Marion Zimmer Bradley",
+    "edition_count": 6
+  },
+  "uc1.32106014402207": {
+    "first_pub_year": 1987,
+    "edition_year": 1987,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59695W",
+    "ol_title": "To sail beyond the sunset",
+    "edition_count": 13
+  },
+  "uc1.32106014905522": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL90530W",
+    "ol_title": "The earth book of Stormgate",
+    "edition_count": 5
+  },
+  "uc1.32106016251792": {
+    "first_pub_year": 1959,
+    "edition_year": 1965,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2172523W",
+    "ol_title": "Time out of joint",
+    "edition_count": 25
+  },
+  "uc1.32106016605047": {
+    "first_pub_year": 1997,
+    "edition_year": 1997,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1819362W",
+    "ol_title": "Virtual Unrealities",
+    "edition_count": 3
+  },
+  "uc1.32106017948115": {
+    "first_pub_year": 1956,
+    "edition_year": 1956,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL59711W",
+    "ol_title": "Time for the Stars",
+    "edition_count": 29
+  },
+  "uc1.32106018079811": {
+    "first_pub_year": 1992,
+    "edition_year": 2004,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL8260926W",
+    "ol_title": "The Complete Roderick",
+    "edition_count": 2
+  },
+  "uc1.32106018249018": {
+    "first_pub_year": 1967,
+    "edition_year": 2002,
+    "source": "Verified Bibliographic Override",
+    "note": "Philip K. Dick, The Zap Gun (1967; OL had 1974)"
+  },
+  "uc1.b2838670": {
+    "first_pub_year": 1969,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL60878W",
+    "ol_title": "Small changes",
+    "edition_count": 2
+  },
+  "uc1.b3184615": {
+    "first_pub_year": 1939,
+    "edition_year": 1963,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1418214W",
+    "ol_title": "Carson of Venus",
+    "edition_count": 11
+  },
+  "uc1.b3186573": {
+    "first_pub_year": 1865,
+    "edition_year": 1962,
+    "source": "Verified Bibliographic Override",
+    "note": "Jules Verne, De la Terre a la Lune / From the Earth to the Moon (original French 1865; OL had 1867 English)"
+  },
+  "uc1.b3435510": {
+    "first_pub_year": 1955,
+    "edition_year": 1955,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL42638261W",
+    "ol_title": "The year of the comet",
+    "edition_count": 1
+  },
+  "uc1.b3435513": {
+    "first_pub_year": 1969,
+    "edition_year": 1969,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL33822383W",
+    "ol_title": "The Lotus Caves",
+    "edition_count": 2
+  },
+  "uc1.b3462023": {
+    "first_pub_year": 1970,
+    "edition_year": 1970,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL467229W",
+    "ol_title": "The Daleth effect",
+    "edition_count": 2
+  },
+  "uc1.b3467256": {
+    "first_pub_year": 1985,
+    "edition_year": 1985,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL80845W",
+    "ol_title": "With a Tangled Skein",
+    "edition_count": 10
+  },
+  "uc1.b3469225": {
+    "first_pub_year": 1978,
+    "edition_year": 1978,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL1639173W",
+    "ol_title": "Noon, 22nd Century",
+    "edition_count": 2
+  },
+  "uc1.b3475644": {
+    "first_pub_year": 1980,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL3521918W",
+    "ol_title": "Foreign constellations",
+    "edition_count": 1
+  },
+  "uc1.b3539945": {
+    "first_pub_year": 1889,
+    "edition_year": 1966,
+    "source": "Verified Bibliographic Override",
+    "note": "Jules Verne, Sans dessus dessous / The Purchase of the North Pole (original French 1889; OL had 1890 English)"
+  },
+  "uc1.b3865802": {
+    "first_pub_year": 1960,
+    "edition_year": 1977,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL261643W",
+    "ol_title": "Galaxies Like Grains of Sand",
+    "edition_count": 12
+  },
+  "uc1.b3884191": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL60939W",
+    "ol_title": "Man Plus",
+    "edition_count": 17
+  },
+  "uc1.b3885961": {
+    "first_pub_year": 1960,
+    "edition_year": 1960,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2454690W",
+    "ol_title": "Rogue moon",
+    "edition_count": 23
+  },
+  "uc1.b4098574": {
+    "first_pub_year": 1954,
+    "edition_year": 1954,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL473311W",
+    "ol_title": "The Stars Are Ours",
+    "edition_count": 13
+  },
+  "uc1.b4368486": {
+    "first_pub_year": 1980,
+    "edition_year": 1980,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL47513W",
+    "ol_title": "Songs from the Stars",
+    "edition_count": 4
+  },
+  "uc1.b4432477": {
+    "first_pub_year": 1981,
+    "edition_year": 1981,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL15832W",
+    "ol_title": "Voyagers",
+    "edition_count": 12
+  },
+  "uc1.b4439673": {
+    "first_pub_year": 1955,
+    "edition_year": 1984,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL10504126W",
+    "ol_title": "The paradox men",
+    "edition_count": 6
+  },
+  "uc1.b4446302": {
+    "first_pub_year": 1976,
+    "edition_year": 1976,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL467283W",
+    "ol_title": "Skyfall",
+    "edition_count": 12
+  },
+  "uc1.b4951156": {
+    "first_pub_year": 1946,
+    "edition_year": 1968,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL8404014W",
+    "ol_title": "Slan",
+    "edition_count": 32
+  },
+  "uc1.b4951168": {
+    "first_pub_year": 1984,
+    "edition_year": 1984,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL41832W",
+    "ol_title": "Lifeburst",
+    "edition_count": 3
+  },
+  "uc1.b4974543": {
+    "first_pub_year": 1989,
+    "edition_year": 1989,
+    "source": "Open Library",
+    "ol_work_key": "/works/OL2697591W",
+    "ol_title": "Casablanca",
+    "edition_count": 3
+  }
+}
