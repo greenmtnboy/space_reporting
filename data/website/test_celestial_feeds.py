@@ -18,11 +18,13 @@ sys.path.insert(0, str(DATA_DIR / "raw"))
 sys.path.insert(0, str(DATA_DIR / "website"))
 
 from celestial_feeds import (  # noqa: E402
+    NOTABLE_SBDB_PDES,
     body_world_keys,
     collect_planets_and_small_bodies,
     normalize_world_alias,
 )
 from ingest_celestial_bodies import build_celestial_bodies_table  # noqa: E402
+from literary_core import MODERN_SF_SUPPLEMENT, TARGETS as LITERARY_TARGETS  # noqa: E402
 
 
 def _slugify(raw: str, used: set[str], fallback: str) -> str:
@@ -341,6 +343,15 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
             by_slug = {p["slug"]: p for p in planets}
             self.assertEqual(by_slug["67p-churyumov-gerasimenko"]["lander_count"], 3)
             self.assertEqual(by_slug["9p-tempel-1"]["lander_count"], 1)
+
+    def test_literary_targets_match_unified_halley_id_and_include_icarus_page(self):
+        target_ids = {t.body_id for t in LITERARY_TARGETS}
+        self.assertIn("gcat:1P/:Halley", target_ids)
+        self.assertNotIn("sbdb:1P", target_ids)
+        for book in MODERN_SF_SUPPLEMENT:
+            for bid, _, _ in book["bodies"]:
+                self.assertIn(bid, target_ids)
+        self.assertIn("1566", NOTABLE_SBDB_PDES)
 
 
 if __name__ == "__main__":

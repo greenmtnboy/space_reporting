@@ -100,6 +100,7 @@ NOTABLE_SBDB_PDES = (
     "243",     # Ida
     "433",     # Eros
     "951",     # Gaspra
+    "1566",    # Icarus
     "2060",    # Chiron
     "4179",    # Toutatis
     "10199",   # Chariklo
