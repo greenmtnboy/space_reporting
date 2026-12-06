@@ -4,7 +4,7 @@ import { nodePolyfills } from 'vite-plugin-node-polyfills'
 import fs from 'fs'
 import path from 'path'
 
-const SPA_STATIC_ROUTES = ['satellites', 'engines', 'chat', 'info']
+const SPA_STATIC_ROUTES = ['timeline', 'rockets', 'satellites', 'engines', 'chat', 'info']
 
 function normalizeBase(raw?: string): string {
   if (!raw) return '/space_reporting/'

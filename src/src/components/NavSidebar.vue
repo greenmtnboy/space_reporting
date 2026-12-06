@@ -7,8 +7,20 @@ const baseUrl = import.meta.env.BASE_URL
 
 const navItems = [
   {
-    name: 'rockets',
+    name: 'cosmos',
     path: '/',
+    label: 'Explore',
+    icon: 'cosmos'
+  },
+  {
+    name: 'timeline',
+    path: '/timeline',
+    label: 'Timeline',
+    icon: 'timeline'
+  },
+  {
+    name: 'rockets',
+    path: '/rockets',
     label: 'Rockets',
     icon: 'rocket'
   },
@@ -59,8 +71,39 @@ const currentRoute = computed(() => route.name)
         :title="item.label"
         :data-testid="`nav-link-${item.name}`"
       >
+        <svg
+          v-if="item.icon === 'cosmos'"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="nav-icon nav-icon-svg"
+        >
+          <circle cx="12" cy="12" r="5"></circle>
+          <ellipse cx="12" cy="12" rx="10.5" ry="3.8" transform="rotate(-24 12 12)"></ellipse>
+        </svg>
+        <svg
+          v-else-if="item.icon === 'timeline'"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="nav-icon nav-icon-svg"
+        >
+          <line x1="6" y1="3" x2="6" y2="21"></line>
+          <circle cx="6" cy="6" r="2" fill="currentColor"></circle>
+          <circle cx="6" cy="12" r="2" fill="currentColor"></circle>
+          <circle cx="6" cy="18" r="2" fill="currentColor"></circle>
+          <line x1="11" y1="6" x2="20" y2="6"></line>
+          <line x1="11" y1="12" x2="18" y2="12"></line>
+          <line x1="11" y1="18" x2="20" y2="18"></line>
+        </svg>
         <img
-          v-if="item.icon === 'rocket'"
+          v-else-if="item.icon === 'rocket'"
           :src="`${baseUrl}rocket.svg`"
           alt="Rockets"
           class="nav-icon"
