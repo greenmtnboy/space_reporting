@@ -1701,6 +1701,57 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
     total_orgs = con.execute("SELECT count(*) FROM organizations").fetchone()[0]
     total_sites = con.execute("SELECT count(*) FROM sites").fetchone()[0]
 
+    top_orgs_by_year: dict[int, list[dict]] = defaultdict(list)
+    for yr, ocode, cnt in con.execute("""
+        WITH counts AS (
+            SELECT
+                extract(year FROM launch_date)::INT AS yr,
+                org_code,
+                count(*) AS n,
+                row_number() OVER (
+                    PARTITION BY extract(year FROM launch_date)::INT
+                    ORDER BY count(*) DESC, org_code ASC
+                ) AS rn
+            FROM launch
+            WHERE launch_date IS NOT NULL
+              AND extract(year FROM launch_date) >= 1957
+              AND substr(_launch_code, 1, 1) IN ('O', 'D', 'X')
+              AND org_code IS NOT NULL AND org_code NOT IN ('', '-')
+            GROUP BY 1, 2
+        )
+        SELECT yr, org_code, n FROM counts WHERE rn <= 3 ORDER BY yr, rn
+    """).fetchall():
+        oname = org_meta.get(ocode or "", {}).get("short_name") or clean_str(ocode) or ocode
+        top_orgs_by_year[int(yr)].append({"name": oname, "count": int(cnt)})
+
+    top_vehicles_by_year: dict[int, list[dict]] = defaultdict(list)
+    for yr, vname, cnt in con.execute("""
+        WITH counts AS (
+            SELECT
+                extract(year FROM launch_date)::INT AS yr,
+                vehicle_name,
+                count(*) AS n,
+                row_number() OVER (
+                    PARTITION BY extract(year FROM launch_date)::INT
+                    ORDER BY count(*) DESC, vehicle_name ASC
+                ) AS rn
+            FROM launch
+            WHERE launch_date IS NOT NULL
+              AND extract(year FROM launch_date) >= 1957
+              AND substr(_launch_code, 1, 1) IN ('O', 'D', 'X')
+              AND vehicle_name IS NOT NULL AND vehicle_name NOT IN ('', '-')
+            GROUP BY 1, 2
+        )
+        SELECT yr, vehicle_name, n FROM counts WHERE rn <= 3 ORDER BY yr, rn
+    """).fetchall():
+        top_vehicles_by_year[int(yr)].append(
+            {
+                "name": clean_str(vname) or vname,
+                "slug": rocket_slug_by_name.get(vname),
+                "count": int(cnt),
+            }
+        )
+
     launches_by_year = [
         {
             "year": int(yr),
@@ -1708,6 +1759,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
             "successes": int(suc),
             "deep_space": int(ds),
             "payload_t": clean_num(pay, 1) or 0.0,
+            "top_orgs": top_orgs_by_year.get(int(yr), []),
+            "top_vehicles": top_vehicles_by_year.get(int(yr), []),
         }
         for yr, orb, suc, ds, pay in con.execute("""
             SELECT
@@ -1722,6 +1775,43 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
               AND substr(_launch_code, 1, 1) IN ('O', 'D', 'X')
             GROUP BY 1
             ORDER BY 1
+        """).fetchall()
+    ]
+
+    # Latest 30 orbital/deep-space/extraterrestrial launches for live timeline freshness
+    recent_launches = [
+        {
+            "launch_tag": row[0],
+            "date": row[1],
+            "mission": clean_str(row[2]) or clean_str(row[3]) or row[0],
+            "flight": clean_str(row[3]),
+            "vehicle_name": clean_str(row[4]),
+            "vehicle_slug": rocket_slug_by_name.get(row[4]) if row[4] else None,
+            "org_code": clean_str(row[5]),
+            "org_name": (org_meta.get(row[5] or "", {}).get("short_name") or clean_str(row[5])),
+            "site_code": clean_str(row[6]),
+            "site_name": (site_meta.get(row[6] or "", {}).get("name") or clean_str(row[6])),
+            "dest": clean_str(row[7]),
+            "success": row[8] == "S",
+            "is_deep_space": row[9] == "D",
+        }
+        for row in con.execute("""
+            SELECT
+                id,
+                launch_date::VARCHAR,
+                mission,
+                flight,
+                vehicle_name,
+                org_code,
+                site_key,
+                dest,
+                substr(_launch_code, 2, 1) AS outcome,
+                substr(_launch_code, 1, 1) AS lclass
+            FROM launch
+            WHERE launch_date IS NOT NULL
+              AND substr(_launch_code, 1, 1) IN ('O', 'D', 'X')
+            ORDER BY launch_date DESC, _launch_jd DESC NULLS LAST, id DESC
+            LIMIT 30
         """).fetchall()
     ]
 
@@ -1887,6 +1977,7 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
             "literary_references": book_stats["total_references"],
         },
         "launches_by_year": launches_by_year,
+        "recent_launches": recent_launches,
         "orbit_breakdown": orbit_breakdown,
         "propellant_breakdown": propellant_breakdown,
         "small_body_classes": small_bodies_summary["orbit_classes"][:12],
