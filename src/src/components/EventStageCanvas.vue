@@ -26,7 +26,9 @@ const canvasRef = ref<HTMLCanvasElement | null>(null)
 const isPlaying = ref(props.autoplay)
 const isVisible = ref(true)
 const progress = ref(0.18)
-const frameState = ref<EventFrameState>(getEventFrameState(props.event.animationProfile, 0.18))
+const frameState = ref<EventFrameState>(
+  getEventFrameState(props.event.animationProfile, 0.18, props.event.orbitRegime || null, props.event.vehicle || null)
+)
 
 let rafId = 0
 let lastTs = 0
@@ -131,9 +133,10 @@ onUnmounted(() => {
 
     <div class="stage-bottom-hud">
       <div class="stage-telemetry">
-        <span class="sim-tag">ILLUSTRATIVE SIM</span>
+        <span class="sim-tag">{{ frameState.simBadge }}</span>
         <span>{{ frameState.altitudeLabel }}</span>
         <span>{{ frameState.velocityLabel }}</span>
+        <span v-if="frameState.extraLabel">{{ frameState.extraLabel }}</span>
       </div>
 
       <div class="stage-controls">

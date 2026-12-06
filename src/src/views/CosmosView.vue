@@ -321,7 +321,12 @@ function playEvent(ev: HistoricEvent, syncUrl = true) {
   activeEvent.value = ev
   eventPlaying.value = true
   eventProgress.value = 0
-  eventFrameState.value = getEventFrameState(ev.animationProfile, 0)
+  eventFrameState.value = getEventFrameState(
+    ev.animationProfile,
+    0,
+    ev.orbitRegime || null,
+    ev.vehicle || null
+  )
   if (ev.bodySlug && bodyBySlug.value.has(ev.bodySlug)) {
     travelToBody(ev.bodySlug, { keepEvent: true, syncUrl: false })
   }
@@ -1041,10 +1046,11 @@ onUnmounted(() => {
       </div>
 
       <div class="theater-telemetry">
-        <span class="theater-sim-tag">ILLUSTRATIVE SIM</span>
+        <span class="theater-sim-tag">{{ eventFrameState?.simBadge || 'ILLUSTRATIVE SIM' }}</span>
         <span>{{ eventFrameState?.missionClock }}</span>
         <span>{{ eventFrameState?.altitudeLabel }}</span>
         <span>{{ eventFrameState?.velocityLabel }}</span>
+        <span v-if="eventFrameState?.extraLabel">{{ eventFrameState.extraLabel }}</span>
         <span v-if="activeEvent.owner">{{ activeEvent.owner }}</span>
         <span v-if="activeEvent.site">SITE: {{ activeEvent.site }}</span>
         <span v-if="activeEvent.sourceLabel">SRC: {{ activeEvent.sourceLabel }}</span>

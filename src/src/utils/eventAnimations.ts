@@ -1,9 +1,17 @@
 import type { AnimationProfile, HistoricEvent, LaunchOrbitRegime } from '../composables/useCosmicData'
+import {
+  inferPropellant,
+  sampleLaunchAt,
+  simulateLaunchTrajectory,
+  type PropellantType,
+} from './launchPhysics'
 
 export interface EventFrameState {
   phase: string
   altitudeLabel: string
   velocityLabel: string
+  extraLabel?: string
+  simBadge: string
   missionClock: string
   accent: string
 }
@@ -50,45 +58,37 @@ function easeInOutQuad(t: number): number {
 export function getEventFrameState(
   profile: AnimationProfile,
   progress: number,
-  orbitRegime: LaunchOrbitRegime | null = null
+  orbitRegime: LaunchOrbitRegime | null = null,
+  vehicleName: string | null = null
 ): EventFrameState {
   const t = clamp01(progress)
   switch (profile) {
     case 'orbital-launch': {
-      const regime = orbitRegime || 'leo'
-      const cfg =
-        regime === 'deep-space'
-          ? { maxAlt: 18500, maxVel: 11.4, finalPhase: 'EARTH ESCAPE · HELIOCENTRIC', totalSec: 900, accent: '#a78bfa' }
-          : regime === 'lunar'
-            ? { maxAlt: 12400, maxVel: 10.9, finalPhase: 'TLI · TRANSLUNAR INJECTION', totalSec: 840, accent: '#7dd3fc' }
-            : regime === 'geo'
-              ? { maxAlt: 35786, maxVel: 10.2, finalPhase: 'GTO / GEO TRANSFER BURN', totalSec: 1620, accent: '#60a5fa' }
-              : regime === 'meo'
-                ? { maxAlt: 20200, maxVel: 8.9, finalPhase: 'MEO TRANSFER INSERTION', totalSec: 1200, accent: '#38bdf8' }
-                : { maxAlt: 420, maxVel: 7.7, finalPhase: 'SECO · LEO INSERTION', totalSec: 540, accent: '#38bdf8' }
-      const secs = Math.round(t * cfg.totalSec)
+      const { propellant, hasSolidBoosters } = inferPropellant(vehicleName)
+      const traj = simulateLaunchTrajectory(orbitRegime || 'leo', propellant, hasSolidBoosters)
+      const s = sampleLaunchAt(traj, t)
+      const secs = Math.round(s.tSec)
       const mm = String(Math.floor(secs / 60)).padStart(2, '0')
       const ss = String(secs % 60).padStart(2, '0')
-      const alt = Math.round(Math.pow(t, regime === 'leo' ? 1.35 : 2.1) * cfg.maxAlt)
-      const vel = (0.1 + Math.pow(t, 1.15) * cfg.maxVel).toFixed(2)
-      const phase =
-        t < 0.16
-          ? 'LIFTOFF · IGNITION'
-          : t < 0.45
-            ? 'MAX-Q · GRAVITY TURN'
-            : t < 0.56
-              ? 'MECO · STAGE SEP'
-              : t < 0.84
-                ? regime === 'deep-space' || regime === 'lunar'
-                  ? 'ESCAPE / TLI BURN'
-                  : 'SECOND STAGE BURN'
-                : cfg.finalPhase
+      const gStr = `${s.gLoad.toFixed(1)}G`
+      let secondary: string
+      if (s.dynPressKpa >= 1.5 && s.altKm < 55) {
+        secondary = `Q ${Math.round(s.dynPressKpa)} kPa`
+      } else if (s.apogeeKm == null) {
+        secondary = 'C3 > 0 ESCAPE'
+      } else if (s.apogeeKm > 5000) {
+        secondary = `APO ${Math.round(s.apogeeKm).toLocaleString()} KM`
+      } else {
+        secondary = `DR ${Math.round(s.downrangeKm).toLocaleString()} KM`
+      }
       return {
-        phase,
-        altitudeLabel: `ALT ${alt.toLocaleString()} KM`,
-        velocityLabel: `VEL ${vel} KM/S`,
+        phase: s.phase,
+        altitudeLabel: `ALT ${Math.round(s.altKm).toLocaleString()} KM`,
+        velocityLabel: `VEL ${s.velKmS.toFixed(2)} KM/S`,
+        extraLabel: `${gStr} · ${secondary}`,
+        simBadge: '2D PHYSICS SIM',
         missionClock: `T+${mm}:${ss}`,
-        accent: cfg.accent,
+        accent: traj.accent,
       }
     }
     case 'atmo-entry': {
@@ -108,6 +108,7 @@ export function getEventFrameState(
         phase,
         altitudeLabel: `ALT ${alt} KM`,
         velocityLabel: `VEL ${vel} KM/S`,
+        simBadge: 'ILLUSTRATIVE SIM',
         missionClock: `E+${String(Math.round(t * 420)).padStart(3, '0')}S`,
         accent: '#f59e0b',
       }
@@ -133,6 +134,7 @@ export function getEventFrameState(
         phase,
         altitudeLabel: `ALT ${alt} KM`,
         velocityLabel: t < 0.76 ? 'VEL 0.001 KM/S' : 'VEL 0.000 KM/S',
+        simBadge: 'ILLUSTRATIVE SIM',
         missionClock: `D+${String(Math.round(t * 140)).padStart(3, '0')}M`,
         accent: '#34d399',
       }
@@ -153,6 +155,7 @@ export function getEventFrameState(
         phase,
         altitudeLabel: `RNG ${dist.toLocaleString()} KM`,
         velocityLabel: t < 0.56 ? 'REL 10.2 KM/S' : 'EJECTA 1.8 KM/S',
+        simBadge: 'ILLUSTRATIVE SIM',
         missionClock: clock,
         accent: '#f97316',
       }
@@ -171,6 +174,7 @@ export function getEventFrameState(
         phase,
         altitudeLabel: `ALT ${alt} KM`,
         velocityLabel: t < 0.78 ? 'VEL 34.9 KM/S' : 'SIGNAL LOST',
+        simBadge: 'ILLUSTRATIVE SIM',
         missionClock: `F+${String(Math.round(t * 90)).padStart(2, '0')}M`,
         accent: '#fb7185',
       }
@@ -192,6 +196,7 @@ export function getEventFrameState(
         phase,
         altitudeLabel: `RNG ${dist.toLocaleString()} KM`,
         velocityLabel: 'VEL 16.8 KM/S',
+        simBadge: 'ILLUSTRATIVE SIM',
         missionClock: clock,
         accent: '#22d3ee',
       }
@@ -211,6 +216,7 @@ export function getEventFrameState(
         phase,
         altitudeLabel: `RNG ${alt.toLocaleString()} KM`,
         velocityLabel: `VEL ${vel} KM/S`,
+        simBadge: 'ILLUSTRATIVE SIM',
         missionClock: `O+${String(Math.round(t * 96)).padStart(2, '0')}M`,
         accent: '#a78bfa',
       }
@@ -231,6 +237,7 @@ export function getEventFrameState(
         phase,
         altitudeLabel: `ALT ${alt} KM`,
         velocityLabel: `VEL ${vel} KM/S`,
+        simBadge: 'ILLUSTRATIVE SIM',
         missionClock: `P+${String(Math.round(t * 720)).padStart(3, '0')}S`,
         accent: '#34d399',
       }
@@ -404,6 +411,173 @@ function drawPlume(
   ctx.restore()
 }
 
+const PLUME_PALETTES: Record<
+  PropellantType,
+  { core: string; mid: string; outer: string; vacInner: string; vacBell: string }
+> = {
+  kerolox: {
+    core: 'rgba(255, 253, 235, 0.98)',
+    mid: 'rgba(251, 191, 36, 0.92)',
+    outer: 'rgba(234, 88, 12, 0.55)',
+    vacInner: 'rgba(253, 230, 138, 0.65)',
+    vacBell: 'rgba(129, 140, 248, 0.24)',
+  },
+  methalox: {
+    core: 'rgba(248, 250, 255, 0.98)',
+    mid: 'rgba(147, 197, 253, 0.9)',
+    outer: 'rgba(139, 92, 246, 0.6)',
+    vacInner: 'rgba(167, 139, 250, 0.6)',
+    vacBell: 'rgba(56, 189, 248, 0.26)',
+  },
+  hydrolox: {
+    core: 'rgba(255, 255, 255, 0.95)',
+    mid: 'rgba(186, 230, 253, 0.72)',
+    outer: 'rgba(96, 165, 250, 0.35)',
+    vacInner: 'rgba(186, 230, 253, 0.5)',
+    vacBell: 'rgba(56, 189, 248, 0.22)',
+  },
+  hypergolic: {
+    core: 'rgba(255, 247, 237, 0.96)',
+    mid: 'rgba(251, 146, 60, 0.85)',
+    outer: 'rgba(239, 68, 68, 0.45)',
+    vacInner: 'rgba(253, 186, 116, 0.55)',
+    vacBell: 'rgba(244, 114, 182, 0.22)',
+  },
+  solid: {
+    core: 'rgba(255, 255, 245, 1.0)',
+    mid: 'rgba(254, 240, 138, 0.96)',
+    outer: 'rgba(249, 115, 22, 0.68)',
+    vacInner: 'rgba(254, 240, 138, 0.7)',
+    vacBell: 'rgba(251, 146, 60, 0.24)',
+  },
+}
+
+/**
+ * Draw an altitude- and propellant-accurate rocket exhaust plume:
+ * - Sea level (atmRatio ~ 1): tight overexpanded column with Mach shock diamonds & pad flame
+ * - Stratosphere -> Vacuum (atmRatio -> 0): wide translucent expansion bell ("space jellyfish")
+ *   with glowing shock edges + sharp nozzle throat core.
+ */
+function drawRealisticRocketPlume(
+  ctx: CanvasRenderingContext2D,
+  nozzleX: number,
+  nozzleY: number,
+  exhaustAngleRad: number,
+  atmRatio: number,
+  throttle: number,
+  stage: number,
+  propellant: PropellantType,
+  hasSolidBoosters: boolean,
+  tSec: number,
+  scale: number
+) {
+  if (throttle <= 0.02) return
+  const effectiveProp: PropellantType = stage === 1 && hasSolidBoosters ? 'solid' : propellant
+  const pal = PLUME_PALETTES[effectiveProp]
+  const vacFactor = clamp01(1 - Math.pow(clamp01(atmRatio), 0.34))
+  const flicker = 0.92 + 0.08 * Math.sin(tSec * 29.7) + 0.04 * Math.cos(tSec * 53.1)
+
+  const baseLen = (stage === 1 ? 46 : 36) * scale * throttle * flicker
+  const vacBellLen = baseLen * (1.0 + vacFactor * 1.35)
+  const coreWidth = (stage === 1 ? 5.2 : 3.2) * scale * (0.75 + 0.25 * throttle)
+  const bellHalfWidth = coreWidth * (1.2 + vacFactor * 5.8)
+
+  ctx.save()
+  ctx.translate(nozzleX, nozzleY)
+  ctx.rotate(exhaustAngleRad)
+
+  // 1. High-altitude / Vacuum translucent expansion bell ("space jellyfish")
+  if (vacFactor > 0.2) {
+    const bellAlpha = clamp01((vacFactor - 0.2) / 0.65)
+    ctx.save()
+    ctx.globalAlpha = bellAlpha
+    const bellGrad = ctx.createRadialGradient(vacBellLen * 0.12, 0, coreWidth * 0.4, vacBellLen * 0.45, 0, vacBellLen)
+    bellGrad.addColorStop(0, pal.vacInner)
+    bellGrad.addColorStop(0.45, pal.vacBell)
+    bellGrad.addColorStop(1, 'rgba(0,0,0,0)')
+    ctx.fillStyle = bellGrad
+    ctx.beginPath()
+    ctx.moveTo(0, -coreWidth * 0.5)
+    ctx.quadraticCurveTo(vacBellLen * 0.42, -bellHalfWidth, vacBellLen, -bellHalfWidth * 0.85)
+    ctx.quadraticCurveTo(vacBellLen * 1.08, 0, vacBellLen, bellHalfWidth * 0.85)
+    ctx.quadraticCurveTo(vacBellLen * 0.42, bellHalfWidth, 0, coreWidth * 0.5)
+    ctx.closePath()
+    ctx.fill()
+
+    // Subtle supersonic barrel-shock boundary edges on the vacuum bell
+    ctx.strokeStyle = pal.vacInner
+    ctx.globalAlpha = bellAlpha * 0.28
+    ctx.lineWidth = 1
+    ctx.beginPath()
+    ctx.moveTo(0, -coreWidth * 0.45)
+    ctx.quadraticCurveTo(vacBellLen * 0.38, -bellHalfWidth * 0.72, vacBellLen * 0.88, -bellHalfWidth * 0.65)
+    ctx.moveTo(0, coreWidth * 0.45)
+    ctx.quadraticCurveTo(vacBellLen * 0.38, bellHalfWidth * 0.72, vacBellLen * 0.88, bellHalfWidth * 0.65)
+    ctx.stroke()
+    ctx.restore()
+  }
+
+  // 2. Atmospheric outer flame sheath (narrower at sea level, swells slightly in stratosphere)
+  const sheathLen = baseLen * (1.0 - vacFactor * 0.25)
+  const sheathW = coreWidth * (1.35 + vacFactor * 1.1)
+  const outerGrad = ctx.createLinearGradient(0, 0, sheathLen, 0)
+  outerGrad.addColorStop(0, pal.mid)
+  outerGrad.addColorStop(0.55, pal.outer)
+  outerGrad.addColorStop(1, 'rgba(0,0,0,0)')
+  ctx.fillStyle = outerGrad
+  ctx.beginPath()
+  ctx.moveTo(0, -coreWidth * 0.65)
+  ctx.quadraticCurveTo(sheathLen * 0.35, -sheathW, sheathLen, 0)
+  ctx.quadraticCurveTo(sheathLen * 0.35, sheathW, 0, coreWidth * 0.65)
+  ctx.closePath()
+  ctx.fill()
+
+  // 3. Incandescent nozzle core
+  const innerLen = baseLen * (0.62 - vacFactor * 0.18)
+  const innerGrad = ctx.createLinearGradient(0, 0, innerLen, 0)
+  innerGrad.addColorStop(0, pal.core)
+  innerGrad.addColorStop(0.7, pal.mid)
+  innerGrad.addColorStop(1, 'rgba(0,0,0,0)')
+  ctx.fillStyle = innerGrad
+  ctx.beginPath()
+  ctx.moveTo(0, -coreWidth * 0.45)
+  ctx.lineTo(innerLen, 0)
+  ctx.lineTo(0, coreWidth * 0.45)
+  ctx.closePath()
+  ctx.fill()
+
+  // 4. Crisp Mach shock diamonds in dense lower atmosphere (visible when atmRatio > 0.12)
+  if (atmRatio > 0.12) {
+    const diamondAlpha = clamp01((atmRatio - 0.12) / 0.55) * 0.9
+    ctx.fillStyle = `rgba(255, 255, 255, ${diamondAlpha.toFixed(2)})`
+    const count = 4
+    for (let i = 1; i <= count; i++) {
+      const dx = innerLen * (i / (count + 0.8))
+      const dw = coreWidth * (0.42 - i * 0.06)
+      const dl = (innerLen / (count + 2)) * 0.48
+      ctx.beginPath()
+      ctx.moveTo(dx - dl, 0)
+      ctx.lineTo(dx, -dw)
+      ctx.lineTo(dx + dl, 0)
+      ctx.lineTo(dx, dw)
+      ctx.closePath()
+      ctx.fill()
+    }
+  }
+
+  // 5. Nozzle incandescent glow flare
+  const flare = ctx.createRadialGradient(0, 0, 0.5, 0, 0, coreWidth * 2.4)
+  flare.addColorStop(0, pal.core)
+  flare.addColorStop(0.5, pal.mid)
+  flare.addColorStop(1, 'rgba(0,0,0,0)')
+  ctx.fillStyle = flare
+  ctx.beginPath()
+  ctx.arc(0, 0, coreWidth * 2.4, 0, Math.PI * 2)
+  ctx.fill()
+
+  ctx.restore()
+}
+
 export interface RenderEventOptions {
   transparentBg?: boolean
   compact?: boolean
@@ -419,7 +593,12 @@ export function renderEventFrame(
 ): EventFrameState {
   const t = clamp01(progress)
   const seed = hashStr(event.id)
-  const state = getEventFrameState(event.animationProfile, t, event.orbitRegime || null)
+  const state = getEventFrameState(
+    event.animationProfile,
+    t,
+    event.orbitRegime || null,
+    event.vehicle || null
+  )
   const plate = getCachedPlate(event.bodyPlateUrl)
   const craftPlate = getCachedPlate(event.craftPlateUrl)
   const rocketPlate = getCachedPlate(event.rocketPlateUrl)
@@ -462,20 +641,66 @@ export function renderEventFrame(
   const scale = Math.min(w, h) / 360
 
   if (profile === 'orbital-launch') {
-    // Curved Earth horizon at bottom-left, gravity turn rising to upper-right orbit
-    const earthR = Math.max(w, h) * 0.85
-    const earthCx = w * 0.22
-    const earthCy = h * 0.96 + earthR * 0.82
+    // Real 2D spherical-Earth ascent physics trajectory projected onto Earth's curved horizon
+    const regime = event.orbitRegime || 'leo'
+    const { propellant, hasSolidBoosters } = inferPropellant(event.vehicle)
+    const traj = simulateLaunchTrajectory(regime, propellant, hasSolidBoosters)
+    const sample = sampleLaunchAt(traj, t)
 
-    // Atmospheric rim glow
-    const rim = ctx.createRadialGradient(earthCx, earthCy, earthR * 0.97, earthCx, earthCy, earthR * 1.07)
-    rim.addColorStop(0, 'rgba(56, 189, 248, 0.45)')
-    rim.addColorStop(0.45, 'rgba(56, 189, 248, 0.16)')
+    const earthR = Math.max(w, h) * 0.92
+    const earthCx = w * 0.24
+    const earthCy = h * 0.95 + earthR * 0.83
+
+    // Project (downrangeKm, altKm) onto the visible curved-Earth canvas frame
+    const padAngle = Math.atan2(
+      earthCy - Math.sqrt(Math.max(0, earthR * earthR - (w * 0.16 - earthCx) ** 2)) - earthCy,
+      w * 0.16 - earthCx
+    )
+    const maxSpanAngle = Math.min(0.72, (w * 0.72) / earthR)
+    const altVisualSpan = h * (regime === 'leo' ? 0.56 : regime === 'meo' ? 0.64 : 0.7)
+    const altScaleKm = Math.max(260, traj.maxAltKm * 1.15)
+    const drScaleKm = Math.max(600, traj.maxDownrangeKm * 1.06)
+
+    const project = (drKm: number, altKm: number): [number, number] => {
+      const ang = padAngle + (drKm / drScaleKm) * maxSpanAngle
+      // Smooth slight compression for very high altitudes while keeping lower atmosphere crystal-clear
+      const altNorm = Math.pow(clamp01(altKm / altScaleKm), 0.85)
+      const rr = earthR + altNorm * altVisualSpan
+      return [earthCx + Math.cos(ang) * rr, earthCy + Math.sin(ang) * rr]
+    }
+
+    // Atmospheric rim glow (troposphere -> stratosphere -> Karman line)
+    const karmanPx = Math.pow(clamp01(100 / altScaleKm), 0.85) * altVisualSpan
+    const rim = ctx.createRadialGradient(
+      earthCx,
+      earthCy,
+      earthR * 0.98,
+      earthCx,
+      earthCy,
+      earthR + Math.max(26, karmanPx * 1.25)
+    )
+    rim.addColorStop(0, 'rgba(56, 189, 248, 0.48)')
+    rim.addColorStop(0.42, 'rgba(56, 189, 248, 0.16)')
     rim.addColorStop(1, 'rgba(0,0,0,0)')
     ctx.fillStyle = rim
     ctx.beginPath()
-    ctx.arc(earthCx, earthCy, earthR * 1.07, 0, Math.PI * 2)
+    ctx.arc(earthCx, earthCy, earthR + Math.max(26, karmanPx * 1.25), 0, Math.PI * 2)
     ctx.fill()
+
+    // Subtle dashed Karman line (100 km edge of space)
+    ctx.save()
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.18)'
+    ctx.setLineDash([3, 5])
+    ctx.lineWidth = 0.9
+    ctx.beginPath()
+    ctx.arc(earthCx, earthCy, earthR + karmanPx, padAngle - 0.15, padAngle + maxSpanAngle + 0.15)
+    ctx.stroke()
+    ctx.setLineDash([])
+    const [kLabX, kLabY] = project(drScaleKm * 0.84, 100)
+    ctx.font = '8.5px "SF Mono", Consolas, monospace'
+    ctx.fillStyle = 'rgba(125, 211, 252, 0.45)'
+    ctx.fillText('100 KM · KÁRMÁN', kLabX - 42, kLabY - 5)
+    ctx.restore()
 
     // Earth curvature surface
     const surf = ctx.createRadialGradient(
@@ -493,174 +718,168 @@ export function renderEventFrame(
     ctx.beginPath()
     ctx.arc(earthCx, earthCy, earthR, 0, Math.PI * 2)
     ctx.fill()
-    ctx.strokeStyle = 'rgba(125, 211, 252, 0.5)'
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)'
     ctx.lineWidth = 1.5
     ctx.stroke()
 
-    // Orbit-regime-aware ascent Bezier curve (LEO hugs horizon; GTO/MEO climbs high;
-    // Lunar TLI aims toward miniature Moon; Deep Space breaks steeply into escape).
-    const regime = event.orbitRegime || 'leo'
-    const p0x = w * 0.18
-    const p0y = earthCy - Math.sqrt(Math.max(0, earthR * earthR - (p0x - earthCx) ** 2))
-    let p1x = w * 0.22
-    let p1y = h * 0.36
-    let p2x = w * 0.56
-    let p2y = h * 0.3
-    let p3x = w * 0.9
-    let p3y = h * 0.48
-    if (regime === 'meo') {
-      p1x = w * 0.22
-      p1y = h * 0.26
-      p2x = w * 0.55
-      p2y = h * 0.2
-      p3x = w * 0.9
-      p3y = h * 0.32
-    } else if (regime === 'geo') {
-      p1x = w * 0.2
-      p1y = h * 0.2
-      p2x = w * 0.52
-      p2y = h * 0.12
-      p3x = w * 0.91
-      p3y = h * 0.22
-    } else if (regime === 'lunar') {
-      p1x = w * 0.2
-      p1y = h * 0.24
-      p2x = w * 0.5
-      p2y = h * 0.16
-      p3x = w * 0.84
-      p3y = h * 0.2
-    } else if (regime === 'deep-space') {
-      p1x = w * 0.2
-      p1y = h * 0.22
-      p2x = w * 0.48
-      p2y = h * 0.14
-      p3x = w * 0.94
-      p3y = h * 0.1
-    }
-
-    const evalBezier = (u: number): [number, number] => {
-      const m = 1 - u
-      const x = m * m * m * p0x + 3 * m * m * u * p1x + 3 * m * u * u * p2x + u * u * u * p3x
-      const y = m * m * m * p0y + 3 * m * m * u * p1y + 3 * m * u * u * p2y + u * u * u * p3y
-      return [x, y]
-    }
-
-    // Subtle target orbit visual cue for Lunar TLI or GEO transfer
+    // Target visual cue for Lunar TLI or GEO high-energy injection
+    const lastSample = traj.samples[traj.samples.length - 1]
+    const [endX, endY] = project(lastSample.downrangeKm, lastSample.altKm)
     if (regime === 'lunar') {
+      const mx = Math.min(w - 28, endX + 26)
+      const my = Math.max(28, endY - 12)
       ctx.save()
-      const moonGrad = ctx.createRadialGradient(p3x + 3, p3y - 3, 1, p3x, p3y, 12 * scale)
+      const moonGrad = ctx.createRadialGradient(mx + 3, my - 3, 1, mx, my, 11 * scale)
       moonGrad.addColorStop(0, '#f1f5f9')
       moonGrad.addColorStop(0.55, '#94a3b8')
       moonGrad.addColorStop(1, '#1e293b')
       ctx.fillStyle = moonGrad
       ctx.beginPath()
-      ctx.arc(p3x, p3y, 10 * scale, 0, Math.PI * 2)
+      ctx.arc(mx, my, 9.5 * scale, 0, Math.PI * 2)
       ctx.fill()
-      ctx.font = '9px "SF Mono", Consolas, monospace'
+      ctx.font = '8.5px "SF Mono", Consolas, monospace'
       ctx.fillStyle = 'rgba(203, 213, 225, 0.72)'
-      ctx.fillText('LUNA', p3x - 12, p3y + 18 * scale)
-      ctx.restore()
-    } else if (regime === 'geo') {
-      ctx.save()
-      ctx.strokeStyle = 'rgba(96, 165, 250, 0.22)'
-      ctx.setLineDash([2, 4])
-      ctx.lineWidth = 1
-      ctx.beginPath()
-      ctx.arc(earthCx, earthCy, earthR + h * 0.56, -Math.PI * 0.72, -Math.PI * 0.24)
-      ctx.stroke()
-      ctx.setLineDash([])
+      ctx.fillText('LUNA · TLI', mx - 24, my + 18 * scale)
       ctx.restore()
     }
 
-    // Guide trajectory hairline
-    ctx.strokeStyle = `${state.accent}44`
+    // Full physics trajectory guide hairline
+    ctx.strokeStyle = `${state.accent}36`
     ctx.setLineDash([4, 5])
     ctx.lineWidth = 1
     ctx.beginPath()
-    ctx.moveTo(p0x, p0y)
-    ctx.bezierCurveTo(p1x, p1y, p2x, p2y, p3x, p3y)
+    for (let i = 0; i < traj.samples.length; i += 4) {
+      const s = traj.samples[i]
+      const [px, py] = project(s.downrangeKm, s.altKm)
+      if (i === 0) ctx.moveTo(px, py)
+      else ctx.lineTo(px, py)
+    }
+    ctx.lineTo(endX, endY)
     ctx.stroke()
     ctx.setLineDash([])
 
-    // Glowing traversed ascent arc
-    const samples = 44
+    // Glowing traversed ascent path up to current simulated second
+    const currIdx = Math.floor(t * (traj.samples.length - 1))
     ctx.strokeStyle = state.accent
     ctx.lineWidth = 2.2
     ctx.beginPath()
-    for (let i = 0; i <= samples; i++) {
-      const u = (i / samples) * t
-      const [x, y] = evalBezier(u)
-      if (i === 0) ctx.moveTo(x, y)
-      else ctx.lineTo(x, y)
+    for (let i = 0; i <= currIdx; i += 2) {
+      const s = traj.samples[i]
+      const [px, py] = project(s.downrangeKm, s.altKm)
+      if (i === 0) ctx.moveTo(px, py)
+      else ctx.lineTo(px, py)
     }
+    const [cx, cy] = project(sample.downrangeKm, sample.altKm)
+    ctx.lineTo(cx, cy)
     ctx.stroke()
 
-    // Launch pad pulse + spaceport label
-    ctx.fillStyle = 'rgba(251, 191, 36, 0.9)'
+    // Launch pad pulse + spaceport label + backlit liftoff deluge steam cloud!
+    const [p0x, p0y] = project(0, 0)
+    if (sample.altKm < 12 && sample.tSec < 45) {
+      const steamFade = clamp01(1 - sample.tSec / 45)
+      const spread = (8 + sample.tSec * 1.45) * scale
+      ctx.save()
+      for (const side of [-1, 0, 1]) {
+        const sx = p0x + side * spread * 0.75
+        const sy = p0y - (side === 0 ? 4 : 2) * scale
+        const rSteam = (10 + sample.tSec * 0.55) * scale
+        const sg = ctx.createRadialGradient(sx, sy, 1, sx, sy, rSteam)
+        sg.addColorStop(0, `rgba(255, 241, 214, ${(steamFade * 0.55).toFixed(2)})`)
+        sg.addColorStop(0.55, `rgba(203, 213, 225, ${(steamFade * 0.28).toFixed(2)})`)
+        sg.addColorStop(1, 'rgba(0,0,0,0)')
+        ctx.fillStyle = sg
+        ctx.beginPath()
+        ctx.arc(sx, sy, rSteam, 0, Math.PI * 2)
+        ctx.fill()
+      }
+      ctx.restore()
+    }
+
+    ctx.fillStyle = 'rgba(251, 191, 36, 0.92)'
     ctx.beginPath()
     ctx.arc(p0x, p0y, 3.2, 0, Math.PI * 2)
     ctx.fill()
     if (event.site) {
       const shortSite = event.site.split(',')[0].slice(0, 26).toUpperCase()
-      ctx.font = '9px "SF Mono", Consolas, monospace'
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.76)'
+      ctx.font = '8.5px "SF Mono", Consolas, monospace'
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.78)'
       ctx.fillText(shortSite, p0x + 8, p0y + 12)
     }
 
-    // Current spacecraft position & tangent
-    const [cx, cy] = evalBezier(t)
-    const [nx, ny] = evalBezier(Math.min(1, t + 0.015))
-    const dx = nx - cx
-    const dy = ny - cy
-    const len = Math.hypot(dx, dy) || 1
-    const ux = dx / len
-    const uy = dy / len
+    // Compute true projected heading vector from trajectory derivative
+    const nextSample = sampleLaunchAt(traj, Math.min(1, t + 0.008))
+    const [nx, ny] = project(nextSample.downrangeKm, nextSample.altKm)
+    const ddx = nx - cx
+    const ddy = ny - cy
+    const dLen = Math.hypot(ddx, ddy)
+    const headingRad = dLen > 0.2 ? Math.atan2(ddy, ddx) : -Math.PI / 2
 
-    // Active engine plume (stage 1 before 0.48, stage 2 from 0.53..0.86)
-    if (t > 0.01 && (t < 0.48 || (t > 0.53 && t < 0.86))) {
-      const pLen = (t < 0.48 ? 36 : 22) * scale * (0.85 + 0.15 * Math.sin(t * 95))
-      drawPlume(
-        ctx,
-        cx,
-        cy,
-        -ux,
-        -uy,
-        pLen,
-        (t < 0.48 ? 8 : 5) * scale,
-        'rgba(255,250,220,0.95)',
-        t < 0.48 ? 'rgba(249,115,22,0.75)' : 'rgba(56,189,248,0.75)'
-      )
+    // Separated Stage 1 booster following its real ballistic fall-back trajectory!
+    if (sample.boosterAltKm != null && sample.boosterDownrangeKm != null) {
+      const [bx, by] = project(sample.boosterDownrangeKm, sample.boosterAltKm)
+      const sepElapsed = Math.max(0, sample.tSec - traj.mecoSec)
+      const fade = clamp01(1 - sepElapsed / 180)
+      if (fade > 0.05) {
+        ctx.save()
+        ctx.translate(bx, by)
+        ctx.rotate(headingRad + Math.min(2.8, sepElapsed * 0.04))
+        ctx.strokeStyle = `rgba(148, 163, 184, ${(fade * 0.85).toFixed(2)})`
+        ctx.lineWidth = 2.6
+        ctx.beginPath()
+        ctx.moveTo(-6 * scale, 0)
+        ctx.lineTo(6 * scale, 0)
+        ctx.stroke()
+        // RCS nitrogen cold-gas puffs during early separation!
+        if (sepElapsed < 14) {
+          const puffA = clamp01(1 - sepElapsed / 14) * 0.65
+          ctx.fillStyle = `rgba(224, 242, 254, ${puffA.toFixed(2)})`
+          ctx.beginPath()
+          ctx.arc(5 * scale, -4 * scale, 3.2 * scale, 0, Math.PI * 2)
+          ctx.arc(5 * scale, 4 * scale, 3.2 * scale, 0, Math.PI * 2)
+          ctx.fill()
+        }
+        ctx.restore()
+      }
     }
 
-    // Jettisoned first stage drifting back after MECO
-    if (t >= 0.48) {
-      const sepT = (t - 0.48) / 0.52
-      const [sx0, sy0] = evalBezier(0.48)
-      const bx = sx0 + sepT * w * 0.09
-      const by = sy0 + sepT * sepT * h * 0.34
+    // Realistic altitude- & propellant-adaptive rocket thrust plume!
+    const vehicleSize = (sample.stage === 1 ? 38 : 24) * Math.max(0.75, scale * 0.9)
+    const nozzleOffset = rocketPlate && sample.stage !== 3 ? vehicleSize * 0.42 : 6 * scale
+    const nozzleX = cx - Math.cos(headingRad) * nozzleOffset
+    const nozzleY = cy - Math.sin(headingRad) * nozzleOffset
+    if (sample.throttle > 0.02) {
+      drawRealisticRocketPlume(
+        ctx,
+        nozzleX,
+        nozzleY,
+        headingRad + Math.PI,
+        sample.atmRatio,
+        sample.throttle,
+        sample.stage,
+        propellant,
+        hasSolidBoosters,
+        sample.tSec,
+        Math.max(0.75, scale * 0.95)
+      )
+    } else if (sample.stage === 0) {
+      // Interstage cold-gas separation pulse
       ctx.save()
-      ctx.translate(bx, by)
-      ctx.rotate(sepT * 3.2)
-      ctx.strokeStyle = `rgba(148, 163, 184, ${(1 - sepT * 0.8).toFixed(2)})`
-      ctx.lineWidth = 2.5
+      ctx.fillStyle = 'rgba(224, 242, 254, 0.55)'
       ctx.beginPath()
-      ctx.moveTo(-6, 0)
-      ctx.lineTo(6, 0)
-      ctx.stroke()
+      ctx.arc(nozzleX, nozzleY, 4.5 * scale, 0, Math.PI * 2)
+      ctx.fill()
       ctx.restore()
     }
 
-    const headingRad = Math.atan2(uy, ux)
-    if (rocketPlate && t < 0.82) {
-      // Rocket plates are rendered vertically (nose up), so +PI/2 aligns nose forward along tangent
+    // Render matched rocket plate (pitched along real trajectory) or spacecraft after SECO
+    if (rocketPlate && sample.stage !== 3) {
       ctx.save()
       ctx.translate(cx, cy)
       ctx.rotate(headingRad + Math.PI / 2)
-      const rSize = (t < 0.48 ? 38 : 26) * Math.max(0.75, scale * 0.9)
-      ctx.drawImage(rocketPlate, -rSize / 2, -rSize / 2, rSize, rSize)
+      ctx.drawImage(rocketPlate, -vehicleSize / 2, -vehicleSize / 2, vehicleSize, vehicleSize)
       ctx.restore()
     } else {
-      drawCraftMarker(ctx, cx, cy, headingRad, '#38bdf8', craftPlate, Math.max(0.8, scale * 0.9))
+      drawCraftMarker(ctx, cx, cy, headingRad, state.accent, craftPlate, Math.max(0.8, scale * 0.9))
     }
   } else if (profile === 'flyby-pass') {
     // Hyperbolic gravity-assist flyby swing past target world (no orbit capture)
