@@ -1,0 +1,6451 @@
+[
+  {
+    "book_id": "wd:Q1201483",
+    "title": "Somnium",
+    "author": "Johannes Kepler",
+    "author_sort": "Kepler, Johannes",
+    "pub_year": 1634,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Somnium_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4186950",
+    "title": "The Man in the Moone",
+    "author": "Francis Godwin",
+    "author_sort": "Godwin, Francis",
+    "pub_year": 1638,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Man_in_the_Moone",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5151797",
+    "title": "Comical History of the States and Empires of the Moon",
+    "author": "Cyrano de Bergerac",
+    "author_sort": "Bergerac, Cyrano de",
+    "pub_year": 1657,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Comical_History_of_the_States_and_Empires_of_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1785978",
+    "title": "Micromégas",
+    "author": "Voltaire",
+    "author_sort": "Voltaire",
+    "pub_year": 1752,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Microm%C3%A9gas",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q11791943",
+    "title": "Baron Munchausen's Narrative of his Marvellous Travels and Campaigns in Russia",
+    "author": "Rudolf Erich Raspe",
+    "author_sort": "Raspe, Rudolf Erich",
+    "pub_year": 1785,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Baron_Munchausen%27s_Narrative_of_His_Marvellous_Travels_and_Campaigns_in_Russia",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2658444",
+    "title": "The Unparalleled Adventure of One Hans Pfaall",
+    "author": "Edgar Allan Poe",
+    "author_sort": "Poe, Edgar Allan",
+    "pub_year": 1835,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Unparalleled_Adventure_of_One_Hans_Pfaall",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7735653",
+    "title": "The Galoshes of Fortune",
+    "author": "Hans Christian Andersen",
+    "author_sort": "Andersen, Hans Christian",
+    "pub_year": 1838,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Galoshes_of_Fortune",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q53592",
+    "title": "From the Earth to the Moon",
+    "author": "Jules Verne",
+    "author_sort": "Verne, Jules",
+    "pub_year": 1865,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/From_the_Earth_to_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1327411",
+    "title": "Around the Moon",
+    "author": "Jules Verne",
+    "author_sort": "Verne, Jules",
+    "pub_year": 1870,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Around_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4676516",
+    "title": "Across the Zodiac",
+    "author": "Percy Greg",
+    "author_sort": "Greg, Percy",
+    "pub_year": 1880,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Across_the_Zodiac",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q15033310",
+    "title": "Aleriel, or A Voyage to Other Worlds",
+    "author": "W. S. Lach-Szyrma",
+    "author_sort": "Lach-Szyrma, W. S.",
+    "pub_year": 1883,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Aleriel%2C_or_A_Voyage_to_Other_Worlds",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1586176",
+    "title": "Luceafărul",
+    "author": "Mihai Eminescu",
+    "author_sort": "Eminescu, Mihai",
+    "pub_year": 1883,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Luceaf%C4%83rul_%28poem%29",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6929216",
+    "title": "Mr. Stranger's Sealed Packet",
+    "author": "Hugh MacColl",
+    "author_sort": "MacColl, Hugh",
+    "pub_year": 1889,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mr._Stranger%27s_Sealed_Packet",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q137784885",
+    "title": "The Auroraphone",
+    "author": "Cyrus Cole",
+    "author_sort": "Cole, Cyrus",
+    "pub_year": 1890,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q137784885",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7897804",
+    "title": "Unveiling a Parallel: A Romance",
+    "author": "Alice Ilgenfritz Jones & Ella Robinson Merchant",
+    "author_sort": "Jones, Alice Ilgenfritz",
+    "pub_year": 1893,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Unveiling_a_Parallel",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4657515",
+    "title": "A Journey in Other Worlds",
+    "author": "John Jacob Astor IV",
+    "author_sort": "IV, John Jacob Astor",
+    "pub_year": 1894,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Journey_in_Other_Worlds",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7751494",
+    "title": "The Milltillionaire",
+    "author": "Albert Waldo Howard",
+    "author_sort": "Howard, Albert Waldo",
+    "pub_year": 1895,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Milltillionaire",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7766265",
+    "title": "The Star",
+    "author": "H. G. Wells",
+    "author_sort": "Wells, H. G.",
+    "pub_year": 1897,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Star_%28Wells_short_story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7811159",
+    "title": "To Venus in Five Seconds",
+    "author": "Fred T. Jane",
+    "author_sort": "Jane, Fred T.",
+    "pub_year": 1897,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/To_Venus_in_Five_Seconds",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4310936",
+    "title": "Two Planets",
+    "author": "Kurd Lasswitz",
+    "author_sort": "Lasswitz, Kurd",
+    "pub_year": 1897,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Two_Planets",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7744786",
+    "title": "The Kite That Went to the Moon",
+    "author": "Evelyn Sharp",
+    "author_sort": "Sharp, Evelyn",
+    "pub_year": 1900,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Kite_That_Went_to_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1218232",
+    "title": "The First Men in the Moon",
+    "author": "H. G. Wells",
+    "author_sort": "Wells, H. G.",
+    "pub_year": 1901,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_First_Men_in_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6544445",
+    "title": "Lieut. Gullivar Jones: His Vacation",
+    "author": "Edwin Lester Arnold",
+    "author_sort": "Arnold, Edwin Lester",
+    "pub_year": 1905,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Lieut._Gullivar_Jones%3A_His_Vacation",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5287365",
+    "title": "Le Docteur Omega",
+    "author": "Arnould Galopin",
+    "author_sort": "Galopin, Arnould",
+    "pub_year": 1906,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Doctor_Omega",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3889312",
+    "title": "Red Star",
+    "author": "Alexander Bogdanov",
+    "author_sort": "Bogdanov, Alexander",
+    "pub_year": 1908,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Red_Star_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q475589",
+    "title": "A Princess of Mars",
+    "author": "Edgar Rice Burroughs",
+    "author_sort": "Burroughs, Edgar Rice",
+    "pub_year": 1912,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Princess_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2499056",
+    "title": "The Warlord of Mars",
+    "author": "Edgar Rice Burroughs",
+    "author_sort": "Burroughs, Edgar Rice",
+    "pub_year": 1913,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Warlord_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q673493",
+    "title": "The Gods of Mars",
+    "author": "Edgar Rice Burroughs",
+    "author_sort": "Burroughs, Edgar Rice",
+    "pub_year": 1918,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Gods_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q24932471",
+    "title": "Le Mystère des XV",
+    "author": "Jean de La Hire",
+    "author_sort": "Hire, Jean de La",
+    "pub_year": 1922,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Le_Myst%C3%A8re_des_XV",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2043958",
+    "title": "The Chessmen of Mars",
+    "author": "Edgar Rice Burroughs",
+    "author_sort": "Burroughs, Edgar Rice",
+    "pub_year": 1922,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Chessmen_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q826727",
+    "title": "The Worm Ouroboros",
+    "author": "E. R. Eddison",
+    "author_sort": "Eddison, E. R.",
+    "pub_year": 1922,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Worm_Ouroboros",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2604167",
+    "title": "Aelita",
+    "author": "Aleksey Tolstoy",
+    "author_sort": "Tolstoy, Aleksey",
+    "pub_year": 1923,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Aelita_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1405023",
+    "title": "The Moon Maid",
+    "author": "Edgar Rice Burroughs",
+    "author_sort": "Burroughs, Edgar Rice",
+    "pub_year": 1926,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Moon_Maid",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5274354",
+    "title": "Die Frau im Mond",
+    "author": "Thea von Harbou",
+    "author_sort": "Harbou, Thea von",
+    "pub_year": 1928,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Rocket_to_the_Moon_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5287321",
+    "title": "Doctor Dolittle in the Moon",
+    "author": "Hugh Lofting",
+    "author_sort": "Lofting, Hugh",
+    "pub_year": 1928,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Doctor_Dolittle_in_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q23307580",
+    "title": "The Planet of Peril",
+    "author": "Otis Adelbert Kline",
+    "author_sort": "Kline, Otis Adelbert",
+    "pub_year": 1929,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Planet_of_Peril",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3223416",
+    "title": "A Fighting Man of Mars",
+    "author": "Edgar Rice Burroughs",
+    "author_sort": "Burroughs, Edgar Rice",
+    "pub_year": 1930,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Fighting_Man_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2707204",
+    "title": "Last and First Men",
+    "author": "Olaf Stapledon",
+    "author_sort": "Stapledon, Olaf",
+    "pub_year": 1930,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Last_and_First_Men",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6798188",
+    "title": "Maza of the Moon",
+    "author": "Otis Adelbert Kline",
+    "author_sort": "Kline, Otis Adelbert",
+    "pub_year": 1930,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Maza_of_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1152214",
+    "title": "The Whisperer in Darkness",
+    "author": "H. P. Lovecraft",
+    "author_sort": "Lovecraft, H. P.",
+    "pub_year": 1931,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Whisperer_in_Darkness",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1075805",
+    "title": "Cat Country",
+    "author": "Lao She",
+    "author_sort": "She, Lao",
+    "pub_year": 1932,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Cat_Country",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q425648",
+    "title": "Shambleau",
+    "author": "Catherine Lucile Moore",
+    "author_sort": "Moore, Catherine Lucile",
+    "pub_year": 1933,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Shambleau",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q12299670",
+    "title": "Yan Bibiyan",
+    "author": "Elin Pelin",
+    "author_sort": "Pelin, Elin",
+    "pub_year": 1933,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Yan_Bibiyan",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2462056",
+    "title": "A Martian Odyssey",
+    "author": "Stanley G. Weinbaum",
+    "author_sort": "Weinbaum, Stanley G.",
+    "pub_year": 1934,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Martian_Odyssey",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5459327",
+    "title": "Flight on Titan",
+    "author": "Stanley G. Weinbaum",
+    "author_sort": "Weinbaum, Stanley G.",
+    "pub_year": 1935,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Flight_on_Titan",
+    "bodies": [
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6773150",
+    "title": "Mars Mountain",
+    "author": "Eugene George Key",
+    "author_sort": "Key, Eugene George",
+    "pub_year": 1935,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mars_Mountain",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7748822",
+    "title": "The Lotus Eaters",
+    "author": "Stanley G. Weinbaum",
+    "author_sort": "Weinbaum, Stanley G.",
+    "pub_year": 1935,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Lotus_Eaters_%28Weinbaum%29",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7757378",
+    "title": "The Planet of Doubt",
+    "author": "Stanley G. Weinbaum",
+    "author_sort": "Weinbaum, Stanley G.",
+    "pub_year": 1935,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Planet_of_Doubt",
+    "bodies": [
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7620681",
+    "title": "Stowaway to Mars",
+    "author": "John Wyndham",
+    "author_sort": "Wyndham, John",
+    "pub_year": 1936,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Stowaway_to_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5918231",
+    "title": "How We Went to Mars",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1938,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/How_We_Went_to_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1687429",
+    "title": "Out of the Silent Planet",
+    "author": "C. S. Lewis",
+    "author_sort": "Lewis, C. S.",
+    "pub_year": 1938,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Out_of_the_Silent_Planet",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q18153679",
+    "title": "Rule 18",
+    "author": "Clifford D. Simak",
+    "author_sort": "Simak, Clifford D.",
+    "pub_year": 1938,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Rule_18",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3015538",
+    "title": "In the Walls of Eryx",
+    "author": "H. P. Lovecraft & Kenneth Sterling",
+    "author_sort": "Lovecraft, H. P.",
+    "pub_year": 1939,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/In_the_Walls_of_Eryx",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7773994",
+    "title": "The Weapon Too Dreadful to Use",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1939,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Weapon_Too_Dreadful_to_Use",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7838296",
+    "title": "Trends",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1939,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Trends_%28short_story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3024207",
+    "title": "Half-Breeds on Venus",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1940,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Half-Breeds_on_Venus",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7314838",
+    "title": "Requiem",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1940,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Requiem_%28short_story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7721040",
+    "title": "The Callistan Menace",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1940,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Callistan_Menace",
+    "bodies": [
+      {
+        "body_id": "gcat:504:Callisto",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7917414",
+    "title": "Vault of the Beast",
+    "author": "A. E. van Vogt",
+    "author_sort": "Vogt, A. E. van",
+    "pub_year": 1940,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Vault_of_the_Beast",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3145079",
+    "title": "Heredity",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1941,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Heredity_%28short_story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3549678",
+    "title": "History",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1941,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/History_%28short_story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6667471",
+    "title": "Logic of Empire",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1941,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Logic_of_Empire",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7062089",
+    "title": "Not Final!",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1941,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Not_Final%21",
+    "bodies": [
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7763085",
+    "title": "The Secret Sense",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1941,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Secret_Sense",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3345927",
+    "title": "Christmas on Ganymede",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1942,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Christmas_on_Ganymede",
+    "bodies": [
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1074155",
+    "title": "Runaround",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1942,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Runaround_%28story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q555208",
+    "title": "Victory Unintentional",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1942,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Victory_Unintentional",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q392170",
+    "title": "Perelandra",
+    "author": "C. S. Lewis",
+    "author_sort": "Lewis, C. S.",
+    "pub_year": 1943,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Perelandra",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q28403786",
+    "title": "A Can of Paint",
+    "author": "A. E. van Vogt",
+    "author_sort": "Vogt, A. E. van",
+    "pub_year": 1944,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Can_of_Paint",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q101195214",
+    "title": "Desertion",
+    "author": "Clifford D. Simak",
+    "author_sort": "Simak, Clifford D.",
+    "pub_year": 1944,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q101195214",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6675881",
+    "title": "Loophole",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1946,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Loophole_%28short_story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2499707",
+    "title": "The Man from Mars",
+    "author": "Stanisław Lem",
+    "author_sort": "Lem, Stanisław",
+    "pub_year": 1946,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Man_from_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5150164",
+    "title": "Columbus Was a Dope",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1947,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Columbus_Was_a_Dope",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5191798",
+    "title": "Edison's Conquest of Mars",
+    "author": "Garrett Putnam Serviss",
+    "author_sort": "Serviss, Garrett Putnam",
+    "pub_year": 1947,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Edison%27s_Conquest_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:402:Deimos",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7355141",
+    "title": "Rocket Ship Galileo",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1947,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Rocket_Ship_Galileo",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7572689",
+    "title": "Spacehounds of IPC",
+    "author": "Edward Elmer Smith",
+    "author_sort": "Smith, Edward Elmer",
+    "pub_year": 1947,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Spacehounds_of_IPC",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6773182",
+    "title": "Mars is Heaven!",
+    "author": "Ray Bradbury",
+    "author_sort": "Bradbury, Ray",
+    "pub_year": 1948,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mars_Is_Heaven%21",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q81783",
+    "title": "Space Cadet",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1948,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Space_Cadet",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7718417",
+    "title": "The Black Pits of Luna",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1948,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Black_Pits_of_Luna",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7759230",
+    "title": "The Radio Man",
+    "author": "Roger Sherman Hoar",
+    "author_sort": "Hoar, Roger Sherman",
+    "pub_year": 1948,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Radio_Man",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q16385186",
+    "title": "Breaking Strain",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1949,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Breaking_Strain",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5223446",
+    "title": "Dark They Were, and Golden-Eyed",
+    "author": "Ray Bradbury",
+    "author_sort": "Bradbury, Ray",
+    "pub_year": 1949,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Dark_They_Were%2C_and_Golden-Eyed",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4530558",
+    "title": "History Lesson",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1949,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/History_Lesson",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7062752",
+    "title": "Nothing Ever Happens on the Moon",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1949,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Nothing_Ever_Happens_on_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3211745",
+    "title": "Red Planet",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1949,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Red_Planet_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7732799",
+    "title": "The Exiles",
+    "author": "Ray Bradbury",
+    "author_sort": "Bradbury, Ray",
+    "pub_year": 1949,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Exiles_%28Bradbury_story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4164434",
+    "title": "The Long Watch",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1949,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Long_Watch",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7757803",
+    "title": "The Port of Peril",
+    "author": "Otis Adelbert Kline",
+    "author_sort": "Kline, Otis Adelbert",
+    "pub_year": 1949,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Port_of_Peril",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q85845879",
+    "title": "Enchanted Village",
+    "author": "A. E. van Vogt",
+    "author_sort": "Vogt, A. E. van",
+    "pub_year": 1950,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Enchanted_Village",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2042566",
+    "title": "Farmer in the Sky",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1950,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Farmer_in_the_Sky",
+    "bodies": [
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6865659",
+    "title": "Minions of the Moon",
+    "author": "William Gray Beyer",
+    "author_sort": "Beyer, William Gray",
+    "pub_year": 1950,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Minions_of_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3210453",
+    "title": "The House That Stood Still",
+    "author": "A. E. van Vogt",
+    "author_sort": "Vogt, A. E. van",
+    "pub_year": 1950,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_House_That_Stood_Still",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7748248",
+    "title": "The Long Rain",
+    "author": "Ray Bradbury",
+    "author_sort": "Bradbury, Ray",
+    "pub_year": 1950,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Long_Rain",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3055720",
+    "title": "The Man Who Sold the Moon",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1950,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Man_Who_Sold_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q918052",
+    "title": "The Martian Chronicles",
+    "author": "Ray Bradbury",
+    "author_sort": "Bradbury, Ray",
+    "pub_year": 1950,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Martian_Chronicles",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7752154",
+    "title": "The Moon Is Hell!",
+    "author": "John W. Campbell",
+    "author_sort": "Campbell, John W.",
+    "pub_year": 1950,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Moon_Is_Hell%21",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3011003",
+    "title": "Between Planets",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1951,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Between_Planets",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2634635",
+    "title": "Earthlight",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1951,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Earthlight_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3496609",
+    "title": "If I Forget Thee, Oh Earth",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1951,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/If_I_Forget_Thee%2C_Oh_Earth",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q759559",
+    "title": "Prelude to Space",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1951,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Prelude_to_Space",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q931113",
+    "title": "The Astronauts",
+    "author": "Stanisław Lem",
+    "author_sort": "Lem, Stanisław",
+    "pub_year": 1951,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Astronauts",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2538493",
+    "title": "The Sands of Mars",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1951,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Sands_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2688051",
+    "title": "The Sentinel",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1951,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Sentinel_%28short_story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q728140",
+    "title": "David Starr, Space Ranger",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1952,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/David_Starr%2C_Space_Ranger",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2012418",
+    "title": "Islands in the Sky",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1952,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Islands_in_the_Sky",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6772375",
+    "title": "Marooned on Mars",
+    "author": "Lester del Rey",
+    "author_sort": "Rey, Lester del",
+    "pub_year": 1952,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Marooned_on_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2891075",
+    "title": "The Martian Way",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1952,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Martian_Way",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7757379",
+    "title": "The Planet of Youth",
+    "author": "Stanton Arthur Coblentz",
+    "author_sort": "Coblentz, Stanton Arthur",
+    "pub_year": 1952,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Planet_of_Youth",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q837557",
+    "title": "Expedition to Earth",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1953,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Expedition_to_Earth",
+    "bodies": [
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q785014",
+    "title": "Lucky Starr and the Pirates of the Asteroids",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1953,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Lucky_Starr_and_the_Pirates_of_the_Asteroids",
+    "bodies": [
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q15033456",
+    "title": "One in Three Hundred",
+    "author": "J. T. McIntosh",
+    "author_sort": "McIntosh, J. T.",
+    "pub_year": 1953,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/One_in_Three_Hundred",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7355163",
+    "title": "Rocket to Luna",
+    "author": "Evan Hunter",
+    "author_sort": "Hunter, Evan",
+    "pub_year": 1953,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Rocket_to_Luna",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7537389",
+    "title": "Sky Lift",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1953,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Sky_Lift",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3391635",
+    "title": "The Space Merchants",
+    "author": "Frederik Pohl & Cyril M. Kornbluth",
+    "author_sort": "Pohl, Frederik",
+    "pub_year": 1953,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Space_Merchants",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7767766",
+    "title": "The Sword of Rhiannon",
+    "author": "Leigh Brackett",
+    "author_sort": "Brackett, Leigh",
+    "pub_year": 1953,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Sword_of_Rhiannon",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4127773",
+    "title": "All Summer in a Day",
+    "author": "Ray Bradbury",
+    "author_sort": "Bradbury, Ray",
+    "pub_year": 1954,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/All_Summer_in_a_Day",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q666538",
+    "title": "Lucky Starr and the Oceans of Venus",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1954,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Lucky_Starr_and_the_Oceans_of_Venus",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6810803",
+    "title": "Mel Oliver and Space Rover on Mars",
+    "author": "Joseph Samachson",
+    "author_sort": "Samachson, Joseph",
+    "pub_year": 1954,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mel_Oliver_and_Space_Rover_on_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7728329",
+    "title": "The Crystal Crypt",
+    "author": "Philip K. Dick",
+    "author_sort": "Dick, Philip K.",
+    "pub_year": 1954,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Crystal_Crypt",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2275275",
+    "title": "Martians, Go Home",
+    "author": "Fredric Brown",
+    "author_sort": "Brown, Fredric",
+    "pub_year": 1955,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Martians%2C_Go_Home",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7764406",
+    "title": "The Singing Bell",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1955,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Singing_Bell",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q945382",
+    "title": "Double Star",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1956,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Double_Star",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3839004",
+    "title": "Lucky Starr and the Big Sun of Mercury",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1956,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Lucky_Starr_and_the_Big_Sun_of_Mercury",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7044429",
+    "title": "No Man Friday",
+    "author": "Stanley Bennett Hough",
+    "author_sort": "Hough, Stanley Bennett",
+    "pub_year": 1956,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/No_Man_Friday",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1063587",
+    "title": "The Stars My Destination",
+    "author": "Alfred Bester",
+    "author_sort": "Bester, Alfred",
+    "pub_year": 1956,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Stars_My_Destination",
+    "bodies": [
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7920440",
+    "title": "Venture to the Moon",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1956,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Venture_to_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q122916377",
+    "title": "Zaziemskie światy",
+    "author": "Władysław Umiński",
+    "author_sort": "Umiński, Władysław",
+    "pub_year": 1956,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Zaziemskie_%C5%9Bwiaty",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q15033360",
+    "title": "Blast Off at Woomera",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1957,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Blast_Off_at_Woomera",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5021552",
+    "title": "Call Me Joe",
+    "author": "Poul Anderson",
+    "author_sort": "Anderson, Poul",
+    "pub_year": 1957,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Call_Me_Joe",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3202872",
+    "title": "Empire of the Atom",
+    "author": "A. E. van Vogt",
+    "author_sort": "Vogt, A. E. van",
+    "pub_year": 1957,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Empire_of_the_Atom",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5757348",
+    "title": "High Vacuum",
+    "author": "Charles Eric Maine",
+    "author_sort": "Maine, Charles Eric",
+    "pub_year": 1957,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/High_Vacuum",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q786237",
+    "title": "I'm in Marsport Without Hilda",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1957,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/I%27m_in_Marsport_Without_Hilda",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6723307",
+    "title": "Mach 1: A Story of Planet Ionus",
+    "author": "Allen Adler",
+    "author_sort": "Adler, Allen",
+    "pub_year": 1957,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mach_1%3A_A_Story_of_Planet_Ionus",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7090388",
+    "title": "Omnilingual",
+    "author": "H. Beam Piper",
+    "author_sort": "Piper, H. Beam",
+    "pub_year": 1957,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Omnilingual",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7731254",
+    "title": "The Dust of Death",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1957,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Dust_of_Death",
+    "bodies": [
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7751006",
+    "title": "The Menace from Earth",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1957,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Menace_from_Earth",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2962693",
+    "title": "Buy Jupiter",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1958,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Buy_Jupiter",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q19571304",
+    "title": "City on the Moon",
+    "author": "Murray Leinster",
+    "author_sort": "Leinster, Murray",
+    "pub_year": 1958,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/City_on_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1213656",
+    "title": "Have Space Suit—Will Travel",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1958,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Have_Space_Suit%E2%80%94Will_Travel",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3267516",
+    "title": "Honeymoon in Hell",
+    "author": "Fredric Brown",
+    "author_sort": "Brown, Fredric",
+    "pub_year": 1958,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Honeymoon_in_Hell",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7699622",
+    "title": "Tenderfoot in Space",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1958,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Tenderfoot_in_Space",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7730600",
+    "title": "The Domes of Pico",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1958,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Domes_of_Pico",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7096916",
+    "title": "Operation Columbus",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1959,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Operation_Columbus",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7718075",
+    "title": "The Bird of Time",
+    "author": "Wallace West",
+    "author_sort": "West, Wallace",
+    "pub_year": 1959,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Bird_of_Time",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q757660",
+    "title": "The Land of Crimson Clouds",
+    "author": "Arkady and Boris Strugatsky",
+    "author_sort": "Strugatsky, Arkady and Boris",
+    "pub_year": 1959,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Land_of_Crimson_Clouds",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q85807803",
+    "title": "The Lunatic Republic",
+    "author": "Compton Mackenzie",
+    "author_sort": "Mackenzie, Compton",
+    "pub_year": 1959,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Lunatic_Republic",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7755720",
+    "title": "The Outward Urge",
+    "author": "John Wyndham",
+    "author_sort": "Wyndham, John",
+    "pub_year": 1959,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Outward_Urge",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2294155",
+    "title": "The Sirens of Titan",
+    "author": "Kurt Vonnegut",
+    "author_sort": "Vonnegut, Kurt",
+    "pub_year": 1959,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Sirens_of_Titan",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q185031",
+    "title": "Time Out of Joint",
+    "author": "Philip K. Dick",
+    "author_sort": "Dick, Philip K.",
+    "pub_year": 1959,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Time_Out_of_Joint",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q19892777",
+    "title": "First Men to the Moon",
+    "author": "Wernher von Braun",
+    "author_sort": "Braun, Wernher von",
+    "pub_year": 1960,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/First_Men_to_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6907444",
+    "title": "Moon Base One",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1960,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Moon_Base_One",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3305686",
+    "title": "Rogue Moon",
+    "author": "Algis Budrys",
+    "author_sort": "Budrys, Algis",
+    "pub_year": 1960,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Rogue_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7769556",
+    "title": "The Tomorrow People",
+    "author": "Judith Merril",
+    "author_sort": "Merril, Judith",
+    "pub_year": 1960,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Tomorrow_People_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q29705019",
+    "title": "The Trouble with Tycho",
+    "author": "Clifford D. Simak",
+    "author_sort": "Simak, Clifford D.",
+    "pub_year": 1960,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q29705019",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1986393",
+    "title": "A Fall of Moondust",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1961,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Fall_of_Moondust",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q11863164",
+    "title": "Before Eden",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1961,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Before_Eden",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6907618",
+    "title": "Moon of Mutiny",
+    "author": "Lester del Rey",
+    "author_sort": "Rey, Lester del",
+    "pub_year": 1961,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Moon_of_Mutiny",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q11993796",
+    "title": "Saturn Rising",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1961,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Saturn_Rising",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q15033486",
+    "title": "Shadow Over Mars",
+    "author": "Leigh Brackett",
+    "author_sort": "Brackett, Leigh",
+    "pub_year": 1961,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Shadow_Over_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q929821",
+    "title": "Stranger in a Strange Land",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1961,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Stranger_in_a_Strange_Land",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7755671",
+    "title": "The Outlaws of Mars",
+    "author": "Otis Adelbert Kline",
+    "author_sort": "Kline, Otis Adelbert",
+    "pub_year": 1961,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Outlaws_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5288226",
+    "title": "Dog Star",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1962,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Dog_Star_%28short_story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5420922",
+    "title": "Expedition Venus",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1962,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Expedition_Venus",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2107668",
+    "title": "Space Apprentice",
+    "author": "Arkady and Boris Strugatsky & Arkady Strugatsky",
+    "author_sort": "Strugatsky, Arkady and Boris",
+    "pub_year": 1962,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Space_Apprentice",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7752513",
+    "title": "The Mouse on the Moon",
+    "author": "Leonard Wibberley",
+    "author_sort": "Wibberley, Leonard",
+    "pub_year": 1962,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Mouse_on_the_Moon_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4396397",
+    "title": "A Rose for Ecclesiastes",
+    "author": "Roger Zelazny",
+    "author_sort": "Zelazny, Roger",
+    "pub_year": 1963,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Rose_for_Ecclesiastes",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3393084",
+    "title": "Podkayne of Mars",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1963,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Podkayne_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7762985",
+    "title": "The Secret",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1963,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Secret_%28short_story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3181212",
+    "title": "John Carter of Mars",
+    "author": "Edgar Rice Burroughs",
+    "author_sort": "Burroughs, Edgar Rice",
+    "pub_year": 1964,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/John_Carter_of_Mars_%28collection%29",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1317921",
+    "title": "Martian Time-Slip",
+    "author": "Philip K. Dick",
+    "author_sort": "Dick, Philip K.",
+    "pub_year": 1964,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Martian_Time-Slip",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7165994",
+    "title": "People of the Talisman",
+    "author": "Leigh Brackett",
+    "author_sort": "Brackett, Leigh",
+    "pub_year": 1964,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/People_of_the_Talisman",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7763152",
+    "title": "The Secret of Sinharat",
+    "author": "Leigh Brackett",
+    "author_sort": "Brackett, Leigh",
+    "pub_year": 1964,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Secret_of_Sinharat",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1059912",
+    "title": "The Simulacra",
+    "author": "Philip K. Dick",
+    "author_sort": "Dick, Philip K.",
+    "pub_year": 1964,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Simulacra",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6296438",
+    "title": "Journey to Jupiter",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1965,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Journey_to_Jupiter",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6878845",
+    "title": "Mission to Mercury",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1965,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mission_to_Mercury",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q23581141",
+    "title": "The Doors of His Face, the Lamps of His Mouth",
+    "author": "Roger Zelazny",
+    "author_sort": "Zelazny, Roger",
+    "pub_year": 1965,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Doors_of_His_Face%2C_the_Lamps_of_His_Mouth",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7750454",
+    "title": "The Martian Sphinx",
+    "author": "John Brunner",
+    "author_sort": "Brunner, John",
+    "pub_year": 1965,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Martian_Sphinx",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1193211",
+    "title": "The Three Stigmata of Palmer Eldritch",
+    "author": "Philip K. Dick",
+    "author_sort": "Dick, Philip K.",
+    "pub_year": 1965,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Three_Stigmata_of_Palmer_Eldritch",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q48997203",
+    "title": "Moon Man",
+    "author": "Томи Унгерер",
+    "author_sort": "Унгерер, Томи",
+    "pub_year": 1966,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Moon_Man_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q17460823",
+    "title": "The Key",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1966,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Key_%28short_story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1410482",
+    "title": "The Moon Is a Harsh Mistress",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1966,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Moon_Is_a_Harsh_Mistress",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7572729",
+    "title": "Spaceship to Saturn",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1967,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Spaceship_to_Saturn",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q107404921",
+    "title": "The Flame of Iridar",
+    "author": "Lin Carter",
+    "author_sort": "Carter, Lin",
+    "pub_year": 1967,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Flame_of_Iridar",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q835341",
+    "title": "2001: A Space Odyssey",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1968,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/2001%3A_A_Space_Odyssey_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q605249",
+    "title": "Do Androids Dream of Electric Sheep?",
+    "author": "Philip K. Dick",
+    "author_sort": "Dick, Philip K.",
+    "pub_year": 1968,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Do_Androids_Dream_of_Electric_Sheep%3F",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3061953",
+    "title": "Exile to Hell",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1968,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Exile_to_Hell",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q122460836",
+    "title": "High Weir",
+    "author": "Samuel R. Delany",
+    "author_sort": "Delany, Samuel R.",
+    "pub_year": 1968,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q122460836",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6725637",
+    "title": "Macroscope",
+    "author": "Piers Anthony",
+    "author_sort": "Anthony, Piers",
+    "pub_year": 1969,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Macroscope_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:801:Triton",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6984443",
+    "title": "Nearly Neptune",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1969,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Nearly_Neptune",
+    "bodies": [
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7748816",
+    "title": "The Lotus Caves",
+    "author": "Samuel Youd",
+    "author_sort": "Youd, Samuel",
+    "pub_year": 1969,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Lotus_Caves",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q617357",
+    "title": "Ubik",
+    "author": "Philip K. Dick",
+    "author_sort": "Dick, Philip K.",
+    "pub_year": 1969,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Ubik",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3226279",
+    "title": "I Will Fear No Evil",
+    "author": "Robert A. Heinlein",
+    "author_sort": "Heinlein, Robert A.",
+    "pub_year": 1970,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/I_Will_Fear_No_Evil",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q127503827",
+    "title": "Mój księżycowy pech",
+    "author": "Jerzy Broszkiewicz",
+    "author_sort": "Broszkiewicz, Jerzy",
+    "pub_year": 1970,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q127503827",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4127020",
+    "title": "Spaceship Medic",
+    "author": "Harry Harrison",
+    "author_sort": "Harrison, Harry",
+    "pub_year": 1970,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Spaceship_Medic",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3371119",
+    "title": "A Meeting with Medusa",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1971,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Meeting_with_Medusa",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4730158",
+    "title": "All the Myriad Ways",
+    "author": "Larry Niven",
+    "author_sort": "Niven, Larry",
+    "pub_year": 1971,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/All_the_Myriad_Ways",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5452874",
+    "title": "First Contact?",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1971,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/First_Contact%3F",
+    "bodies": [
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2061455",
+    "title": "I Am the Doorway",
+    "author": "Stephen King",
+    "author_sort": "King, Stephen",
+    "pub_year": 1971,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/I_Am_the_Doorway",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q16386319",
+    "title": "Inconstant Moon",
+    "author": "Larry Niven",
+    "author_sort": "Niven, Larry",
+    "pub_year": 1971,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Inconstant_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q27981216",
+    "title": "The Falling Astronauts",
+    "author": "Barry N. Malzberg",
+    "author_sort": "Malzberg, Barry N.",
+    "pub_year": 1971,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Falling_Astronauts",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q18155206",
+    "title": "The Throne of Saturn",
+    "author": "Allen Drury",
+    "author_sort": "Drury, Allen",
+    "pub_year": 1971,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Throne_of_Saturn_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4899922",
+    "title": "Beyond Apollo",
+    "author": "Barry N. Malzberg",
+    "author_sort": "Malzberg, Barry N.",
+    "pub_year": 1972,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Beyond_Apollo",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q389750",
+    "title": "The Gods Themselves",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1972,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Gods_Themselves",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7751050",
+    "title": "The Merchants of Venus",
+    "author": "Frederik Pohl",
+    "author_sort": "Pohl, Frederik",
+    "pub_year": 1972,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Merchants_of_Venus",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q131301506",
+    "title": "Construction Shack",
+    "author": "Clifford D. Simak",
+    "author_sort": "Simak, Clifford D.",
+    "pub_year": 1973,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q131301506",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5688738",
+    "title": "He Fell Into a Dark Hole",
+    "author": "Jerry Pournelle",
+    "author_sort": "Pournelle, Jerry",
+    "pub_year": 1973,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/He_Fell_into_a_Dark_Hole",
+    "bodies": [
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2391947",
+    "title": "Protector",
+    "author": "Larry Niven",
+    "author_sort": "Niven, Larry",
+    "pub_year": 1973,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Protector_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q39053476",
+    "title": "The Man Who Loved Mars",
+    "author": "Lin Carter",
+    "author_sort": "Carter, Lin",
+    "pub_year": 1973,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Man_Who_Loved_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7967196",
+    "title": "Wanderers of Time",
+    "author": "John Wyndham",
+    "author_sort": "Wyndham, John",
+    "pub_year": 1973,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Wanderers_of_Time",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q110722878",
+    "title": "On Venus, Have We Got a Rabbi!",
+    "author": "William Tenn",
+    "author_sort": "Tenn, William",
+    "pub_year": 1974,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/On_Venus%2C_Have_We_Got_a_Rabbi%21",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7739939",
+    "title": "The Hole Man",
+    "author": "Larry Niven",
+    "author_sort": "Niven, Larry",
+    "pub_year": 1974,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Hole_Man",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q39055728",
+    "title": "The Valley Where Time Stood Still",
+    "author": "Lin Carter",
+    "author_sort": "Carter, Lin",
+    "pub_year": 1974,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Valley_Where_Time_Stood_Still",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q651225",
+    "title": "A Boy's Best Friend",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1975,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Boy%27s_Best_Friend",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1686494",
+    "title": "Imperial Earth",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1975,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Imperial_Earth",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6938117",
+    "title": "Murder on Mars",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1975,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Murder_on_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4660803",
+    "title": "A World Out of Time",
+    "author": "Larry Niven",
+    "author_sort": "Niven, Larry",
+    "pub_year": 1976,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_World_Out_of_Time",
+    "bodies": [
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4917019",
+    "title": "Birth of Fire",
+    "author": "Jerry Pournelle",
+    "author_sort": "Pournelle, Jerry",
+    "pub_year": 1976,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Birth_of_Fire",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q16672458",
+    "title": "Lunnaya noch",
+    "author": "Stanisław Lem",
+    "author_sort": "Lem, Stanisław",
+    "pub_year": 1976,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q16672458",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2377008",
+    "title": "Man Plus",
+    "author": "Frederik Pohl",
+    "author_sort": "Pohl, Frederik",
+    "pub_year": 1976,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Man_Plus",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3210235",
+    "title": "The Space Machine",
+    "author": "Christopher Priest",
+    "author_sort": "Priest, Christopher",
+    "pub_year": 1976,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Space_Machine",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7844314",
+    "title": "Triton",
+    "author": "Samuel R. Delany",
+    "author_sort": "Delany, Samuel R.",
+    "pub_year": 1976,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Triton_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:801:Triton",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3015377",
+    "title": "In the Ocean of Night",
+    "author": "Gregory Benford",
+    "author_sort": "Benford, Gregory",
+    "pub_year": 1977,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/In_the_Ocean_of_Night",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q39059307",
+    "title": "The City Outside the World",
+    "author": "Lin Carter",
+    "author_sort": "Carter, Lin",
+    "pub_year": 1977,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_City_Outside_the_World",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7743875",
+    "title": "The Jupiter Theft",
+    "author": "Donald Moffitt",
+    "author_sort": "Moffitt, Donald",
+    "pub_year": 1977,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Jupiter_Theft",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3220787",
+    "title": "The Ophiuchi Hotline",
+    "author": "John Varley",
+    "author_sort": "Varley, John",
+    "pub_year": 1977,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Ophiuchi_Hotline",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5420302",
+    "title": "Exiles to Glory",
+    "author": "Jerry Pournelle",
+    "author_sort": "Pournelle, Jerry",
+    "pub_year": 1978,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Exiles_to_Glory",
+    "bodies": [
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5411916",
+    "title": "The Barbie Murders",
+    "author": "John Varley",
+    "author_sort": "Varley, John",
+    "pub_year": 1978,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Barbie_Murders",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7745700",
+    "title": "The Last Disaster",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1978,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Last_Disaster",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7752158",
+    "title": "The Moon Maiden",
+    "author": "Garrett Putnam Serviss",
+    "author_sort": "Serviss, Garrett Putnam",
+    "pub_year": 1978,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Moon_Maiden",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6188310",
+    "title": "Jesus on Mars",
+    "author": "Philip José Farmer",
+    "author_sort": "Farmer, Philip José",
+    "pub_year": 1979,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Jesus_on_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q24965488",
+    "title": "Outpost Mars",
+    "author": "Cyril M. Kornbluth & Judith Merril",
+    "author_sort": "Kornbluth, Cyril M.",
+    "pub_year": 1979,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Outpost_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q8049319",
+    "title": "Yargo",
+    "author": "Jacqueline Susann",
+    "author_sort": "Susann, Jacqueline",
+    "pub_year": 1979,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Yargo_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3920897",
+    "title": "Sabella or The Blood Stone",
+    "author": "Tanith Lee",
+    "author_sort": "Lee, Tanith",
+    "pub_year": 1980,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Sabella_or_The_Blood_Stone",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2627586",
+    "title": "Sundiver",
+    "author": "David Brin",
+    "author_sort": "Brin, David",
+    "pub_year": 1980,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Sundiver",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7756317",
+    "title": "The Patchwork Girl",
+    "author": "Larry Niven",
+    "author_sort": "Niven, Larry",
+    "pub_year": 1980,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Patchwork_Girl",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q128506",
+    "title": "The Jaunt",
+    "author": "Stephen King",
+    "author_sort": "King, Stephen",
+    "pub_year": 1981,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Jaunt",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7762326",
+    "title": "The Saturn Game",
+    "author": "Poul Anderson",
+    "author_sort": "Anderson, Poul",
+    "pub_year": 1981,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Saturn_Game",
+    "bodies": [
+      {
+        "body_id": "gcat:608:Iapetus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1751752",
+    "title": "2010: Odyssey Two",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1982,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/2010%3A_Odyssey_Two",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7554179",
+    "title": "Software",
+    "author": "Rudy Rucker",
+    "author_sort": "Rucker, Rudy",
+    "pub_year": 1982,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Software_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7050465",
+    "title": "Norby, the Mixed-Up Robot",
+    "author": "Janet Asimov & Isaac Asimov",
+    "author_sort": "Asimov, Janet",
+    "pub_year": 1983,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Norby%2C_the_Mixed-Up_Robot",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4676501",
+    "title": "Across the Sea of Suns",
+    "author": "Gregory Benford",
+    "author_sort": "Benford, Gregory",
+    "pub_year": 1984,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Across_the_Sea_of_Suns",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q39074235",
+    "title": "Down to a Sunless Sea",
+    "author": "Lin Carter",
+    "author_sort": "Carter, Lin",
+    "pub_year": 1984,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Down_to_a_Sunless_Sea_%28Carter_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3233818",
+    "title": "Icehenge",
+    "author": "Kim Stanley Robinson",
+    "author_sort": "Robinson, Kim Stanley",
+    "pub_year": 1984,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Icehenge",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7751045",
+    "title": "The Merchants' War",
+    "author": "Frederik Pohl",
+    "author_sort": "Pohl, Frederik",
+    "pub_year": 1984,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Merchants%27_War_%28Pohl_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q61774903",
+    "title": "Green Mars",
+    "author": "Kim Stanley Robinson",
+    "author_sort": "Robinson, Kim Stanley",
+    "pub_year": 1985,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Green_Mars_%28novella%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1928866",
+    "title": "Schismatrix",
+    "author": "Bruce Sterling",
+    "author_sort": "Sterling, Bruce",
+    "pub_year": 1985,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Schismatrix",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7750979",
+    "title": "The Memory of Whiteness",
+    "author": "Kim Stanley Robinson",
+    "author_sort": "Robinson, Kim Stanley",
+    "pub_year": 1985,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Memory_of_Whiteness",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5692425",
+    "title": "Heart of the Comet",
+    "author": "David Brin & Gregory Benford",
+    "author_sort": "Brin, David",
+    "pub_year": 1986,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Heart_of_the_Comet",
+    "bodies": [
+      {
+        "body_id": "gcat:1P/:Halley",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6908016",
+    "title": "Moonwind",
+    "author": "Louise Lawrence",
+    "author_sort": "Lawrence, Louise",
+    "pub_year": 1986,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Moonwind",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q212718",
+    "title": "2061: Odyssey Three",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1987,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/2061%3A_Odyssey_Three",
+    "bodies": [
+      {
+        "body_id": "gcat:1P/:Halley",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2026669",
+    "title": "Peace on Earth",
+    "author": "Stanisław Lem",
+    "author_sort": "Lem, Stanisław",
+    "pub_year": 1987,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Peace_on_Earth_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q17625679",
+    "title": "Desolation Road",
+    "author": "Ian McDonald",
+    "author_sort": "McDonald, Ian",
+    "pub_year": 1988,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Desolation_Road",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5436430",
+    "title": "Farside Cannon",
+    "author": "Roger MacBride Allen",
+    "author_sort": "Allen, Roger MacBride",
+    "pub_year": 1988,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Farside_Cannon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4660814",
+    "title": "A World of Difference",
+    "author": "Harry Turtledove",
+    "author_sort": "Turtledove, Harry",
+    "pub_year": 1990,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_World_of_Difference_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q28419532",
+    "title": "One Small Step",
+    "author": "Reginald Hill",
+    "author_sort": "Hill, Reginald",
+    "pub_year": 1990,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/One_Small_Step_%28novella%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q1315237",
+    "title": "A Walk in the Sun",
+    "author": "Geoffrey A. Landis",
+    "author_sort": "Landis, Geoffrey A.",
+    "pub_year": 1991,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Walk_in_the_Sun_%28short_story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4984887",
+    "title": "Buddy Holly Is Alive and Well on Ganymede",
+    "author": "Bradley Denton",
+    "author_sort": "Denton, Bradley",
+    "pub_year": 1991,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Buddy_Holly_Is_Alive_and_Well_on_Ganymede",
+    "bodies": [
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6943932",
+    "title": "Mutineers' Moon",
+    "author": "David Weber",
+    "author_sort": "Weber, David",
+    "pub_year": 1991,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mutineers%27_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q17038808",
+    "title": "Nightshade",
+    "author": "Jack Butler",
+    "author_sort": "Butler, Jack",
+    "pub_year": 1991,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Nightshade_%28Butler_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q28015747",
+    "title": "Danny Goes to Mars",
+    "author": "Pamela Sargent",
+    "author_sort": "Sargent, Pamela",
+    "pub_year": 1992,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Danny_Goes_to_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q970160",
+    "title": "Mars trilogy",
+    "author": "Kim Stanley Robinson",
+    "author_sort": "Robinson, Kim Stanley",
+    "pub_year": 1992,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mars_trilogy",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4808643",
+    "title": "Assemblers of Infinity",
+    "author": "Kevin J. Anderson & Doug Beason",
+    "author_sort": "Anderson, Kevin J.",
+    "pub_year": 1993,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Assemblers_of_Infinity",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q20875540",
+    "title": "Bridging the Galaxies",
+    "author": "Larry Niven",
+    "author_sort": "Niven, Larry",
+    "pub_year": 1993,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Bridging_the_Galaxies",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q119691760",
+    "title": "Growing Up Weightless",
+    "author": "John M. Ford",
+    "author_sort": "Ford, John M.",
+    "pub_year": 1993,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q119691760",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6792648",
+    "title": "Maureen Birnbaum, Barbarian Swordsperson",
+    "author": "George Alec Effinger",
+    "author_sort": "Effinger, George Alec",
+    "pub_year": 1993,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Maureen_Birnbaum%2C_Barbarian_Swordsperson",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3203183",
+    "title": "Moving Mars",
+    "author": "Greg Bear",
+    "author_sort": "Bear, Greg",
+    "pub_year": 1993,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Moving_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3140584",
+    "title": "The Hammer of God",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1993,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Hammer_of_God_%28Clarke_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7527045",
+    "title": "Sir Harold of Zodanga",
+    "author": "L. Sprague de Camp",
+    "author_sort": "Camp, L. Sprague de",
+    "pub_year": 1995,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Sir_Harold_of_Zodanga",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7735778",
+    "title": "The Ganymede Club",
+    "author": "Charles Sheffield",
+    "author_sort": "Sheffield, Charles",
+    "pub_year": 1995,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Ganymede_Club",
+    "bodies": [
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7744376",
+    "title": "The Killing Star",
+    "author": "Charles R. Pellegrino & George Zebrowski",
+    "author_sort": "Pellegrino, Charles R.",
+    "pub_year": 1995,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Killing_Star",
+    "bodies": [
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:801:Triton",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q124022063",
+    "title": "The Tranquillity Alternative",
+    "author": "Allen Steele",
+    "author_sort": "Steele, Allen",
+    "pub_year": 1996,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Tranquillity_Alternative",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3563298",
+    "title": "Voyage",
+    "author": "Stephen Baxter",
+    "author_sort": "Baxter, Stephen",
+    "pub_year": 1996,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Voyage_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q223784",
+    "title": "3001: The Final Odyssey",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1997,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/3001%3A_The_Final_Odyssey",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7426802",
+    "title": "Saturn Rukh",
+    "author": "Robert L. Forward",
+    "author_sort": "Forward, Robert L.",
+    "pub_year": 1997,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Saturn_Rukh",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3201692",
+    "title": "The Neutronium Alchemist",
+    "author": "Peter F. Hamilton",
+    "author_sort": "Hamilton, Peter F.",
+    "pub_year": 1997,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Neutronium_Alchemist",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q779016",
+    "title": "Titan",
+    "author": "Stephen Baxter",
+    "author_sort": "Baxter, Stephen",
+    "pub_year": 1997,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Titan_%28Baxter_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q85786245",
+    "title": "Moonfall",
+    "author": "Jack McDevitt",
+    "author_sort": "McDevitt, Jack",
+    "pub_year": 1998,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Moonfall_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6907938",
+    "title": "Moonseed",
+    "author": "Stephen Baxter",
+    "author_sort": "Baxter, Stephen",
+    "pub_year": 1998,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Moonseed_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q535795",
+    "title": "Roverandom",
+    "author": "J. R. R. Tolkien",
+    "author_sort": "Tolkien, J. R. R.",
+    "pub_year": 1998,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Roverandom",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7449779",
+    "title": "Semper Mars",
+    "author": "William H. Keith, Jr.",
+    "author_sort": "William H. Keith, Jr.",
+    "pub_year": 1998,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Semper_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7772469",
+    "title": "The Very Pulse of the Machine",
+    "author": "Michael Swanwick",
+    "author_sort": "Swanwick, Michael",
+    "pub_year": 1998,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Very_Pulse_of_the_Machine",
+    "bodies": [
+      {
+        "body_id": "gcat:501:Io",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4839512",
+    "title": "Back to the Moon",
+    "author": "Homer Hickam",
+    "author_sort": "Hickam, Homer",
+    "pub_year": 1999,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Back_to_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7284672",
+    "title": "Rainbow Mars",
+    "author": "Larry Niven",
+    "author_sort": "Niven, Larry",
+    "pub_year": 1999,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Rainbow_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7317306",
+    "title": "Return to Mars",
+    "author": "Ben Bova",
+    "author_sort": "Bova, Ben",
+    "pub_year": 1999,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Return_to_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6314575",
+    "title": "Jupiter",
+    "author": "Ben Bova",
+    "author_sort": "Bova, Ben",
+    "pub_year": 2000,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Jupiter_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6773115",
+    "title": "Mars Crossing",
+    "author": "Geoffrey A. Landis",
+    "author_sort": "Landis, Geoffrey A.",
+    "pub_year": 2000,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mars_Crossing",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7920562",
+    "title": "Venus",
+    "author": "Ben Bova",
+    "author_sort": "Bova, Ben",
+    "pub_year": 2000,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Venus_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7992271",
+    "title": "Wheelers",
+    "author": "Ian Stewart & Jack Cohen",
+    "author_sort": "Stewart, Ian",
+    "pub_year": 2000,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Wheelers_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7115937",
+    "title": "Oxygen",
+    "author": "Randall Scott Ingermanson",
+    "author_sort": "Ingermanson, Randall Scott",
+    "pub_year": 2001,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Oxygen_%28Olson_and_Ingermanson_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3592822",
+    "title": "Evolution",
+    "author": "Stephen Baxter",
+    "author_sort": "Baxter, Stephen",
+    "pub_year": 2002,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Evolution_%28Baxter_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5432331",
+    "title": "Falling Onto Mars",
+    "author": "Geoffrey A. Landis",
+    "author_sort": "Landis, Geoffrey A.",
+    "pub_year": 2002,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Falling_onto_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5453175",
+    "title": "First Landing",
+    "author": "Robert Zubrin",
+    "author_sort": "Zubrin, Robert",
+    "pub_year": 2002,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/First_Landing",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7542032",
+    "title": "Slow Life",
+    "author": "Michael Swanwick",
+    "author_sort": "Swanwick, Michael",
+    "pub_year": 2002,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Slow_Life_%28novelette%29",
+    "bodies": [
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q118996445",
+    "title": "The Old Cosmonaut and the Construction Worker Dream of Mars",
+    "author": "Ian McDonald",
+    "author_sort": "McDonald, Ian",
+    "pub_year": 2002,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Old_Cosmonaut_and_the_Construction_Worker_Dream_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7764704",
+    "title": "The Sky So Big and Black",
+    "author": "John Barnes",
+    "author_sort": "Barnes, John",
+    "pub_year": 2002,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Sky_So_Big_and_Black",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5422466",
+    "title": "Extremes",
+    "author": "Kristine Kathryn Rusch",
+    "author_sort": "Rusch, Kristine Kathryn",
+    "pub_year": 2003,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Extremes_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2725656",
+    "title": "Ilium",
+    "author": "Dan Simmons",
+    "author_sort": "Simmons, Dan",
+    "pub_year": 2003,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Ilium_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q692326",
+    "title": "Ilium/Olympos",
+    "author": "Dan Simmons",
+    "author_sort": "Simmons, Dan",
+    "pub_year": 2003,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Ilium/Olympos",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7305169",
+    "title": "Red Thunder",
+    "author": "John Varley",
+    "author_sort": "Varley, John",
+    "pub_year": 2003,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Red_Thunder_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7731965",
+    "title": "The Empress of Mars",
+    "author": "Kage Baker",
+    "author_sort": "Baker, Kage",
+    "pub_year": 2003,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Empress_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q16203024",
+    "title": "The Indestructible Man",
+    "author": "Simon Messingham",
+    "author_sort": "Messingham, Simon",
+    "pub_year": 2004,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Indestructible_Man_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q106407756",
+    "title": "La Malcontenta",
+    "author": "Liz Williams",
+    "author_sort": "Williams, Liz",
+    "pub_year": 2005,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q106407756",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6818585",
+    "title": "Mercury",
+    "author": "Ben Bova",
+    "author_sort": "Bova, Ben",
+    "pub_year": 2005,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mercury_%28Bova_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2525080",
+    "title": "Olympos",
+    "author": "Dan Simmons",
+    "author_sort": "Simmons, Dan",
+    "pub_year": 2005,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Olympos_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q8031798",
+    "title": "Wonder of the Worlds",
+    "author": "Sesh Heri",
+    "author_sort": "Heri, Sesh",
+    "pub_year": 2005,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Wonder_of_the_Worlds",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q28134610",
+    "title": "All Tomorrows",
+    "author": "C. M. Kösemen",
+    "author_sort": "Kösemen, C. M.",
+    "pub_year": 2006,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/All_Tomorrows",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q106256280",
+    "title": "Dead Men Walking",
+    "author": "Paul J. McAuley",
+    "author_sort": "McAuley, Paul J.",
+    "pub_year": 2006,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q106256280",
+    "bodies": [
+      {
+        "body_id": "gcat:701:Ariel",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q105722746",
+    "title": "Hesperia and Glory",
+    "author": "Ann Leckie",
+    "author_sort": "Leckie, Ann",
+    "pub_year": 2006,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q105722746",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6489634",
+    "title": "Larklight",
+    "author": "Philip Reeve",
+    "author_sort": "Reeve, Philip",
+    "pub_year": 2006,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Larklight",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q104879017",
+    "title": "Project Mars: A Technical Tale",
+    "author": "Wernher von Braun",
+    "author_sort": "Braun, Wernher von",
+    "pub_year": 2006,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Project_Mars%3A_A_Technical_Tale",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7315938",
+    "title": "Resplendent",
+    "author": "Stephen Baxter",
+    "author_sort": "Baxter, Stephen",
+    "pub_year": 2006,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Resplendent",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:504:Callisto",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7764697",
+    "title": "The Sky People",
+    "author": "S. M. Stirling",
+    "author_sort": "Stirling, S. M.",
+    "pub_year": 2006,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Sky_People",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q92295965",
+    "title": "Tin Marsh",
+    "author": "Michael Swanwick",
+    "author_sort": "Swanwick, Michael",
+    "pub_year": 2006,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q92295965",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q106198398",
+    "title": "Where the Golden Apples Grow",
+    "author": "Kage Baker",
+    "author_sort": "Baker, Kage",
+    "pub_year": 2006,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q106198398",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q105958245",
+    "title": "An Ocean Is a Snowflake, Four Billion Miles Away",
+    "author": "John Barnes",
+    "author_sort": "Barnes, John",
+    "pub_year": 2007,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q105958245",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2898099",
+    "title": "Ascent",
+    "author": "Jed Mercurio",
+    "author_sort": "Mercurio, Jed",
+    "pub_year": 2007,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Ascent_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q106007823",
+    "title": "Beyond the Wall",
+    "author": "Justin Stanchfield",
+    "author_sort": "Stanchfield, Justin",
+    "pub_year": 2007,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q106007823",
+    "bodies": [
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2905406",
+    "title": "Black Man",
+    "author": "Richard K. Morgan",
+    "author_sort": "Morgan, Richard K.",
+    "pub_year": 2007,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Black_Man_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5454280",
+    "title": "Firstborn",
+    "author": "Arthur C. Clarke & Stephen Baxter",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 2007,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Firstborn_%28Clarke_and_Baxter_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q2543776",
+    "title": "Mass Effect: Revelation",
+    "author": "Drew Karpyshyn",
+    "author_sort": "Karpyshyn, Drew",
+    "pub_year": 2007,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mass_Effect%3A_Revelation",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7601544",
+    "title": "Starcross",
+    "author": "Philip Reeve",
+    "author_sort": "Reeve, Philip",
+    "pub_year": 2007,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Starcross_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5145025",
+    "title": "DARLAH",
+    "author": "Johan Harstad",
+    "author_sort": "Harstad, Johan",
+    "pub_year": 2008,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Darlah",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5460012",
+    "title": "Flood",
+    "author": "Stephen Baxter",
+    "author_sort": "Baxter, Stephen",
+    "pub_year": 2008,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Flood_%28Baxter_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6012023",
+    "title": "In the Courts of the Crimson Kings",
+    "author": "S. M. Stirling",
+    "author_sort": "Stirling, S. M.",
+    "pub_year": 2008,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/In_the_Courts_of_the_Crimson_Kings",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q105824333",
+    "title": "Incomers",
+    "author": "Paul J. McAuley",
+    "author_sort": "McAuley, Paul J.",
+    "pub_year": 2008,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q105824333",
+    "bodies": [
+      {
+        "body_id": "gcat:605:Rhea",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6773143",
+    "title": "Mars Life",
+    "author": "Ben Bova",
+    "author_sort": "Bova, Ben",
+    "pub_year": 2008,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mars_Life",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6917636",
+    "title": "Mothstorm",
+    "author": "Philip Reeve",
+    "author_sort": "Reeve, Philip",
+    "pub_year": 2008,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Mothstorm",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7426767",
+    "title": "Saturn's Children",
+    "author": "Charles Stross",
+    "author_sort": "Stross, Charles",
+    "pub_year": 2008,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Saturn%27s_Children_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q607276",
+    "title": "The Dark Forest",
+    "author": "Liu Cixin",
+    "author_sort": "Cixin, Liu",
+    "pub_year": 2008,
+    "source": "Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Dark_Forest",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7729329",
+    "title": "The Dead and the Gone",
+    "author": "Susan Beth Pfeffer",
+    "author_sort": "Pfeffer, Susan Beth",
+    "pub_year": 2008,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Dead_and_the_Gone",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4791614",
+    "title": "Ark",
+    "author": "Stephen Baxter",
+    "author_sort": "Baxter, Stephen",
+    "pub_year": 2009,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Ark_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7304733",
+    "title": "Red Planet Noir",
+    "author": "David W. Brown",
+    "author_sort": "Brown, David W.",
+    "pub_year": 2009,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Red_Planet_Noir",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q85807923",
+    "title": "The Moment",
+    "author": "Lawrence M. Schoen",
+    "author_sort": "Schoen, Lawrence M.",
+    "pub_year": 2009,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Moment_%28story%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4660689",
+    "title": "A Wizard of Mars",
+    "author": "Diane Duane",
+    "author_sort": "Duane, Diane",
+    "pub_year": 2010,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Wizard_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "ol:OL19958253W",
+    "title": "Containment",
+    "author": "Christian Cantrell",
+    "author_sort": "Cantrell, Christian",
+    "pub_year": 2010,
+    "source": "Open Library",
+    "external_url": "https://openlibrary.org/works/OL19958253W",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q28449357",
+    "title": "The Boy Who Climbed Into the Moon",
+    "author": "David Almond",
+    "author_sort": "Almond, David",
+    "pub_year": 2010,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Boy_Who_Climbed_Into_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6303649",
+    "title": "The Quantum Thief",
+    "author": "Hannu Rajaniemi",
+    "author_sort": "Rajaniemi, Hannu",
+    "pub_year": 2010,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Quantum_Thief",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q6535598",
+    "title": "Leviathan Wakes",
+    "author": "James S. A. Corey & Daniel Abraham",
+    "author_sort": "Corey, James S. A.",
+    "pub_year": 2011,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Leviathan_Wakes",
+    "bodies": [
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q104899999",
+    "title": "Martian Heart",
+    "author": "John Barnes",
+    "author_sort": "Barnes, John",
+    "pub_year": 2011,
+    "source": "Wikidata",
+    "external_url": "https://www.wikidata.org/wiki/Q104899999",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q19610143",
+    "title": "The Expanse",
+    "author": "James S. A. Corey",
+    "author_sort": "Corey, James S. A.",
+    "pub_year": 2011,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Expanse_%28novel_series%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q17111624",
+    "title": "The Martian",
+    "author": "Andy Weir",
+    "author_sort": "Weir, Andy",
+    "pub_year": 2011,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Martian_%28Weir_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q4631472",
+    "title": "2312",
+    "author": "Kim Stanley Robinson",
+    "author_sort": "Robinson, Kim Stanley",
+    "pub_year": 2012,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/2312_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3697826",
+    "title": "Blue Remembered Earth",
+    "author": "Alastair Reynolds",
+    "author_sort": "Reynolds, Alastair",
+    "pub_year": 2012,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Blue_Remembered_Earth",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5019811",
+    "title": "Caliban's War",
+    "author": "James S. A. Corey & Daniel Abraham",
+    "author_sort": "Corey, James S. A.",
+    "pub_year": 2012,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Caliban%27s_War",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5120404",
+    "title": "Cinder",
+    "author": "Marissa Meyer",
+    "author_sort": "Meyer, Marissa",
+    "pub_year": 2012,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Cinder_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7774389",
+    "title": "The Wheel of Ice",
+    "author": "Stephen Baxter",
+    "author_sort": "Baxter, Stephen",
+    "pub_year": 2012,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Wheel_of_Ice",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q17000766",
+    "title": "Abaddon's Gate",
+    "author": "James S. A. Corey & Daniel Abraham",
+    "author_sort": "Corey, James S. A.",
+    "pub_year": 2013,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Abaddon%27s_Gate",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "ol:OL17825115W",
+    "title": "Mars, Inc",
+    "author": "Ben Bova",
+    "author_sort": "Bova, Ben",
+    "pub_year": 2013,
+    "source": "Open Library",
+    "external_url": "https://openlibrary.org/works/OL17825115W",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q18356750",
+    "title": "Old Mars",
+    "author": "James S. A. Corey",
+    "author_sort": "Corey, James S. A.",
+    "pub_year": 2013,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Old_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q16258116",
+    "title": "On the Steel Breeze",
+    "author": "Alastair Reynolds",
+    "author_sort": "Reynolds, Alastair",
+    "pub_year": 2013,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/On_the_Steel_Breeze",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q19610145",
+    "title": "Cibola Burn",
+    "author": "James S. A. Corey & Daniel Abraham",
+    "author_sort": "Corey, James S. A.",
+    "pub_year": 2014,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Cibola_Burn",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q18393778",
+    "title": "Red Rising",
+    "author": "Pierce Brown",
+    "author_sort": "Brown, Pierce",
+    "pub_year": 2014,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Red_Rising",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "ol:OL19356627W",
+    "title": "Rescue Mode",
+    "author": "Ben Bova & Les Johnson",
+    "author_sort": "Bova, Ben",
+    "pub_year": 2014,
+    "source": "Open Library",
+    "external_url": "https://openlibrary.org/works/OL19356627W",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q17402007",
+    "title": "The Long Mars",
+    "author": "Terry Pratchett & Stephen Baxter",
+    "author_sort": "Pratchett, Terry",
+    "pub_year": 2014,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Long_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q41663473",
+    "title": "War Dogs",
+    "author": "Greg Bear",
+    "author_sort": "Bear, Greg",
+    "pub_year": 2014,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/War_Dogs_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q20856830",
+    "title": "Aurora",
+    "author": "Kim Stanley Robinson",
+    "author_sort": "Robinson, Kim Stanley",
+    "pub_year": 2015,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Aurora_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q19263643",
+    "title": "Golden Son",
+    "author": "Pierce Brown",
+    "author_sort": "Brown, Pierce",
+    "pub_year": 2015,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Golden_Son",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q21065522",
+    "title": "Luna: New Moon",
+    "author": "Ian McDonald",
+    "author_sort": "McDonald, Ian",
+    "pub_year": 2015,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Luna%3A_New_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q19894682",
+    "title": "Nemesis Games",
+    "author": "James S. A. Corey & Daniel Abraham",
+    "author_sort": "Corey, James S. A.",
+    "pub_year": 2015,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Nemesis_Games",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q19902777",
+    "title": "Seveneves",
+    "author": "Neal Stephenson",
+    "author_sort": "Stephenson, Neal",
+    "pub_year": 2015,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Seveneves",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "ol:OL21141034W",
+    "title": "Arabella of Mars",
+    "author": "David D. Levine",
+    "author_sort": "Levine, David D.",
+    "pub_year": 2016,
+    "source": "Open Library",
+    "external_url": "https://openlibrary.org/works/OL21141034W",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q47089285",
+    "title": "Good Morning, Midnight",
+    "author": "Lily Brooks-Dalton",
+    "author_sort": "Brooks-Dalton, Lily",
+    "pub_year": 2016,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Good_Morning%2C_Midnight_%28Brooks-Dalton_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q22907050",
+    "title": "Morning Star",
+    "author": "Pierce Brown",
+    "author_sort": "Brown, Pierce",
+    "pub_year": 2016,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Morning_Star_%28Brown_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q43262764",
+    "title": "Artemis",
+    "author": "Andy Weir",
+    "author_sort": "Weir, Andy",
+    "pub_year": 2017,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Artemis_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q24255710",
+    "title": "Luna: Wolf Moon",
+    "author": "Ian McDonald",
+    "author_sort": "McDonald, Ian",
+    "pub_year": 2017,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Luna%3A_Wolf_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "ol:OL20047010W",
+    "title": "Martians abroad",
+    "author": "Carrie Vaughn",
+    "author_sort": "Vaughn, Carrie",
+    "pub_year": 2017,
+    "source": "Open Library",
+    "external_url": "https://openlibrary.org/works/OL20047010W",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q65074936",
+    "title": "Spaceman of Bohemia",
+    "author": "Jaroslav Kalfař",
+    "author_sort": "Kalfař, Jaroslav",
+    "pub_year": 2017,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Spaceman_of_Bohemia",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q39049663",
+    "title": "The Moon and the Other",
+    "author": "John Kessel",
+    "author_sort": "Kessel, John",
+    "pub_year": 2017,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Moon_and_the_Other",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q55635471",
+    "title": "The Powers of the Earth",
+    "author": "Travis Corcoran",
+    "author_sort": "Corcoran, Travis",
+    "pub_year": 2017,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Powers_of_the_Earth",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q85746324",
+    "title": "Before Mars",
+    "author": "Emma Newman",
+    "author_sort": "Newman, Emma",
+    "pub_year": 2018,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Before_Mars_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q30324122",
+    "title": "Iron Gold",
+    "author": "Pierce Brown",
+    "author_sort": "Brown, Pierce",
+    "pub_year": 2018,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Iron_Gold",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q60741201",
+    "title": "Red Moon",
+    "author": "Kim Stanley Robinson",
+    "author_sort": "Robinson, Kim Stanley",
+    "pub_year": 2018,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Red_Moon_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q65119231",
+    "title": "Thin Air",
+    "author": "Richard K. Morgan",
+    "author_sort": "Morgan, Richard K.",
+    "pub_year": 2018,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Thin_Air_%28Morgan_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q55609029",
+    "title": "Dark Age",
+    "author": "Pierce Brown",
+    "author_sort": "Brown, Pierce",
+    "pub_year": 2019,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Dark_Age_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q62113776",
+    "title": "Luna: Moon Rising",
+    "author": "Ian McDonald",
+    "author_sort": "McDonald, Ian",
+    "pub_year": 2019,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Luna%3A_Moon_Rising",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q135903065",
+    "title": "A Rover's Story",
+    "author": "Jasmine Warga",
+    "author_sort": "Warga, Jasmine",
+    "pub_year": 2022,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/A_Rover%27s_Story",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q119488591",
+    "title": "Colony (New Dark Ages)",
+    "author": "Max Kidruk",
+    "author_sort": "Kidruk, Max",
+    "pub_year": 2022,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Colony_%28Kidruk_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q112274439",
+    "title": "Sea of Tranquility",
+    "author": "Emily St. John Mandel",
+    "author_sort": "Mandel, Emily St. John",
+    "pub_year": 2022,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Sea_of_Tranquility_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q130565185",
+    "title": "Creation Node",
+    "author": "Stephen Baxter",
+    "author_sort": "Baxter, Stephen",
+    "pub_year": 2023,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Creation_Node",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q127162192",
+    "title": "Light Bringer",
+    "author": "Pierce Brown",
+    "author_sort": "Brown, Pierce",
+    "pub_year": 2023,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Light_Bringer_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:402:Deimos",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "ol:OL45885225W",
+    "title": "Asteroid Savage",
+    "author": "Thomas Trang",
+    "author_sort": "Trang, Thomas",
+    "pub_year": 2026,
+    "source": "Open Library",
+    "external_url": "https://openlibrary.org/works/OL45885225W",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "ol:OL45885246W",
+    "title": "Killing A Perfect Beast",
+    "author": "Thomas Trang",
+    "author_sort": "Trang, Thomas",
+    "pub_year": 2026,
+    "source": "Open Library",
+    "external_url": "https://openlibrary.org/works/OL45885246W",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "ol:OL45885231W",
+    "title": "Late Night Mars",
+    "author": "Thomas Trang",
+    "author_sort": "Trang, Thomas",
+    "pub_year": 2026,
+    "source": "Open Library",
+    "external_url": "https://openlibrary.org/works/OL45885231W",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "ol:OL45883640W",
+    "title": "Red Dust",
+    "author": "David Hicks",
+    "author_sort": "Hicks, David",
+    "pub_year": 2026,
+    "source": "Open Library",
+    "external_url": "https://openlibrary.org/works/OL45883640W",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  }
+]

@@ -353,6 +353,7 @@ STRICT_PARENT_CORE: dict[str, frozenset[str]] = {
 
 TARGET_BY_ID = {t.body_id: t for t in TARGETS}
 FIRST_EDITIONS_PATH = Path(__file__).resolve().parent / "literary_first_editions.json"
+SUPPLEMENTAL_BOOKS_PATH = Path(__file__).resolve().parent / "literary_supplemental_books.json"
 
 
 def load_first_editions() -> dict[str, dict[str, Any]]:
@@ -364,6 +365,17 @@ def load_first_editions() -> dict[str, dict[str, Any]]:
         return data if isinstance(data, dict) else {}
     except Exception:
         return {}
+
+
+def load_supplemental_books() -> list[dict[str, Any]]:
+    """Load checked-in Wikipedia / Wikidata / Open Library supplemental SF works."""
+    if not SUPPLEMENTAL_BOOKS_PATH.is_file():
+        return []
+    try:
+        data = json.loads(SUPPLEMENTAL_BOOKS_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
 
 
 def _cache_dir() -> Path:
@@ -700,7 +712,8 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
     # Phase 2: narrow HathiTrust EF v2.5 parallel scan
     books_list: list[dict[str, Any]] = []
     refs_list: list[dict[str, Any]] = []
-    covered_works: set[tuple[str, str]] = set()
+    books_by_dk: dict[tuple[str, str], dict[str, Any]] = {}
+    ref_keys_by_book: dict[str, set[str]] = {}
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
         futs = [pool.submit(_analyze_volume, h, a, t, cache_dir, first_editions) for h, a, t in candidates]
@@ -709,20 +722,124 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
             if not res:
                 continue
             b = res["book"]
+            dk = _dedup_key(b["title"], b["author_sort"])
             books_list.append(b)
             refs_list.extend(res["refs"])
-            covered_works.add(_dedup_key(b["title"], b["author_sort"]))
+            books_by_dk[dk] = b
+            ref_keys_by_book[b["book_id"]] = {r["body_id"] for r in res["refs"]}
 
-    # Layer post-2010 / modern landmark SF supplement (skipping any work already in HathiTrust!)
-    for entry in MODERN_SF_SUPPLEMENT:
+    # Phase 3a: Layer automated Wikipedia / Wikidata / Open Library supplemental works
+    # (closes pre-1865 classic, 20th-century non-HTRC, and 2010–2026 modern SF gaps)
+    for entry in load_supplemental_books():
         dk = _dedup_key(entry["title"], entry["author_sort"])
-        if dk in covered_works:
+        pub_year = entry.get("pub_year")
+        src = str(entry.get("source") or "Wikipedia / Wikidata")
+        existing_book = books_by_dk.get(dk)
+        if existing_book is not None:
+            # Backfill missing first_pub_year on HathiTrust volume if Wikidata/OL has a valid earlier year
+            if (
+                existing_book.get("first_pub_year") is None
+                and isinstance(pub_year, int)
+                and (existing_book.get("edition_year") is None or pub_year <= existing_book["edition_year"])
+            ):
+                existing_book["first_pub_year"] = pub_year
+                existing_book["pub_year"] = pub_year
+                existing_book["first_pub_year_source"] = src
             continue
+
         entry_refs: list[dict[str, Any]] = []
-        for body_id, rel, in_title in entry["bodies"]:
+        seen_bids: set[str] = set()
+        for b_info in entry.get("bodies") or []:
+            body_id = b_info.get("body_id")
+            if not body_id or body_id in seen_bids:
+                continue
             target = TARGET_BY_ID.get(body_id)
             if not target:
                 continue
+            if target.discovery_year is not None and isinstance(pub_year, int) and pub_year < target.discovery_year:
+                continue
+            seen_bids.add(body_id)
+            entry_refs.append(
+                {
+                    "book_id": entry["book_id"],
+                    "body_id": body_id,
+                    "body_name": target.name,
+                    "body_category": target.category,
+                    "relationship": b_info.get("relationship") or "featured",
+                    "mention_count": None,
+                    "page_count": None,
+                    "parent_cue_pages": 0,
+                    "confidence": 1.0,
+                    "in_title": bool(b_info.get("in_title")),
+                    "source": src,
+                }
+            )
+        if entry_refs:
+            book_rec = {
+                "book_id": entry["book_id"],
+                "htid": None,
+                "title": entry["title"],
+                "author": entry["author"],
+                "author_sort": entry["author_sort"],
+                "pub_year": pub_year,
+                "first_pub_year": pub_year,
+                "edition_year": pub_year,
+                "first_pub_year_source": src,
+                "page_count": None,
+                "space_page_ratio": None,
+                "referenced_body_count": len(entry_refs),
+                "total_body_mentions": None,
+                "source": src,
+                "hathitrust_url": None,
+            }
+            books_list.append(book_rec)
+            refs_list.extend(entry_refs)
+            books_by_dk[dk] = book_rec
+            ref_keys_by_book[book_rec["book_id"]] = seen_bids
+
+    # Phase 3b: Layer curated landmark MODERN_SF_SUPPLEMENT (merging extra multi-world links
+    # like Blue Mars -> Miranda or Leviathan Wakes -> Ceres/Eros/Phoebe onto existing entries!)
+    for entry in MODERN_SF_SUPPLEMENT:
+        dk = _dedup_key(entry["title"], entry["author_sort"])
+        existing_book = books_by_dk.get(dk)
+        if existing_book is not None:
+            bid_existing = existing_book["book_id"]
+            existing_set = ref_keys_by_book.setdefault(bid_existing, set())
+            added = 0
+            for body_id, rel, in_title in entry["bodies"]:
+                if body_id in existing_set:
+                    continue
+                target = TARGET_BY_ID.get(body_id)
+                if not target:
+                    continue
+                existing_set.add(body_id)
+                refs_list.append(
+                    {
+                        "book_id": bid_existing,
+                        "body_id": body_id,
+                        "body_name": target.name,
+                        "body_category": target.category,
+                        "relationship": rel,
+                        "mention_count": None,
+                        "page_count": None,
+                        "parent_cue_pages": 0,
+                        "confidence": 1.0,
+                        "in_title": in_title,
+                        "source": "Modern SF Supplement",
+                    }
+                )
+                added += 1
+            if added:
+                existing_book["referenced_body_count"] = len(existing_set)
+            continue
+
+        entry_refs = []
+        seen_bids = set()
+        for body_id, rel, in_title in entry["bodies"]:
+            target = TARGET_BY_ID.get(body_id)
+            if not target or body_id in seen_bids:
+                continue
+            seen_bids.add(body_id)
             entry_refs.append(
                 {
                     "book_id": entry["book_id"],
@@ -739,26 +856,27 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
                 }
             )
         if entry_refs:
-            books_list.append(
-                {
-                    "book_id": entry["book_id"],
-                    "htid": None,
-                    "title": entry["title"],
-                    "author": entry["author"],
-                    "author_sort": entry["author_sort"],
-                    "pub_year": entry["pub_year"],
-                    "first_pub_year": entry["pub_year"],
-                    "edition_year": entry["pub_year"],
-                    "first_pub_year_source": "Modern SF Supplement",
-                    "page_count": None,
-                    "space_page_ratio": None,
-                    "referenced_body_count": len(entry_refs),
-                    "total_body_mentions": None,
-                    "source": "Modern SF Supplement",
-                    "hathitrust_url": None,
-                }
-            )
+            book_rec = {
+                "book_id": entry["book_id"],
+                "htid": None,
+                "title": entry["title"],
+                "author": entry["author"],
+                "author_sort": entry["author_sort"],
+                "pub_year": entry["pub_year"],
+                "first_pub_year": entry["pub_year"],
+                "edition_year": entry["pub_year"],
+                "first_pub_year_source": "Modern SF Supplement",
+                "page_count": None,
+                "space_page_ratio": None,
+                "referenced_body_count": len(entry_refs),
+                "total_body_mentions": None,
+                "source": "Modern SF Supplement",
+                "hathitrust_url": None,
+            }
+            books_list.append(book_rec)
             refs_list.extend(entry_refs)
+            books_by_dk[dk] = book_rec
+            ref_keys_by_book[book_rec["book_id"]] = seen_bids
 
     # Sort deterministically for clean diffs & Parquet compression
     books_list.sort(

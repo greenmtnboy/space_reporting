@@ -31,6 +31,7 @@ from literary_core import (  # noqa: E402
     TARGETS as LITERARY_TARGETS,
     _dedup_key,
     load_first_editions,
+    load_supplemental_books,
 )
 
 
@@ -450,6 +451,42 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertEqual(planets[0]["literary_references"]["books"][0]["first_pub_year"], 1877)
         self.assertEqual(planets[0]["literary_references"]["books"][0]["edition_year"], 1976)
         self.assertEqual(stats["earliest_year"], 1877)
+
+    def test_supplemental_books_integrity_and_coverage(self):
+        supp = load_supplemental_books()
+        self.assertGreaterEqual(len(supp), 350)
+        by_id = {t.body_id: t for t in LITERARY_TARGETS}
+        titles_lower = {b["title"].lower() for b in supp}
+
+        # Must cover pre-1865 classics, 1930s pulp, and 2020s modern SF
+        self.assertIn("somnium", titles_lower)
+        self.assertIn("micromégas", titles_lower)
+        self.assertIn("the whisperer in darkness", titles_lower)
+        self.assertIn("flight on titan", titles_lower)
+        self.assertIn("sea of tranquility", titles_lower)
+        self.assertIn("light bringer", titles_lower)
+
+        # Must exclude non-fiction astronomy treatises and mythological non-SF leaks
+        for forbidden in ("selenographia, sive lunae descriptio", "systema saturnium", "les amours de mirtil", "turning dust to gold"):
+            self.assertNotIn(forbidden, titles_lower)
+
+        # Every body link must be canonical and satisfy the discovery-year floor
+        post_2010 = 0
+        for b in supp:
+            yr = b.get("pub_year")
+            self.assertIsInstance(yr, int)
+            self.assertGreaterEqual(yr, 1600)
+            self.assertLessEqual(yr, 2026)
+            if yr >= 2010:
+                post_2010 += 1
+            self.assertTrue(b.get("bodies"), f"{b['book_id']} has no body links")
+            for ref in b["bodies"]:
+                bid = ref["body_id"]
+                self.assertIn(bid, by_id, f"Unknown body_id {bid} in {b['book_id']}")
+                dy = by_id[bid].discovery_year
+                if dy is not None:
+                    self.assertGreaterEqual(yr, dy, f"Pre-discovery leak: {b['title']} ({yr}) -> {bid} ({dy})")
+        self.assertGreaterEqual(post_2010, 45)
 
 
 if __name__ == "__main__":
