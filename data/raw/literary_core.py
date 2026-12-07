@@ -67,31 +67,31 @@ TARGETS: tuple[TargetBody, ...] = (
     # Earth's Moon (strict astronomical cues to avoid poetic "the moon")
     TargetBody("gcat:301:Luna", "Luna", "Moon", ("Luna", "Moon"), ("lunar", "crater", "craters", "tycho", "mare", "apollo", "orbit", "spaceship", "dome", "airlock", "colony", "tranquility", "selenite", "selenites", "cavorite", "projectile", "telescope"), "strict_parent", ("luna", "moondust", "moon")),
     # Mars moons
-    TargetBody("gcat:401:Phobos", "Phobos", "Moon", ("Phobos", "Phobus"), ("mars", "martian", "deimos", "moon", "moons", "orbit"), "low", ("phobos", "phobus"), 1877),
-    TargetBody("gcat:402:Deimos", "Deimos", "Moon", ("Deimos",), ("mars", "martian", "phobos", "moon", "moons", "orbit"), "low", ("deimos",), 1877),
+    TargetBody("gcat:401:Phobos", "Phobos", "Moon", ("Phobos", "Phobus", "Thuria"), ("mars", "martian", "barsoom", "deimos", "cluros", "moon", "moons", "orbit"), "low", ("phobos", "phobus"), 1877),
+    TargetBody("gcat:402:Deimos", "Deimos", "Moon", ("Deimos", "Cluros"), ("mars", "martian", "barsoom", "phobos", "thuria", "moon", "moons", "orbit"), "low", ("deimos",), 1877),
     # Galilean & inner Jovian moons
     TargetBody("gcat:501:Io", "Io", "Moon", ("Io",), ("jupiter", "jovian", "europa", "ganymede", "callisto", "moon", "volcano", "sulfur", "orbit"), "strict_parent", (), 1610),
     TargetBody("gcat:502:Europa", "Europa", "Moon", ("Europa",), ("jupiter", "jovian", "ganymede", "io", "callisto", "moon", "ice", "orbit", "ocean"), "high", ("europa",), 1610),
-    TargetBody("gcat:503:Ganymede", "Ganymede", "Moon", ("Ganymede",), ("jupiter", "jovian", "europa", "io", "callisto", "moon", "orbit"), "low", ("ganymede",), 1610),
+    TargetBody("gcat:503:Ganymede", "Ganymede", "Moon", ("Ganymede", "Ganymedes"), ("jupiter", "jovian", "europa", "io", "callisto", "moon", "orbit"), "low", ("ganymede",), 1610),
     TargetBody("gcat:504:Callisto", "Callisto", "Moon", ("Callisto", "Calisto"), ("jupiter", "jovian", "europa", "ganymede", "io", "moon", "orbit"), "low", ("callisto", "calisto"), 1610),
-    TargetBody("gcat:505:Amalthea", "Amalthea", "Moon", ("Amalthea",), ("jupiter", "jovian", "io", "europa", "ganymede", "callisto", "moon", "orbit"), "strict_parent", ("amalthea",), 1892),
+    TargetBody("gcat:505:Amalthea", "Amalthea", "Moon", ("Amalthea", "Amaltheia"), ("jupiter", "jovian", "io", "europa", "ganymede", "callisto", "moon", "orbit"), "strict_parent", ("amalthea", "amaltheia"), 1892),
     # Saturn moons
-    TargetBody("gcat:606:Titan", "Titan", "Moon", ("Titan",), ("saturn", "saturnian", "enceladus", "iapetus", "methane", "moon", "orbit", "rings"), "high", ("titan",), 1655),
-    TargetBody("gcat:602:Enceladus", "Enceladus", "Moon", ("Enceladus",), ("saturn", "saturnian", "titan", "iapetus", "moon", "ice", "orbit"), "low", ("enceladus",), 1789),
-    TargetBody("gcat:608:Iapetus", "Iapetus", "Moon", ("Iapetus", "Japetus"), ("saturn", "saturnian", "titan", "enceladus", "moon", "orbit"), "low", ("iapetus", "japetus"), 1671),
-    TargetBody("gcat:605:Rhea", "Rhea", "Moon", ("Rhea",), ("saturn", "saturnian", "titan", "dione", "tethys", "moon", "orbit"), "strict_parent", (), 1672),
-    TargetBody("gcat:604:Dione", "Dione", "Moon", ("Dione",), ("saturn", "saturnian", "titan", "rhea", "tethys", "moon", "orbit"), "strict_parent", (), 1684),
-    TargetBody("gcat:603:Tethys", "Tethys", "Moon", ("Tethys",), ("saturn", "saturnian", "titan", "rhea", "dione", "moon", "orbit"), "strict_parent", (), 1684),
-    TargetBody("gcat:601:Mimas", "Mimas", "Moon", ("Mimas",), ("saturn", "saturnian", "titan", "enceladus", "moon", "orbit"), "strict_parent", (), 1789),
-    TargetBody("gcat:607:Hyperion", "Hyperion", "Moon", ("Hyperion",), ("saturn", "saturnian", "titan", "iapetus", "moon", "orbit"), "strict_parent", (), 1848),
-    TargetBody("gcat:609:Phoebe", "Phoebe", "Moon", ("Phoebe", "Phœbe"), ("saturn", "saturnian", "titan", "iapetus", "japetus", "moon", "orbit"), "strict_parent", (), 1898),
-    TargetBody("gcat:610:Janus", "Janus", "Moon", ("Janus",), ("saturn", "saturnian", "titan", "enceladus", "epimetheus", "iapetus", "rings", "moon", "orbit"), "strict_parent", ("janus",), 1966),
+    TargetBody("gcat:606:Titan", "Titan", "Moon", ("Titan",), ("saturn", "saturnian", "enceladus", "iapetus", "japetus", "mimas", "tethys", "dione", "rhea", "hyperion", "methane", "moon", "orbit", "rings"), "high", ("titan",), 1655),
+    TargetBody("gcat:602:Enceladus", "Enceladus", "Moon", ("Enceladus",), ("saturn", "saturnian", "titan", "iapetus", "japetus", "mimas", "tethys", "dione", "rhea", "moon", "ice", "orbit"), "low", ("enceladus",), 1789),
+    TargetBody("gcat:608:Iapetus", "Iapetus", "Moon", ("Iapetus", "Japetus"), ("saturn", "saturnian", "titan", "enceladus", "mimas", "tethys", "dione", "rhea", "hyperion", "moon", "orbit"), "low", ("iapetus", "japetus"), 1671),
+    TargetBody("gcat:605:Rhea", "Rhea", "Moon", ("Rhea",), ("saturn", "saturnian", "titan", "dione", "tethys", "mimas", "enceladus", "hyperion", "iapetus", "japetus", "moon", "orbit"), "strict_parent", (), 1672),
+    TargetBody("gcat:604:Dione", "Dione", "Moon", ("Dione",), ("saturn", "saturnian", "titan", "rhea", "tethys", "mimas", "enceladus", "hyperion", "iapetus", "japetus", "moon", "orbit"), "strict_parent", (), 1684),
+    TargetBody("gcat:603:Tethys", "Tethys", "Moon", ("Tethys",), ("saturn", "saturnian", "titan", "rhea", "dione", "mimas", "enceladus", "hyperion", "iapetus", "japetus", "moon", "orbit"), "strict_parent", (), 1684),
+    TargetBody("gcat:601:Mimas", "Mimas", "Moon", ("Mimas",), ("saturn", "saturnian", "titan", "enceladus", "tethys", "dione", "rhea", "hyperion", "iapetus", "japetus", "moon", "orbit"), "strict_parent", (), 1789),
+    TargetBody("gcat:607:Hyperion", "Hyperion", "Moon", ("Hyperion",), ("saturn", "saturnian", "titan", "iapetus", "japetus", "mimas", "enceladus", "tethys", "dione", "rhea", "moon", "orbit"), "strict_parent", (), 1848),
+    TargetBody("gcat:609:Phoebe", "Phoebe", "Moon", ("Phoebe", "Phœbe"), ("saturn", "saturnian", "titan", "iapetus", "japetus", "mimas", "enceladus", "tethys", "dione", "rhea", "hyperion", "moon", "orbit"), "strict_parent", (), 1898),
+    TargetBody("gcat:610:Janus", "Janus", "Moon", ("Janus",), ("saturn", "saturnian", "titan", "enceladus", "epimetheus", "iapetus", "japetus", "rings", "moon", "orbit"), "strict_parent", ("janus",), 1966),
     # Uranus, Neptune & Pluto moons
-    TargetBody("gcat:703:Titania", "Titania", "Moon", ("Titania",), ("uranus", "uranian", "oberon", "miranda", "umbriel", "moon", "orbit"), "strict_parent", (), 1787),
-    TargetBody("gcat:704:Oberon", "Oberon", "Moon", ("Oberon",), ("uranus", "uranian", "titania", "miranda", "umbriel", "moon", "orbit"), "strict_parent", (), 1787),
-    TargetBody("gcat:705:Miranda", "Miranda", "Moon", ("Miranda",), ("uranus", "uranian", "titania", "oberon", "ariel", "moon", "orbit"), "strict_parent", (), 1948),
-    TargetBody("gcat:701:Ariel", "Ariel", "Moon", ("Ariel",), ("uranus", "uranian", "titania", "oberon", "umbriel", "moon", "orbit"), "strict_parent", (), 1851),
-    TargetBody("gcat:702:Umbriel", "Umbriel", "Moon", ("Umbriel",), ("uranus", "uranian", "saturn", "jupiter", "neptune", "titan", "moon", "moons", "orbit"), "strict_parent", (), 1851),
+    TargetBody("gcat:703:Titania", "Titania", "Moon", ("Titania",), ("uranus", "uranian", "oberon", "miranda", "ariel", "umbriel", "moon", "orbit"), "strict_parent", (), 1787),
+    TargetBody("gcat:704:Oberon", "Oberon", "Moon", ("Oberon",), ("uranus", "uranian", "titania", "miranda", "ariel", "umbriel", "moon", "orbit"), "strict_parent", (), 1787),
+    TargetBody("gcat:705:Miranda", "Miranda", "Moon", ("Miranda",), ("uranus", "uranian", "titania", "oberon", "ariel", "umbriel", "moon", "orbit"), "strict_parent", (), 1948),
+    TargetBody("gcat:701:Ariel", "Ariel", "Moon", ("Ariel",), ("uranus", "uranian", "titania", "oberon", "miranda", "umbriel", "moon", "orbit"), "strict_parent", (), 1851),
+    TargetBody("gcat:702:Umbriel", "Umbriel", "Moon", ("Umbriel",), ("uranus", "uranian", "titania", "oberon", "ariel", "miranda", "saturn", "jupiter", "neptune", "titan", "moon", "moons", "orbit"), "strict_parent", (), 1851),
     TargetBody("gcat:801:Triton", "Triton", "Moon", ("Triton",), ("neptune", "neptunian", "pluto", "moon", "orbit"), "high", ("triton",), 1846),
     TargetBody("gcat:901:Charon", "Charon", "Moon", ("Charon",), ("pluto", "plutonian", "kuiper", "orbit"), "strict_parent", ("charon",), 1978),
     # Dwarf planets & major asteroids
@@ -581,6 +581,7 @@ def _analyze_volume(
         confident_pages: list[int] = []
         parent_cue_pages = 0
         hard_astro_pages = 0
+        strong_enum_pages = 0
         confidence_sum = 0.0
         alias_counts: dict[str, int] = {}
 
@@ -680,6 +681,13 @@ def _analyze_volume(
                     parent_cue_pages += 1
                 if hard_astro_overlap > 0:
                     hard_astro_pages += 1
+                if (
+                    parent_overlap >= 3
+                    and hard_astro_overlap >= 1
+                    and score >= 0.80
+                    and target.body_id != "gcat:301:Luna"
+                ):
+                    strong_enum_pages += 1
 
         # Book-level sanity gate for high-ambiguity terms (require at least 1 parent cue
         # across the book so non-space novels like "Titan's Daughter" or "Body of Glass" never leak!)
@@ -692,9 +700,18 @@ def _analyze_volume(
         if space_ratio < 0.03 and (parent_cue_pages == 0 or hard_astro_pages == 0):
             continue
 
-        # Require >=2 mentions for medium/high/strict terms, or >=1 for unambiguous bodies (Phobos, Ganymede, etc.)
-        # and Umbriel (which already passed strict outer-planet + astronomical-mechanics page gating).
-        min_mentions = 1 if (target.ambiguity == "low" or target.body_id == "gcat:702:Umbriel") else 2
+        # Require >=2 mentions for medium/high/strict terms, or >=1 for unambiguous bodies
+        # (Phobos, Ganymede, etc.), Umbriel, or a single high-confidence astronomical enumeration
+        # page (e.g. Verne listing all 8 Saturnian moons on one page of Off on a Comet!).
+        min_mentions = (
+            1
+            if (
+                target.ambiguity == "low"
+                or target.body_id == "gcat:702:Umbriel"
+                or strong_enum_pages >= 1
+            )
+            else 2
+        )
         if confident_mentions < min_mentions:
             continue
 

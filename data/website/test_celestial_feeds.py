@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from datetime import date, datetime, timezone
+import bz2
+import json
 from pathlib import Path
 import re
 import sys
@@ -29,6 +31,7 @@ from literary_core import (  # noqa: E402
     MODERN_SF_SUPPLEMENT,
     STRICT_PARENT_CORE,
     TARGETS as LITERARY_TARGETS,
+    _analyze_volume,
     _dedup_key,
     classify_work_type,
     load_first_editions,
@@ -378,10 +381,14 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertEqual(by_id["gcat:610:Janus"].discovery_year, 1966)
         self.assertEqual(by_id["gcat:610:Janus"].ambiguity, "strict_parent")
         self.assertIn("saturn", STRICT_PARENT_CORE["gcat:610:Janus"])
-        # Historical spelling/OCR aliases must be matched under canonical moons
+        # Historical spelling/OCR/fictional aliases must be matched under canonical moons
         self.assertIn("Japetus", by_id["gcat:608:Iapetus"].tokens)
         self.assertIn("Calisto", by_id["gcat:504:Callisto"].tokens)
         self.assertIn("Phobus", by_id["gcat:401:Phobos"].tokens)
+        self.assertIn("Thuria", by_id["gcat:401:Phobos"].tokens)
+        self.assertIn("Cluros", by_id["gcat:402:Deimos"].tokens)
+        self.assertIn("Amaltheia", by_id["gcat:505:Amalthea"].tokens)
+        self.assertIn("Ganymedes", by_id["gcat:503:Ganymede"].tokens)
         self.assertIn("Phœbe", by_id["gcat:609:Phoebe"].tokens)
         # Work type classifier distinguishes novels, collections, short stories, and didactic dialogues
         self.assertEqual(classify_work_type("2001: A Space Odyssey"), "novel")
@@ -611,6 +618,93 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         by_y = {r["year"]: r for r in years}
         self.assertGreater(by_y[2015]["sf_classified"], 400)
         self.assertGreater(by_y[2020]["post45_speculative"], 3000)
+
+    def test_enumeration_pages_recover_all_saturn_and_uranus_moons_without_false_positives(self):
+        with TemporaryDirectory() as tmp:
+            cache_dir = Path(tmp)
+
+            def write_vol(htid: str, pub_year: int, pages: list[dict[str, dict[str, int]]]) -> None:
+                doc = {
+                    "htid": htid,
+                    "metadata": {"pubDate": str(pub_year)},
+                    "features": {
+                        "pages": [
+                            {"seq": f"{i + 1:08d}", "body": {"tokenPosCount": tpc}}
+                            for i, tpc in enumerate(pages)
+                        ]
+                    },
+                }
+                fname = htid.replace("/", "+").replace(":", "=") + ".json.bz2"
+                (cache_dir / fname).write_bytes(bz2.compress(json.dumps(doc).encode("utf-8")))
+
+            # 1. Verne (1877) 8-Saturnian-moon enumeration sentence on a single page
+            verne_page = {
+                "Saturn": {"NNP": 2},
+                "Mimas": {"NNP": 1},
+                "Enceladus": {"NNP": 1},
+                "Tethys": {"NNP": 1},
+                "Dione": {"NNP": 1},
+                "Rhea": {"NNP": 1},
+                "Titan": {"NNP": 1},
+                "Hyperion": {"NNP": 1},
+                "Japetus": {"NNP": 1},
+                "satellites": {"NNS": 1},
+                "planet": {"NN": 1},
+                "orbit": {"NN": 1},
+                "moons": {"NNS": 1},
+            }
+            write_vol("test.verne1877", 1877, [verne_page])
+            res_verne = _analyze_volume("test.verne1877", "Verne, Jules", "Off on a Comet!", cache_dir)
+            self.assertIsNotNone(res_verne)
+            verne_by_id = {r["body_id"]: r for r in res_verne["refs"]}
+            for sat_moon in (
+                "gcat:601:Mimas",
+                "gcat:602:Enceladus",
+                "gcat:603:Tethys",
+                "gcat:604:Dione",
+                "gcat:605:Rhea",
+                "gcat:606:Titan",
+                "gcat:607:Hyperion",
+                "gcat:608:Iapetus",
+            ):
+                self.assertIn(sat_moon, verne_by_id, f"Verne 1877 enumeration missed {sat_moon}")
+            self.assertEqual(verne_by_id["gcat:608:Iapetus"]["matched_alias"], "Japetus")
+
+            # 2. Munro (1897) A Trip to Venus Ch. IV recovers both Ariel and Oberon
+            munro_page = {
+                "Uranus": {"NNP": 1},
+                "Ariel": {"NNP": 1},
+                "Oberon": {"NNP": 1},
+                "moons": {"NNS": 1},
+                "satellites": {"NNS": 1},
+                "orbit": {"NN": 1},
+                "planet": {"NN": 1},
+                "telescope": {"NN": 1},
+            }
+            write_vol("test.munro1897", 1897, [munro_page])
+            res_munro = _analyze_volume("test.munro1897", "Munro, John", "A Trip to Venus", cache_dir)
+            self.assertIsNotNone(res_munro)
+            munro_ids = {r["body_id"] for r in res_munro["refs"]}
+            self.assertIn("gcat:701:Ariel", munro_ids)
+            self.assertIn("gcat:704:Oberon", munro_ids)
+
+            # 3. Shakespearean fairy page without Uranus/Uranian must NOT match Uranian moons
+            fairy_page = {
+                "Ariel": {"NNP": 2},
+                "Oberon": {"NNP": 2},
+                "Titania": {"NNP": 2},
+                "Miranda": {"NNP": 2},
+                "Prospero": {"NNP": 2},
+                "queen": {"NN": 1},
+                "magic": {"NN": 1},
+                "orbit": {"NN": 1},
+                "moon": {"NN": 1},
+            }
+            write_vol("test.fairy1950", 1950, [fairy_page])
+            res_fairy = _analyze_volume("test.fairy1950", "Author, Test", "Fairy Tale", cache_dir)
+            fairy_ids = {r["body_id"] for r in res_fairy["refs"]} if res_fairy else set()
+            for uranian_moon in ("gcat:701:Ariel", "gcat:703:Titania", "gcat:704:Oberon", "gcat:705:Miranda"):
+                self.assertNotIn(uranian_moon, fairy_ids)
 
 
 if __name__ == "__main__":
