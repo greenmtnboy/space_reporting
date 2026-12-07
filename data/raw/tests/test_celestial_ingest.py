@@ -57,14 +57,18 @@ class TestWorldsIngest(unittest.TestCase):
         ).encode("utf-8")
         table = ingest_worlds.parse_worlds_tsv(io.BytesIO(sample), include_supplemental=True)
         rows_by_id = {r["IDName"]: r for r in table.to_pylist()}
-        self.assertIn("505", rows_by_id)
+        for expected_id in ("505", "506", "507", "508", "509", "510", "511", "512", "513", "514", "515", "516"):
+            self.assertIn(expected_id, rows_by_id)
+            self.assertEqual(rows_by_id[expected_id]["Primary"], "Jupiter")
+            self.assertEqual(rows_by_id[expected_id]["WType"], "M")
         amalthea = rows_by_id["505"]
         self.assertEqual(amalthea["Name"], "Amalthea")
         self.assertEqual(amalthea["AltName"], "Jupiter V")
-        self.assertEqual(amalthea["Primary"], "Jupiter")
-        self.assertEqual(amalthea["WType"], "M")
         self.assertEqual(amalthea["JplSpkId"], 505)
         self.assertAlmostEqual(amalthea["RadiusKm"], 83.5)
+        self.assertEqual(rows_by_id["506"]["Name"], "Himalia")
+        self.assertEqual(rows_by_id["514"]["Name"], "Thebe")
+        self.assertEqual(rows_by_id["516"]["Name"], "Metis")
 
         # If upstream worlds.tsv already includes 505 Amalthea, do not duplicate it
         sample_with_505 = (
