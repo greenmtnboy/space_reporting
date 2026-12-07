@@ -1175,6 +1175,34 @@
     ]
   },
   {
+    "book_id": "pulp:satellite-five-barnes-1938",
+    "title": "Satellite Five",
+    "author": "Arthur K. Barnes",
+    "author_sort": "Barnes, Arthur K.",
+    "pub_year": 1938,
+    "work_type": "short_story",
+    "source": "Thrilling Wonder Stories (October 1938)",
+    "external_url": "https://archive.org/details/Thrilling_Wonder_Stories_v12n02_1938-10/page/n15/mode/2up",
+    "bodies": [
+      {
+        "body_id": "gcat:505:Amalthea",
+        "relationship": "featured",
+        "in_title": true,
+        "matched_alias": "Satellite Five"
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:501:Io",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q3015538",
     "title": "In the Walls of Eryx",
     "author": "H. P. Lovecraft & Kenneth Sterling",
@@ -2489,7 +2517,8 @@
       {
         "body_id": "gcat:505:Amalthea",
         "relationship": "featured",
-        "in_title": false
+        "in_title": true,
+        "matched_alias": "Jupiter Five"
       },
       {
         "body_id": "gcat:005:Jupiter",
