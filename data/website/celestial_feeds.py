@@ -794,18 +794,23 @@ def collect_literary_references(
     planet_by_name = {p["name"].lower(): p for p in planets if p.get("name")}
 
     book_cols = {row[0] for row in con.execute("DESCRIBE literary_books").fetchall()}
+    ref_cols = {row[0] for row in con.execute("DESCRIBE literary_body_references").fetchall()}
     has_first_ed = "first_pub_year" in book_cols and "edition_year" in book_cols
     has_first_src = "first_pub_year_source" in book_cols
+    has_work_type = "work_type" in book_cols
+    has_matched_alias = "matched_alias" in ref_cols
     first_pub_expr = "first_pub_year" if has_first_ed else "NULL::BIGINT AS first_pub_year"
     edition_yr_expr = "edition_year" if has_first_ed else "pub_year AS edition_year"
     first_src_expr = "first_pub_year_source" if has_first_src else "NULL::VARCHAR AS first_pub_year_source"
+    work_type_expr = "coalesce(work_type, 'novel')" if has_work_type else "'novel'::VARCHAR AS work_type"
+    matched_alias_expr = "matched_alias" if has_matched_alias else "NULL::VARCHAR AS matched_alias"
 
     raw_books = con.execute(f"""
         SELECT
             book_id, htid, title, author, author_sort, pub_year, page_count,
             space_page_ratio, referenced_body_count, total_body_mentions,
             book_source, hathitrust_url,
-            {first_pub_expr}, {edition_yr_expr}, {first_src_expr}
+            {first_pub_expr}, {edition_yr_expr}, {first_src_expr}, {work_type_expr}
         FROM literary_books
         ORDER BY
             coalesce(total_body_mentions, 0) DESC,
@@ -814,11 +819,11 @@ def collect_literary_references(
             title ASC
     """).fetchall()
 
-    raw_refs = con.execute("""
+    raw_refs = con.execute(f"""
         SELECT
             book_id, body_id, body_name, body_category, relationship,
             mention_count, ref_page_count, parent_cue_pages, confidence,
-            in_title, ref_source
+            in_title, ref_source, {matched_alias_expr}
         FROM literary_body_references
         ORDER BY
             CASE WHEN relationship = 'featured' THEN 0 ELSE 1 END,
@@ -843,6 +848,7 @@ def collect_literary_references(
                 "confidence": _opt_num(row[8], 2),
                 "in_title": bool(row[9]),
                 "source": row[10],
+                "matched_alias": row[11],
             }
         )
 
@@ -874,6 +880,7 @@ def collect_literary_references(
             "first_pub_year": int(row[12]) if row[12] is not None else None,
             "edition_year": int(row[13]) if row[13] is not None else None,
             "first_pub_year_source": row[14],
+            "work_type": row[15] or "novel",
             "page_count": int(row[6]) if row[6] is not None else None,
             "space_page_ratio": _opt_num(row[7], 3),
             "referenced_body_count": len(b_refs),
@@ -896,12 +903,14 @@ def collect_literary_references(
                     "pub_year": book_rec["pub_year"],
                     "first_pub_year": book_rec["first_pub_year"],
                     "edition_year": book_rec["edition_year"],
+                    "work_type": book_rec["work_type"],
                     "relationship": r["relationship"],
                     "mention_count": r["mention_count"],
                     "page_count": r["page_count"],
                     "confidence": r["confidence"],
                     "in_title": r["in_title"],
                     "source": r["source"],
+                    "matched_alias": r["matched_alias"],
                     "hathitrust_url": book_rec["hathitrust_url"],
                 }
             )

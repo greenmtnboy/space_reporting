@@ -31,6 +31,7 @@ property book_id.pub_year int; # Canonical publication year (first-edition year 
 property book_id.first_pub_year int; # Original first-publication year (from Open Library / bibliographic metadata)
 property book_id.edition_year int; # Scanned HathiTrust edition publication year
 property book_id.first_pub_year_source string; # Provenance of first_pub_year ('Open Library', 'Modern SF Supplement', etc.)
+property book_id.work_type string; # Work classification ('novel', 'short_story', 'collection', 'didactic_dialogue')
 property book_id.page_count int; # Total page count in HathiTrust volume
 property book_id.space_page_ratio float; # Fraction of pages containing astronomical / spaceflight context
 property book_id.referenced_body_count int; # Distinct Solar System bodies confidently referenced
@@ -48,6 +49,7 @@ property <book_id, body_id>.parent_cue_pages int; # Pages co-occurring with pare
 property <book_id, body_id>.confidence float; # Disambiguation confidence score (0.0 - 1.0)
 property <book_id, body_id>.in_title bool; # True when the body name appears in the book title
 property <book_id, body_id>.ref_source string; # Reference provenance ('HathiTrust EF v2.5' or 'Modern SF Supplement')
+property <book_id, body_id>.matched_alias string; # Primary matched surface token (e.g. 'Japetus' vs 'Iapetus')
 
 metric book_count <- count(book_id);
 metric reference_count <- count(body_id);
@@ -66,6 +68,7 @@ root datasource literary_books_raw (
     first_pub_year: ?first_pub_year,
     edition_year: ?edition_year,
     first_pub_year_source: ?first_pub_year_source,
+    work_type: ?work_type,
     page_count: ?page_count,
     space_page_ratio: ?space_page_ratio,
     referenced_body_count: referenced_body_count,
@@ -87,6 +90,7 @@ datasource literary_books (
     ?first_pub_year,
     ?edition_year,
     ?first_pub_year_source,
+    ?work_type,
     ?page_count,
     ?space_page_ratio,
     referenced_body_count,
@@ -110,7 +114,8 @@ root datasource literary_body_references_raw (
     parent_cue_pages: parent_cue_pages,
     confidence: confidence,
     in_title: in_title,
-    source: ref_source
+    source: ref_source,
+    matched_alias: ?matched_alias
 )
 grain (book_id, body_id)
 file `ingest_literary_body_references.py`
@@ -128,6 +133,7 @@ datasource literary_body_references (
     confidence,
     in_title,
     ref_source,
+    ?matched_alias,
     literary_updated_through: ~literary_refs_updated_through
 )
 grain (book_id, body_id)

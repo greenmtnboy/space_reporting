@@ -32,6 +32,48 @@
     ]
   },
   {
+    "book_id": "hist:itinerarium-exstaticum-kircher",
+    "title": "Itinerarium Exstaticum",
+    "author": "Athanasius Kircher",
+    "author_sort": "Kircher, Athanasius",
+    "pub_year": 1656,
+    "work_type": "didactic_dialogue",
+    "source": "Verified Bibliographic Archive",
+    "external_url": "https://en.wikipedia.org/wiki/Itinerarium_Exstaticum",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q5151797",
     "title": "Comical History of the States and Empires of the Moon",
     "author": "Cyrano de Bergerac",
@@ -42,6 +84,22 @@
     "bodies": [
       {
         "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "hist:relation-du-monde-de-mercure-bethune",
+    "title": "Relation du Monde de Mercure",
+    "author": "Chevalier de Béthune",
+    "author_sort": "Béthune, Chevalier de",
+    "pub_year": 1750,
+    "work_type": "novel",
+    "source": "Verified Bibliographic Archive",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
         "relationship": "featured",
         "in_title": true
       }
@@ -147,6 +205,22 @@
     "bodies": [
       {
         "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "hist:voyage-a-venus-eyraud",
+    "title": "Voyage à Vénus",
+    "author": "Achille Eyraud",
+    "author_sort": "Eyraud, Achille",
+    "pub_year": 1865,
+    "work_type": "novel",
+    "source": "Verified Bibliographic Archive",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
         "relationship": "featured",
         "in_title": true
       }
@@ -744,6 +818,27 @@
     ]
   },
   {
+    "book_id": "pulp:the-universe-wreckers-hamilton",
+    "title": "The Universe Wreckers",
+    "author": "Edmond Hamilton",
+    "author_sort": "Hamilton, Edmond",
+    "pub_year": 1930,
+    "work_type": "novel",
+    "source": "Amazing Stories (May–July 1930)",
+    "bodies": [
+      {
+        "body_id": "gcat:801:Triton",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "p45ol:20687",
     "title": "Brigands of the Moon",
     "author": "Ray Cummings",
@@ -786,7 +881,8 @@
         "relationship": "mentioned",
         "in_title": false
       }
-    ]
+    ],
+    "work_type": "short_story"
   },
   {
     "book_id": "p45ol:20614",
@@ -817,7 +913,8 @@
         "relationship": "featured",
         "in_title": false
       }
-    ]
+    ],
+    "work_type": "short_story"
   },
   {
     "book_id": "wd:Q1075805",
@@ -912,7 +1009,8 @@
         "relationship": "featured",
         "in_title": true
       }
-    ]
+    ],
+    "work_type": "short_story"
   },
   {
     "book_id": "wd:Q6773150",
@@ -1415,6 +1513,22 @@
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "pulp:siren-satellite-barnes",
+    "title": "Siren Satellite",
+    "author": "Arthur K. Barnes",
+    "author_sort": "Barnes, Arthur K.",
+    "pub_year": 1946,
+    "work_type": "short_story",
+    "source": "Thrilling Wonder Stories (Winter 1946)",
+    "bodies": [
+      {
+        "body_id": "gcat:801:Triton",
         "relationship": "featured",
         "in_title": false
       }
@@ -2382,7 +2496,8 @@
         "relationship": "featured",
         "in_title": true
       }
-    ]
+    ],
+    "work_type": "short_story"
   },
   {
     "book_id": "wd:Q785014",
@@ -2444,6 +2559,22 @@
       {
         "body_id": "gcat:009:Pluto",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "pulp:the-caves-of-steel-asimov",
+    "title": "The Caves of Steel",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1953,
+    "work_type": "novel",
+    "source": "Galaxy Science Fiction (1953) / HathiTrust EF v2.5",
+    "bodies": [
+      {
+        "body_id": "gcat:702:Umbriel",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -2745,7 +2876,8 @@
         "relationship": "mentioned",
         "in_title": false
       }
-    ]
+    ],
+    "work_type": "collection"
   },
   {
     "book_id": "wd:Q3839004",
@@ -3571,8 +3703,20 @@
         "body_id": "gcat:006:Saturn",
         "relationship": "featured",
         "in_title": true
+      },
+      {
+        "body_id": "gcat:609:Phoebe",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:608:Iapetus",
+        "relationship": "mentioned",
+        "in_title": false,
+        "matched_alias": "Japetus"
       }
-    ]
+    ],
+    "work_type": "short_story"
   },
   {
     "book_id": "wd:Q15033486",

@@ -78,7 +78,7 @@ TARGETS: tuple[TargetBody, ...] = (
     # Saturn moons
     TargetBody("gcat:606:Titan", "Titan", "Moon", ("Titan",), ("saturn", "saturnian", "enceladus", "iapetus", "methane", "moon", "orbit", "rings"), "high", ("titan",), 1655),
     TargetBody("gcat:602:Enceladus", "Enceladus", "Moon", ("Enceladus",), ("saturn", "saturnian", "titan", "iapetus", "moon", "ice", "orbit"), "low", ("enceladus",), 1789),
-    TargetBody("gcat:608:Iapetus", "Iapetus", "Moon", ("Iapetus",), ("saturn", "saturnian", "titan", "enceladus", "moon", "orbit"), "low", ("iapetus",), 1671),
+    TargetBody("gcat:608:Iapetus", "Iapetus", "Moon", ("Iapetus", "Japetus"), ("saturn", "saturnian", "titan", "enceladus", "moon", "orbit"), "low", ("iapetus", "japetus"), 1671),
     TargetBody("gcat:605:Rhea", "Rhea", "Moon", ("Rhea",), ("saturn", "saturnian", "titan", "dione", "tethys", "moon", "orbit"), "strict_parent", (), 1672),
     TargetBody("gcat:604:Dione", "Dione", "Moon", ("Dione",), ("saturn", "saturnian", "titan", "rhea", "tethys", "moon", "orbit"), "strict_parent", (), 1684),
     TargetBody("gcat:603:Tethys", "Tethys", "Moon", ("Tethys",), ("saturn", "saturnian", "titan", "rhea", "dione", "moon", "orbit"), "strict_parent", (), 1684),
@@ -458,6 +458,24 @@ def clean_author_display(raw: str) -> str:
     return s
 
 
+VALID_WORK_TYPES = frozenset({"novel", "short_story", "collection", "didactic_dialogue"})
+_COLLECTION_TITLE_RE = re.compile(
+    r"\b(stories|tales|anthology|omnibus|collected|short fiction|novellas|"
+    r"driftglass|the rest of the robots|women as demons|tales of ten worlds|"
+    r"all around the moon|interplanetary hunter|the martian chronicles|i,\s*robot)\b",
+    re.I,
+)
+
+
+def classify_work_type(title: str, explicit: str | None = None) -> str:
+    """Classify a literary work as novel, short_story, collection, or didactic_dialogue."""
+    if explicit and explicit in VALID_WORK_TYPES:
+        return explicit
+    if _COLLECTION_TITLE_RE.search(title or ""):
+        return "collection"
+    return "novel"
+
+
 def clean_title_display(raw: str) -> str:
     s = raw.strip()
     s = re.sub(r"\s+[:;/]\s*$", "", s)
@@ -564,6 +582,7 @@ def _analyze_volume(
         parent_cue_pages = 0
         hard_astro_pages = 0
         confidence_sum = 0.0
+        alias_counts: dict[str, int] = {}
 
         strict_core = STRICT_PARENT_CORE.get(target.body_id)
         parent_set = set(target.parent_cues)
@@ -572,6 +591,7 @@ def _analyze_volume(
         for seq, tpc, lower_words in page_caches:
             page_nnp = 0
             page_any = 0
+            page_tok_counts: dict[str, int] = {}
             for tok in target.tokens:
                 pos_map = tpc.get(tok)
                 if not pos_map:
@@ -584,9 +604,13 @@ def _analyze_volume(
                         continue
                     page_nnp += c_nnp
                     page_any += c_nnp
+                    page_tok_counts[tok] = page_tok_counts.get(tok, 0) + c_nnp
                 else:
                     page_any += c_all
                     page_nnp += c_nnp
+                    eff_tok = c_nnp if target.ambiguity in ("high", "strict_parent") else (c_nnp or c_all)
+                    if eff_tok > 0:
+                        page_tok_counts[tok] = page_tok_counts.get(tok, 0) + eff_tok
 
             if page_any == 0:
                 continue
@@ -650,6 +674,8 @@ def _analyze_volume(
                 confident_mentions += effective
                 confident_pages.append(seq)
                 confidence_sum += min(1.0, score)
+                for tok_k, tok_v in page_tok_counts.items():
+                    alias_counts[tok_k] = alias_counts.get(tok_k, 0) + tok_v
                 if parent_overlap > 0:
                     parent_cue_pages += 1
                 if hard_astro_overlap > 0:
@@ -687,6 +713,12 @@ def _analyze_volume(
         )
         avg_conf = round(min(0.99, confidence_sum / max(1, len(confident_pages))), 3)
 
+        matched_alias = (
+            max(alias_counts.items(), key=lambda kv: (kv[1], kv[0]))[0]
+            if alias_counts
+            else target.name
+        )
+
         refs.append(
             {
                 "book_id": f"ht:{htid}",
@@ -700,6 +732,7 @@ def _analyze_volume(
                 "confidence": avg_conf,
                 "in_title": in_title,
                 "source": "HathiTrust EF v2.5",
+                "matched_alias": matched_alias,
             }
         )
 
@@ -717,6 +750,7 @@ def _analyze_volume(
             "first_pub_year": first_pub_year,
             "edition_year": edition_year,
             "first_pub_year_source": first_pub_year_source,
+            "work_type": classify_work_type(title),
             "page_count": total_pages,
             "space_page_ratio": round(space_ratio, 3),
             "referenced_body_count": len(refs),
@@ -837,6 +871,7 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
                     "confidence": 1.0,
                     "in_title": bool(b_info.get("in_title")),
                     "source": src,
+                    "matched_alias": b_info.get("matched_alias"),
                 }
             )
         if entry_refs:
@@ -850,6 +885,7 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
                 "first_pub_year": pub_year,
                 "edition_year": pub_year,
                 "first_pub_year_source": src,
+                "work_type": classify_work_type(entry["title"], entry.get("work_type")),
                 "page_count": None,
                 "space_page_ratio": None,
                 "referenced_body_count": len(entry_refs),
@@ -891,6 +927,7 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
                         "confidence": 1.0,
                         "in_title": in_title,
                         "source": "Modern SF Supplement",
+                        "matched_alias": None,
                     }
                 )
                 added += 1
@@ -918,6 +955,7 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
                     "confidence": 1.0,
                     "in_title": in_title,
                     "source": "Modern SF Supplement",
+                    "matched_alias": None,
                 }
             )
         if entry_refs:
@@ -931,6 +969,7 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
                 "first_pub_year": entry["pub_year"],
                 "edition_year": entry["pub_year"],
                 "first_pub_year_source": "Modern SF Supplement",
+                "work_type": classify_work_type(entry["title"], entry.get("work_type")),
                 "page_count": None,
                 "space_page_ratio": None,
                 "referenced_body_count": len(entry_refs),
@@ -972,6 +1011,7 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
             ("first_pub_year", pa.int64()),
             ("edition_year", pa.int64()),
             ("first_pub_year_source", pa.string()),
+            ("work_type", pa.string()),
             ("page_count", pa.int64()),
             ("space_page_ratio", pa.float64()),
             ("referenced_body_count", pa.int64()),
@@ -993,6 +1033,7 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
             ("confidence", pa.float64()),
             ("in_title", pa.bool_()),
             ("source", pa.string()),
+            ("matched_alias", pa.string()),
         ]
     )
 
