@@ -1444,6 +1444,44 @@
     ]
   },
   {
+    "book_id": "pulp:turnabout-garth-weisinger-1939",
+    "title": "Turnabout",
+    "author": "Will Garth (Mort Weisinger)",
+    "author_sort": "Garth, Will",
+    "pub_year": 1939,
+    "work_type": "short_story",
+    "source": "Startling Stories (March 1939)",
+    "external_url": "https://archive.org/details/Startling_Stories_v01n02_1939-03/page/n115/mode/2up",
+    "bodies": [
+      {
+        "body_id": "gcat:609:Phoebe",
+        "relationship": "featured",
+        "in_title": false,
+        "matched_alias": "Phoebe"
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:605:Rhea",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:603:Tethys",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:607:Hyperion",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q3024207",
     "title": "Half-Breeds on Venus",
     "author": "Isaac Asimov",
