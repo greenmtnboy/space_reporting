@@ -30,6 +30,7 @@ from literary_core import (  # noqa: E402
     STRICT_PARENT_CORE,
     TARGETS as LITERARY_TARGETS,
     _dedup_key,
+    classify_work_type,
     load_first_editions,
     load_post45_hathitrust_sf,
     load_sf_baseline,
@@ -377,6 +378,13 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertEqual(by_id["gcat:610:Janus"].discovery_year, 1966)
         self.assertEqual(by_id["gcat:610:Janus"].ambiguity, "strict_parent")
         self.assertIn("saturn", STRICT_PARENT_CORE["gcat:610:Janus"])
+        # Historical spelling alias 'Japetus' must be matched under Iapetus (e.g. Verne 1877, Clarke 2001)
+        self.assertIn("Japetus", by_id["gcat:608:Iapetus"].tokens)
+        # Work type classifier distinguishes novels, collections, short stories, and didactic dialogues
+        self.assertEqual(classify_work_type("2001: A Space Odyssey"), "novel")
+        self.assertEqual(classify_work_type("Tales of Ten Worlds"), "collection")
+        self.assertEqual(classify_work_type("The Rest of the Robots"), "collection")
+        self.assertEqual(classify_work_type("Itinerarium Exstaticum", "didactic_dialogue"), "didactic_dialogue")
 
         # Uranian Shakespearean moons must require Uranus, not mutual fairy names
         for uranian_id in ("gcat:701:Ariel", "gcat:703:Titania", "gcat:704:Oberon", "gcat:705:Miranda"):
@@ -537,6 +545,20 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         # Micromégas (1752, Ch. III): Saturn + year on Jupiter + pass Mars (no unnamed Phobos/Deimos!)
         mic_ids = {r["body_id"] for r in by_title_lower["micromégas"]["bodies"]}
         self.assertEqual(mic_ids, {"gcat:006:Saturn", "gcat:005:Jupiter", "gcat:004:Mars"})
+
+        # Work classifications & verified early landmarks (Kircher cleanly filterable as didactic_dialogue)
+        kircher = by_title_lower["itinerarium exstaticum"]
+        self.assertEqual(kircher["pub_year"], 1656)
+        self.assertEqual(kircher["work_type"], "didactic_dialogue")
+        self.assertEqual(by_title_lower["relation du monde de mercure"]["pub_year"], 1750)
+        self.assertEqual(by_title_lower["voyage à vénus"]["pub_year"], 1865)
+        self.assertEqual(by_title_lower["the universe wreckers"]["pub_year"], 1930)
+        self.assertIn("gcat:801:Triton", {r["body_id"] for r in by_title_lower["the universe wreckers"]["bodies"]})
+        self.assertEqual(by_title_lower["the caves of steel"]["pub_year"], 1953)
+        self.assertIn("gcat:702:Umbriel", {r["body_id"] for r in by_title_lower["the caves of steel"]["bodies"]})
+        self.assertEqual(by_title_lower["saturn rising"]["pub_year"], 1961)
+        self.assertEqual(by_title_lower["saturn rising"]["work_type"], "short_story")
+        self.assertIn("gcat:609:Phoebe", {r["body_id"] for r in by_title_lower["saturn rising"]["bodies"]})
 
         # Every body link must be canonical and satisfy the discovery-year floor
         post_2010 = 0
