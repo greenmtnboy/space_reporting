@@ -9,6 +9,10 @@ dist/
 
 playwright-report/
 test-results/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
 # model-validate CI scratch (data/ci/localize.py target, GCAT download cache)
 .model
 .gcat_cache
