@@ -354,6 +354,8 @@ STRICT_PARENT_CORE: dict[str, frozenset[str]] = {
 TARGET_BY_ID = {t.body_id: t for t in TARGETS}
 FIRST_EDITIONS_PATH = Path(__file__).resolve().parent / "literary_first_editions.json"
 SUPPLEMENTAL_BOOKS_PATH = Path(__file__).resolve().parent / "literary_supplemental_books.json"
+POST45_HT_SF_PATH = Path(__file__).resolve().parent / "literary_post45_hathitrust_sf.tsv"
+SF_BASELINE_PATH = Path(__file__).resolve().parent / "literary_sf_baseline.json"
 
 
 def load_first_editions() -> dict[str, dict[str, Any]]:
@@ -368,7 +370,7 @@ def load_first_editions() -> dict[str, dict[str, Any]]:
 
 
 def load_supplemental_books() -> list[dict[str, Any]]:
-    """Load checked-in Wikipedia / Wikidata / Open Library supplemental SF works."""
+    """Load checked-in Wikipedia / Wikidata / Post45 supplemental SF works."""
     if not SUPPLEMENTAL_BOOKS_PATH.is_file():
         return []
     try:
@@ -376,6 +378,45 @@ def load_supplemental_books() -> list[dict[str, Any]]:
         return data if isinstance(data, list) else []
     except Exception:
         return []
+
+
+def load_post45_hathitrust_sf() -> list[dict[str, Any]]:
+    """Load checked-in Post45 x Hathifiles verified Solar System SF volumes."""
+    if not POST45_HT_SF_PATH.is_file():
+        return []
+    rows: list[dict[str, Any]] = []
+    try:
+        with POST45_HT_SF_PATH.open("r", encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                htid = (r.get("htid") or "").strip()
+                title = (r.get("title") or "").strip()
+                author_sort = (r.get("author_sort") or "").strip()
+                yr_raw = (r.get("pub_year") or "").strip()
+                if not htid or not title:
+                    continue
+                rows.append(
+                    {
+                        "htid": htid,
+                        "work_id": (r.get("work_id") or "").strip() or None,
+                        "pub_year": int(yr_raw) if yr_raw.isdigit() else None,
+                        "author_sort": author_sort,
+                        "title": title,
+                    }
+                )
+    except Exception:
+        return []
+    return rows
+
+
+def load_sf_baseline() -> dict[str, Any]:
+    """Load checked-in Post45 x Open Library annual English SF publication denominator (1800-2025)."""
+    if not SF_BASELINE_PATH.is_file():
+        return {}
+    try:
+        data = json.loads(SF_BASELINE_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
 
 
 def _cache_dir() -> Path:
@@ -707,6 +748,25 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
             continue
         seen_htids.add(htid)
         seen_works.add(dk)
+        candidates.append((htid, author, title))
+
+    # Phase 1b: append Post45 x Hathifiles verified SF volumes (with exact ISFDB first_pub_year)
+    for p45 in load_post45_hathitrust_sf():
+        htid = p45["htid"]
+        author = p45["author_sort"]
+        title = p45["title"]
+        if htid in seen_htids:
+            continue
+        dk = _dedup_key(title, author)
+        if dk in seen_works:
+            continue
+        seen_htids.add(htid)
+        seen_works.add(dk)
+        if p45["pub_year"] is not None and htid not in first_editions:
+            first_editions[htid] = {
+                "first_pub_year": p45["pub_year"],
+                "source": "Post45 / ISFDB",
+            }
         candidates.append((htid, author, title))
 
     # Phase 2: narrow HathiTrust EF v2.5 parallel scan

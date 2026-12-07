@@ -80,6 +80,21 @@
     ]
   },
   {
+    "book_id": "p45ol:21116",
+    "title": "A Voyage to the Moon",
+    "author": "George Tucker",
+    "author_sort": "Tucker, George",
+    "pub_year": 1827,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q2658444",
     "title": "The Unparalleled Adventure of One Hans Pfaall",
     "author": "Edgar Allan Poe",
@@ -330,6 +345,21 @@
     ]
   },
   {
+    "book_id": "p45ol:993899",
+    "title": "A Visit to Mars",
+    "author": "Garrett V. Albertson",
+    "author_sort": "Albertson, Garrett V.",
+    "pub_year": 1900,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7744786",
     "title": "The Kite That Went to the Moon",
     "author": "Evelyn Sharp",
@@ -410,6 +440,21 @@
     ]
   },
   {
+    "book_id": "p45ol:173501",
+    "title": "Zarlah the Martian",
+    "author": "R. Norman Grisewood",
+    "author_sort": "Grisewood, R. Norman",
+    "pub_year": 1909,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q475589",
     "title": "A Princess of Mars",
     "author": "Edgar Rice Burroughs",
@@ -449,6 +494,21 @@
     "pub_year": 1918,
     "source": "Wikidata",
     "external_url": "https://en.wikipedia.org/wiki/The_Gods_of_Mars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:71",
+    "title": "Thuvia, Maid of Mars",
+    "author": "Edgar Rice Burroughs",
+    "author_sort": "Burroughs, Edgar Rice",
+    "pub_year": 1920,
+    "source": "Post45 / Open Library",
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
@@ -532,6 +592,21 @@
     "bodies": [
       {
         "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:69",
+    "title": "The Master Mind of Mars",
+    "author": "Edgar Rice Burroughs",
+    "author_sort": "Burroughs, Edgar Rice",
+    "pub_year": 1927,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
       }
@@ -638,6 +713,51 @@
     "bodies": [
       {
         "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:9551",
+    "title": "The Prince of Peril",
+    "author": "Otis Adelbert Kline",
+    "author_sort": "Kline, Otis Adelbert",
+    "pub_year": 1930,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:20687",
+    "title": "Brigands of the Moon",
+    "author": "Ray Cummings",
+    "author_sort": "Cummings, Ray",
+    "pub_year": 1931,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:20614",
+    "title": "The Mystery Men of Mars",
+    "author": "Carl H. Claudy",
+    "author_sort": "Claudy, Carl H.",
+    "pub_year": 1931,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
       }
@@ -809,6 +929,36 @@
     ]
   },
   {
+    "book_id": "p45ol:67",
+    "title": "Swords of Mars",
+    "author": "Edgar Rice Burroughs",
+    "author_sort": "Burroughs, Edgar Rice",
+    "pub_year": 1936,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1722819",
+    "title": "Zagribud",
+    "author": "John Russell Fearn",
+    "author_sort": "Fearn, John Russell",
+    "pub_year": 1937,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q5918231",
     "title": "How We Went to Mars",
     "author": "Arthur C. Clarke",
@@ -853,6 +1003,21 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:7919",
+    "title": "The Moon Colony",
+    "author": "William Dixon Bell",
+    "author_sort": "Bell, William Dixon",
+    "pub_year": 1938,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -933,6 +1098,21 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:66",
+    "title": "Synthetic Men of Mars",
+    "author": "Edgar Rice Burroughs",
+    "author_sort": "Burroughs, Edgar Rice",
+    "pub_year": 1940,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -1103,6 +1283,21 @@
         "body_id": "gcat:503:Ganymede",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:186000",
+    "title": "A Voyage to Venus",
+    "author": "Dominic Healy",
+    "author_sort": "Healy, Dominic",
+    "pub_year": 1943,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -1360,6 +1555,21 @@
     ]
   },
   {
+    "book_id": "p45ol:2476580",
+    "title": "Badger's Moon",
+    "author": "Elleston Trevor",
+    "author_sort": "Trevor, Elleston",
+    "pub_year": 1949,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q16385186",
     "title": "Breaking Strain",
     "author": "Arthur C. Clarke",
@@ -1488,6 +1698,21 @@
     ]
   },
   {
+    "book_id": "p45ol:10378",
+    "title": "Emperor of Mars",
+    "author": "John Russell Fearn",
+    "author_sort": "Fearn, John Russell",
+    "pub_year": 1950,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q85845879",
     "title": "Enchanted Village",
     "author": "A. E. van Vogt",
@@ -1520,6 +1745,36 @@
     ]
   },
   {
+    "book_id": "p45ol:10379",
+    "title": "Goddess of Mars",
+    "author": "John Russell Fearn",
+    "author_sort": "Fearn, John Russell",
+    "pub_year": 1950,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:7565",
+    "title": "Into Plutonian Depths",
+    "author": "Stanton A. Coblentz",
+    "author_sort": "Coblentz, Stanton A.",
+    "pub_year": 1950,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q6865659",
     "title": "Minions of the Moon",
     "author": "William Gray Beyer",
@@ -1530,6 +1785,21 @@
     "bodies": [
       {
         "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:10371",
+    "title": "Red Men of Mars",
+    "author": "John Russell Fearn",
+    "author_sort": "Fearn, John Russell",
+    "pub_year": 1950,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
       }
@@ -1616,6 +1886,36 @@
     ]
   },
   {
+    "book_id": "p45ol:925949",
+    "title": "Vampires of Venus",
+    "author": "Karl Mannheim",
+    "author_sort": "Mannheim, Karl",
+    "pub_year": 1950,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:10370",
+    "title": "Warrior of Mars",
+    "author": "John Russell Fearn",
+    "author_sort": "Fearn, John Russell",
+    "pub_year": 1950,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q3011003",
     "title": "Between Planets",
     "author": "Robert A. Heinlein",
@@ -1633,6 +1933,21 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:11358",
+    "title": "Deadline to Pluto",
+    "author": "John Russell Fearn",
+    "author_sort": "Fearn, John Russell",
+    "pub_year": 1951,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -1669,6 +1984,51 @@
     ]
   },
   {
+    "book_id": "p45ol:20498",
+    "title": "Lodestar: Rocket Ship to Mars",
+    "author": "Franklyn M. Branley",
+    "author_sort": "Branley, Franklyn M.",
+    "pub_year": 1951,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:25434",
+    "title": "Miss Pickerell Goes to Mars",
+    "author": "Ellen MacGregor",
+    "author_sort": "MacGregor, Ellen",
+    "pub_year": 1951,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:936789",
+    "title": "Moon Ahead",
+    "author": "Leslie Greener",
+    "author_sort": "Greener, Leslie",
+    "pub_year": 1951,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q759559",
     "title": "Prelude to Space",
     "author": "Arthur C. Clarke",
@@ -1697,6 +2057,21 @@
         "body_id": "gcat:002:Venus",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:11394",
+    "title": "The Avenging Martian",
+    "author": "John Russell Fearn",
+    "author_sort": "Fearn, John Russell",
+    "pub_year": 1951,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -1791,6 +2166,81 @@
     ]
   },
   {
+    "book_id": "p45ol:1497416",
+    "title": "Return to Mars",
+    "author": "Elton Westward",
+    "author_sort": "Westward, Elton",
+    "pub_year": 1952,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:11177",
+    "title": "Rocket Jockey",
+    "author": "Lester del Rey",
+    "author_sort": "Rey, Lester del",
+    "pub_year": 1952,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:19812",
+    "title": "Stand by for Mars!",
+    "author": "Carey Rockwell",
+    "author_sort": "Rockwell, Carey",
+    "pub_year": 1952,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:3978",
+    "title": "Takeoff",
+    "author": "C. M. Kornbluth",
+    "author_sort": "Kornbluth, C. M.",
+    "pub_year": 1952,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1133482",
+    "title": "The Last Martian",
+    "author": "John Russell Fearn",
+    "author_sort": "Fearn, John Russell",
+    "pub_year": 1952,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q2891075",
     "title": "The Martian Way",
     "author": "Isaac Asimov",
@@ -1828,6 +2278,21 @@
     ]
   },
   {
+    "book_id": "p45ol:11374",
+    "title": "Black-Wing of Mars",
+    "author": "John Russell Fearn",
+    "author_sort": "Fearn, John Russell",
+    "pub_year": 1953,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q837557",
     "title": "Expedition to Earth",
     "author": "Arthur C. Clarke",
@@ -1839,6 +2304,21 @@
       {
         "body_id": "gcat:401:Phobos",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:23477",
+    "title": "Hellflower",
+    "author": "George O. Smith",
+    "author_sort": "Smith, George O.",
+    "pub_year": 1953,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -1908,6 +2388,36 @@
     ]
   },
   {
+    "book_id": "p45ol:1633",
+    "title": "The Lights in the Sky Are Stars",
+    "author": "Fredric Brown",
+    "author_sort": "Brown, Fredric",
+    "pub_year": 1953,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:867914",
+    "title": "The Red Planet",
+    "author": "Herbert J. Campbell",
+    "author_sort": "Campbell, Herbert J.",
+    "pub_year": 1953,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q3391635",
     "title": "The Space Merchants",
     "author": "Frederik Pohl & Cyril M. Kornbluth",
@@ -1940,6 +2450,21 @@
     ]
   },
   {
+    "book_id": "p45ol:900611",
+    "title": "Vanguard to Neptune",
+    "author": "J. M. Walsh",
+    "author_sort": "Walsh, J. M.",
+    "pub_year": 1953,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q4127773",
     "title": "All Summer in a Day",
     "author": "Ray Bradbury",
@@ -1952,6 +2477,21 @@
         "body_id": "gcat:002:Venus",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2741",
+    "title": "Journey to Mars",
+    "author": "E. C. Tubb",
+    "author_sort": "Tubb, E. C.",
+    "pub_year": 1954,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -2004,6 +2544,51 @@
     ]
   },
   {
+    "book_id": "p45ol:19816",
+    "title": "The Revolt on Venus",
+    "author": "Carey Rockwell",
+    "author_sort": "Rockwell, Carey",
+    "pub_year": 1954,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:827403",
+    "title": "The Secret of Saturn's Rings",
+    "author": "Donald A. Wollheim",
+    "author_sort": "Wollheim, Donald A.",
+    "pub_year": 1954,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:712",
+    "title": "Trouble on Titan",
+    "author": "Alan E. Nourse",
+    "author_sort": "Nourse, Alan E.",
+    "pub_year": 1954,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q2275275",
     "title": "Martians, Go Home",
     "author": "Fredric Brown",
@@ -2016,6 +2601,21 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:9811",
+    "title": "Return to Mars",
+    "author": "Captain W. E. Johns",
+    "author_sort": "Johns, Captain W. E.",
+    "pub_year": 1955,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -2057,6 +2657,46 @@
     ]
   },
   {
+    "book_id": "p45ol:1490111",
+    "title": "Escape to Venus",
+    "author": "S. Makepeace Lott",
+    "author_sort": "Lott, S. Makepeace",
+    "pub_year": 1956,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:7916",
+    "title": "Interplanetary Hunter",
+    "author": "Arthur K. Barnes",
+    "author_sort": "Barnes, Arthur K.",
+    "pub_year": 1956,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:801:Triton",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q3839004",
     "title": "Lucky Starr and the Big Sun of Mercury",
     "author": "Isaac Asimov",
@@ -2067,6 +2707,21 @@
     "bodies": [
       {
         "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:826970",
+    "title": "Mission to the Moon",
+    "author": "Lester del Rey",
+    "author_sort": "Rey, Lester del",
+    "pub_year": 1956,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": true
       }
@@ -2105,6 +2760,21 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1028",
+    "title": "They Shall Have Stars",
+    "author": "James Blish",
+    "author_sort": "Blish, James",
+    "pub_year": 1956,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -2243,6 +2913,21 @@
     ]
   },
   {
+    "book_id": "p45ol:1715165",
+    "title": "Moon Ahead",
+    "author": "John Hutchinson & Leslie Greener",
+    "author_sort": "Hutchinson, John",
+    "pub_year": 1957,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7090388",
     "title": "Omnilingual",
     "author": "H. Beam Piper",
@@ -2254,6 +2939,21 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1561",
+    "title": "Rogue in Space",
+    "author": "Fredric Brown",
+    "author_sort": "Brown, Fredric",
+    "pub_year": 1957,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -2291,6 +2991,21 @@
     ]
   },
   {
+    "book_id": "p45ol:20582",
+    "title": "Vanguard to Venus",
+    "author": "Jeffery Lloyd Castle",
+    "author_sort": "Castle, Jeffery Lloyd",
+    "pub_year": 1957,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q2962693",
     "title": "Buy Jupiter",
     "author": "Isaac Asimov",
@@ -2314,6 +3029,21 @@
     "pub_year": 1958,
     "source": "Wikipedia / Wikidata",
     "external_url": "https://en.wikipedia.org/wiki/City_on_the_Moon",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:22166",
+    "title": "First on the Moon",
+    "author": "Jeff Sutton",
+    "author_sort": "Sutton, Jeff",
+    "pub_year": 1958,
+    "source": "Post45 / Open Library",
     "bodies": [
       {
         "body_id": "gcat:301:Luna",
@@ -2360,6 +3090,26 @@
     ]
   },
   {
+    "book_id": "p45ol:9569",
+    "title": "Lucky Starr and the Rings of Saturn",
+    "author": "Isaac Asimov",
+    "author_sort": "Asimov, Isaac",
+    "pub_year": 1958,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7699622",
     "title": "Tenderfoot in Space",
     "author": "Robert A. Heinlein",
@@ -2388,6 +3138,36 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:7055",
+    "title": "Tom Swift in the Race to the Moon",
+    "author": "Jim Lawrence",
+    "author_sort": "Lawrence, Jim",
+    "pub_year": 1958,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1053887",
+    "title": "Light of Mars",
+    "author": "Paul Charkin",
+    "author_sort": "Charkin, Paul",
+    "pub_year": 1959,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -2535,6 +3315,36 @@
     ]
   },
   {
+    "book_id": "p45ol:836241",
+    "title": "Lords of Atlantis",
+    "author": "Wallace West",
+    "author_sort": "West, Wallace",
+    "pub_year": 1960,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:21785",
+    "title": "Lost Race of Mars",
+    "author": "Robert Silverberg",
+    "author_sort": "Silverberg, Robert",
+    "pub_year": 1960,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q6907444",
     "title": "Moon Base One",
     "author": "Hugh Walters",
@@ -2563,6 +3373,21 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:452591",
+    "title": "The Haunted Stars",
+    "author": "Edmond Hamilton",
+    "author_sort": "Hamilton, Edmond",
+    "pub_year": 1960,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -2647,6 +3472,21 @@
     ]
   },
   {
+    "book_id": "p45ol:6914",
+    "title": "Rebels of the Red Planet",
+    "author": "Charles L. Fontenay",
+    "author_sort": "Fontenay, Charles L.",
+    "pub_year": 1961,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q11993796",
     "title": "Saturn Rising",
     "author": "Arthur C. Clarke",
@@ -2711,6 +3551,21 @@
     ]
   },
   {
+    "book_id": "p45ol:828225",
+    "title": "Wandl, the Invader",
+    "author": "Ray Cummings",
+    "author_sort": "Cummings, Ray",
+    "pub_year": 1961,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q5288226",
     "title": "Dog Star",
     "author": "Arthur C. Clarke",
@@ -2737,6 +3592,21 @@
     "bodies": [
       {
         "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:814277",
+    "title": "Mars Is My Destination",
+    "author": "Frank Belknap Long",
+    "author_sort": "Long, Frank Belknap",
+    "pub_year": 1962,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
       }
@@ -2780,6 +3650,21 @@
     ]
   },
   {
+    "book_id": "p45ol:7063",
+    "title": "Tom Swift and His Megascope Space Prober",
+    "author": "Jim Lawrence",
+    "author_sort": "Lawrence, Jim",
+    "pub_year": 1962,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q4396397",
     "title": "A Rose for Ecclesiastes",
     "author": "Roger Zelazny",
@@ -2791,6 +3676,21 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:25462",
+    "title": "Outpost of Jupiter",
+    "author": "Lester del Rey",
+    "author_sort": "Rey, Lester del",
+    "pub_year": 1963,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -2813,6 +3713,21 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:5341",
+    "title": "Shield",
+    "author": "Poul Anderson",
+    "author_sort": "Anderson, Poul",
+    "pub_year": 1963,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -2876,6 +3791,36 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:20221",
+    "title": "The Pilgrim Project",
+    "author": "Hank Searls",
+    "author_sort": "Searls, Hank",
+    "pub_year": 1964,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:11190",
+    "title": "The Radio Beasts",
+    "author": "Ralph Milne Farley",
+    "author_sort": "Farley, Ralph Milne",
+    "pub_year": 1964,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -3014,6 +3959,21 @@
     ]
   },
   {
+    "book_id": "p45ol:1344377",
+    "title": "Queen of Blood",
+    "author": "Charles Nuetzel",
+    "author_sort": "Nuetzel, Charles",
+    "pub_year": 1966,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q17460823",
     "title": "The Key",
     "author": "Isaac Asimov",
@@ -3074,6 +4034,21 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:32896",
+    "title": "Welcome to Mars",
+    "author": "James Blish",
+    "author_sort": "Blish, James",
+    "pub_year": 1967,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -3173,6 +4148,41 @@
     ]
   },
   {
+    "book_id": "p45ol:7575",
+    "title": "The Day the World Stopped",
+    "author": "Stanton A. Coblentz",
+    "author_sort": "Coblentz, Stanton A.",
+    "pub_year": 1968,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1100919",
+    "title": "The Furious Masters",
+    "author": "Margot Bennett",
+    "author_sort": "Bennett, Margot",
+    "pub_year": 1968,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q6725637",
     "title": "Macroscope",
     "author": "Piers Anthony",
@@ -3189,6 +4199,21 @@
     ]
   },
   {
+    "book_id": "p45ol:743541",
+    "title": "Moon Zero Two",
+    "author": "John Burke",
+    "author_sort": "Burke, John",
+    "pub_year": 1969,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q6984443",
     "title": "Nearly Neptune",
     "author": "Hugh Walters",
@@ -3199,6 +4224,21 @@
     "bodies": [
       {
         "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:988147",
+    "title": "Return from Luna",
+    "author": "Jr D. S. Halacy",
+    "author_sort": "D. S. Halacy, Jr.",
+    "pub_year": 1969,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": true
       }
@@ -3253,6 +4293,21 @@
     ]
   },
   {
+    "book_id": "p45ol:9457",
+    "title": "Journey Between Worlds",
+    "author": "Sylvia Louise Engdahl",
+    "author_sort": "Engdahl, Sylvia Louise",
+    "pub_year": 1970,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q127503827",
     "title": "Mój księżycowy pech",
     "author": "Jerzy Broszkiewicz",
@@ -3280,6 +4335,51 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1026879",
+    "title": "The Impossible World",
+    "author": "Otto Binder",
+    "author_sort": "Binder, Otto",
+    "pub_year": 1970,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:22649",
+    "title": "To Venus! To Venus!",
+    "author": "Donald A. Wollheim",
+    "author_sort": "Wollheim, Donald A.",
+    "pub_year": 1970,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:25721",
+    "title": "World's Fair, 1992",
+    "author": "Robert Silverberg",
+    "author_sort": "Silverberg, Robert",
+    "pub_year": 1970,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -3333,6 +4433,21 @@
     ]
   },
   {
+    "book_id": "p45ol:4585",
+    "title": "Get Off My World",
+    "author": "Otto Binder",
+    "author_sort": "Binder, Otto",
+    "pub_year": 1971,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q2061455",
     "title": "I Am the Doorway",
     "author": "Stephen King",
@@ -3375,6 +4490,41 @@
     ]
   },
   {
+    "book_id": "p45ol:1475368",
+    "title": "Project Jove",
+    "author": "John S. Glasby",
+    "author_sort": "Glasby, John S.",
+    "pub_year": 1971,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:4586",
+    "title": "Secret of the Red Spot",
+    "author": "Otto Binder",
+    "author_sort": "Binder, Otto",
+    "pub_year": 1971,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q27981216",
     "title": "The Falling Astronauts",
     "author": "Barry N. Malzberg",
@@ -3386,6 +4536,21 @@
       {
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:7661",
+    "title": "The Lathe of Heaven",
+    "author": "Ursula K. Le Guin",
+    "author_sort": "Guin, Ursula K. Le",
+    "pub_year": 1971,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -3455,6 +4620,21 @@
     ]
   },
   {
+    "book_id": "p45ol:3522",
+    "title": "The Moon Children",
+    "author": "Jack Williamson",
+    "author_sort": "Williamson, Jack",
+    "pub_year": 1972,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q131301506",
     "title": "Construction Shack",
     "author": "Clifford D. Simak",
@@ -3483,6 +4663,21 @@
         "body_id": "gcat:(1):Ceres",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:5187",
+    "title": "Passage to Pluto",
+    "author": "Hugh Walters",
+    "author_sort": "Walters, Hugh",
+    "pub_year": 1973,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -3556,6 +4751,21 @@
     ]
   },
   {
+    "book_id": "p45ol:3768",
+    "title": "Gremlins, Go Home!",
+    "author": "Gordon R. Dickson & Ben Bova",
+    "author_sort": "Dickson, Gordon R.",
+    "pub_year": 1974,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q110722878",
     "title": "On Venus, Have We Got a Rabbi!",
     "author": "William Tenn",
@@ -3620,6 +4830,21 @@
     ]
   },
   {
+    "book_id": "p45ol:2754",
+    "title": "Breakaway",
+    "author": "E. C. Tubb",
+    "author_sort": "Tubb, E. C.",
+    "pub_year": 1975,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q1686494",
     "title": "Imperial Earth",
     "author": "Arthur C. Clarke",
@@ -3637,6 +4862,21 @@
         "body_id": "gcat:606:Titan",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2476",
+    "title": "Jupiter Project",
+    "author": "Gregory Benford",
+    "author_sort": "Benford, Gregory",
+    "pub_year": 1975,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -3785,6 +5025,21 @@
     ]
   },
   {
+    "book_id": "p45ol:194097",
+    "title": "Maria Looney on the Red Planet",
+    "author": "Jr Jerome Beatty",
+    "author_sort": "Jerome Beatty, Jr.",
+    "pub_year": 1977,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q39059307",
     "title": "The City Outside the World",
     "author": "Lin Carter",
@@ -3880,6 +5135,21 @@
     ]
   },
   {
+    "book_id": "p45ol:1713",
+    "title": "The Gentle Giants of Ganymede",
+    "author": "James P. Hogan",
+    "author_sort": "Hogan, James P.",
+    "pub_year": 1978,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7745700",
     "title": "The Last Disaster",
     "author": "Hugh Walters",
@@ -3965,6 +5235,21 @@
     ]
   },
   {
+    "book_id": "p45ol:5872",
+    "title": "Operation Misfit",
+    "author": "E. Hoffmann Price",
+    "author_sort": "Price, E. Hoffmann",
+    "pub_year": 1980,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q3920897",
     "title": "Sabella or The Blood Stone",
     "author": "Tanith Lee",
@@ -3976,6 +5261,21 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:226661",
+    "title": "Skyrocket Steele",
+    "author": "Ron Goulart",
+    "author_sort": "Goulart, Ron",
+    "pub_year": 1980,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -3997,6 +5297,21 @@
     ]
   },
   {
+    "book_id": "p45ol:14889",
+    "title": "The Further Adventures of Halley's Comet",
+    "author": "John Calvin Batchelor",
+    "author_sort": "Batchelor, John Calvin",
+    "pub_year": 1980,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:1P/:Halley",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7756317",
     "title": "The Patchwork Girl",
     "author": "Larry Niven",
@@ -4008,6 +5323,21 @@
       {
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:707",
+    "title": "The Deceivers",
+    "author": "Alfred Bester",
+    "author_sort": "Bester, Alfred",
+    "pub_year": 1981,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:801:Triton",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -4056,6 +5386,21 @@
       {
         "body_id": "gcat:005:Jupiter",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1889265",
+    "title": "An Alien Music",
+    "author": "Annabel Johnson & Edgar Johnson",
+    "author_sort": "Johnson, Annabel",
+    "pub_year": 1982,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -4114,6 +5459,21 @@
     ]
   },
   {
+    "book_id": "p45ol:6319",
+    "title": "Blood on the Moon",
+    "author": "Barney Cohen",
+    "author_sort": "Cohen, Barney",
+    "pub_year": 1984,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q39074235",
     "title": "Down to a Sunless Sea",
     "author": "Lin Carter",
@@ -4142,6 +5502,21 @@
         "body_id": "gcat:006:Saturn",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1327895",
+    "title": "The Greening of Mars",
+    "author": "James Lovelock & Michael Allaby",
+    "author_sort": "Lovelock, James",
+    "pub_year": 1984,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -4226,6 +5601,21 @@
     ]
   },
   {
+    "book_id": "p45ol:5459",
+    "title": "Martian Spring",
+    "author": "Michael Lindsay Williams",
+    "author_sort": "Williams, Michael Lindsay",
+    "pub_year": 1986,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q6908016",
     "title": "Moonwind",
     "author": "Louise Lawrence",
@@ -4238,6 +5628,36 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1504",
+    "title": "The Moon Goddess and the Son",
+    "author": "Donald Kingsbury",
+    "author_sort": "Kingsbury, Donald",
+    "pub_year": 1986,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:923",
+    "title": "Venus of Dreams",
+    "author": "Pamela Sargent",
+    "author_sort": "Sargent, Pamela",
+    "pub_year": 1986,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -4258,6 +5678,51 @@
     ]
   },
   {
+    "book_id": "p45ol:15599",
+    "title": "Breaking Strain",
+    "author": "Paul Preuss",
+    "author_sort": "Preuss, Paul",
+    "pub_year": 1987,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:9482",
+    "title": "Charon's Ark",
+    "author": "Rick Gauger",
+    "author_sort": "Gauger, Rick",
+    "pub_year": 1987,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:901:Charon",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:18749",
+    "title": "Kill Ratio",
+    "author": "David Drake & Janet Morris",
+    "author_sort": "Drake, David",
+    "pub_year": 1987,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q2026669",
     "title": "Peace on Earth",
     "author": "Stanisław Lem",
@@ -4269,6 +5734,66 @@
       {
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1255",
+    "title": "Philip K. Dick Is Dead, Alas",
+    "author": "Michael Bishop",
+    "author_sort": "Bishop, Michael",
+    "pub_year": 1987,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1910",
+    "title": "The Forge of God",
+    "author": "Greg Bear",
+    "author_sort": "Bear, Greg",
+    "pub_year": 1987,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:13857",
+    "title": "Caves of Mars",
+    "author": "Robert S. Wolff",
+    "author_sort": "Wolff, Robert S.",
+    "pub_year": 1988,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:18683",
+    "title": "Central Heat",
+    "author": "David Dvorkin",
+    "author_sort": "Dvorkin, David",
+    "pub_year": 1988,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -4306,6 +5831,36 @@
     ]
   },
   {
+    "book_id": "p45ol:922",
+    "title": "Venus of Shadows",
+    "author": "Pamela Sargent",
+    "author_sort": "Sargent, Pamela",
+    "pub_year": 1988,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:12756",
+    "title": "Total Recall",
+    "author": "Piers Anthony",
+    "author_sort": "Anthony, Piers",
+    "pub_year": 1989,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q4660814",
     "title": "A World of Difference",
     "author": "Harry Turtledove",
@@ -4322,6 +5877,36 @@
     ]
   },
   {
+    "book_id": "p45ol:8126",
+    "title": "Cortez on Jupiter",
+    "author": "Ernest Hogan",
+    "author_sort": "Hogan, Ernest",
+    "pub_year": 1990,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:7510",
+    "title": "Crescent in the Sky",
+    "author": "Donald Moffitt",
+    "author_sort": "Moffitt, Donald",
+    "pub_year": 1990,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q28419532",
     "title": "One Small Step",
     "author": "Reginald Hill",
@@ -4333,6 +5918,21 @@
       {
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:18746",
+    "title": "Surface Action",
+    "author": "David Drake",
+    "author_sort": "Drake, David",
+    "pub_year": 1990,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -4370,6 +5970,36 @@
     ]
   },
   {
+    "book_id": "p45gb:702",
+    "title": "Lunar Descent",
+    "author": "Allen Steele",
+    "author_sort": "Steele, Allen",
+    "pub_year": 1991,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:6775",
+    "title": "Martian Rainbow",
+    "author": "Robert L. Forward",
+    "author_sort": "Forward, Robert L.",
+    "pub_year": 1991,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q6943932",
     "title": "Mutineers' Moon",
     "author": "David Weber",
@@ -4397,6 +6027,81 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:14481",
+    "title": "Red Genesis",
+    "author": "S. C. Sykes",
+    "author_sort": "Sykes, S. C.",
+    "pub_year": 1991,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:4723",
+    "title": "Slow Freight",
+    "author": "F. M. Busby",
+    "author_sort": "Busby, F. M.",
+    "pub_year": 1991,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:14520",
+    "title": "The Martian Viking",
+    "author": "Tim Sullivan",
+    "author_sort": "Sullivan, Tim",
+    "pub_year": 1991,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:3529",
+    "title": "Beachhead",
+    "author": "Jack Williamson",
+    "author_sort": "Williamson, Jack",
+    "pub_year": 1992,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2243",
+    "title": "China Mountain Zhang",
+    "author": "Maureen F. McHugh",
+    "author_sort": "McHugh, Maureen F.",
+    "pub_year": 1992,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -4484,6 +6189,21 @@
     ]
   },
   {
+    "book_id": "p45ol:1518",
+    "title": "Mining the Oort",
+    "author": "Frederik Pohl",
+    "author_sort": "Pohl, Frederik",
+    "pub_year": 1992,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q4808643",
     "title": "Assemblers of Infinity",
     "author": "Kevin J. Anderson & Doug Beason",
@@ -4537,6 +6257,21 @@
     ]
   },
   {
+    "book_id": "p45ol:13281",
+    "title": "Doomfire on Venus",
+    "author": "Ken Catran",
+    "author_sort": "Catran, Ken",
+    "pub_year": 1993,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q119691760",
     "title": "Growing Up Weightless",
     "author": "John M. Ford",
@@ -4585,6 +6320,41 @@
     ]
   },
   {
+    "book_id": "p45ol:14888",
+    "title": "Peter Nevsky and the True Story of the Russian Moon Landing",
+    "author": "John Calvin Batchelor",
+    "author_sort": "Batchelor, John Calvin",
+    "pub_year": 1993,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1332",
+    "title": "Red Dust",
+    "author": "Paul J. McAuley",
+    "author_sort": "McAuley, Paul J.",
+    "pub_year": 1993,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q3140584",
     "title": "The Hammer of God",
     "author": "Arthur C. Clarke",
@@ -4596,6 +6366,116 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:9766",
+    "title": "We Open on Venus",
+    "author": "Christopher Stasheff",
+    "author_sort": "Stasheff, Christopher",
+    "pub_year": 1993,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:13279",
+    "title": "Shadow of Phobos",
+    "author": "Ken Catran",
+    "author_sort": "Catran, Ken",
+    "pub_year": 1994,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:917",
+    "title": "The Voices of Heaven",
+    "author": "Frederik Pohl",
+    "author_sort": "Pohl, Frederik",
+    "pub_year": 1994,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:10744",
+    "title": "Venusian Lullaby",
+    "author": "Paul Leonard",
+    "author_sort": "Leonard, Paul",
+    "pub_year": 1994,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:392",
+    "title": "Harvest the Fire",
+    "author": "Poul Anderson",
+    "author_sort": "Anderson, Poul",
+    "pub_year": 1995,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:7443",
+    "title": "Red Planet Rising",
+    "author": "Andrew M. Seddon",
+    "author_sort": "Seddon, Andrew M.",
+    "pub_year": 1995,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:14677",
+    "title": "Red Planet Run",
+    "author": "Dana Stabenow",
+    "author_sort": "Stabenow, Dana",
+    "pub_year": 1995,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -4679,6 +6559,36 @@
     ]
   },
   {
+    "book_id": "p45ol:3094",
+    "title": "Encounter with Tiber",
+    "author": "John Barnes & Buzz Aldrin",
+    "author_sort": "Barnes, John",
+    "pub_year": 1996,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:10349",
+    "title": "Mars Attacks!",
+    "author": "Jonathan Gems",
+    "author_sort": "Gems, Jonathan",
+    "pub_year": 1996,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q124022063",
     "title": "The Tranquillity Alternative",
     "author": "Allen Steele",
@@ -4722,6 +6632,21 @@
       {
         "body_id": "gcat:005:Jupiter",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:10327",
+    "title": "Mars Underground",
+    "author": "William K. Hartmann",
+    "author_sort": "Hartmann, William K.",
+    "pub_year": 1997,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -4812,6 +6737,21 @@
     ]
   },
   {
+    "book_id": "p45ol:33226",
+    "title": "Project Avalon",
+    "author": "B. Alexander Howerton",
+    "author_sort": "Howerton, B. Alexander",
+    "pub_year": 1998,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q535795",
     "title": "Roverandom",
     "author": "J. R. R. Tolkien",
@@ -4876,6 +6816,26 @@
     ]
   },
   {
+    "book_id": "p45ol:20327",
+    "title": "Cradle of Saturn",
+    "author": "James P. Hogan",
+    "author_sort": "Hogan, James P.",
+    "pub_year": 1999,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7284672",
     "title": "Rainbow Mars",
     "author": "Larry Niven",
@@ -4924,6 +6884,56 @@
     ]
   },
   {
+    "book_id": "p45ol:20057",
+    "title": "The Martian Race",
+    "author": "Gregory Benford",
+    "author_sort": "Benford, Gregory",
+    "pub_year": 1999,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:20997",
+    "title": "Abandon in Place",
+    "author": "Jerry Oltion",
+    "author_sort": "Oltion, Jerry",
+    "pub_year": 2000,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:20975",
+    "title": "Ceres Storm",
+    "author": "David Herter",
+    "author_sort": "Herter, David",
+    "pub_year": 2000,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q6314575",
     "title": "Jupiter",
     "author": "Ben Bova",
@@ -4952,6 +6962,36 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:828778",
+    "title": "Red Moon",
+    "author": "David S. Michaels",
+    "author_sort": "Michaels, David S.",
+    "pub_year": 2000,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:783761",
+    "title": "Red Planet",
+    "author": "Peter Telep",
+    "author_sort": "Telep, Peter",
+    "pub_year": 2000,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -4988,6 +7028,81 @@
     ]
   },
   {
+    "book_id": "p45ol:22851",
+    "title": "A Step Beyond",
+    "author": "C. K. Anderson",
+    "author_sort": "Anderson, C. K.",
+    "pub_year": 2001,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:20972",
+    "title": "Bouncing Off the Moon",
+    "author": "David Gerrold",
+    "author_sort": "Gerrold, David",
+    "pub_year": 2001,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:21006",
+    "title": "Child of Venus",
+    "author": "Pamela Sargent",
+    "author_sort": "Sargent, Pamela",
+    "pub_year": 2001,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:21580",
+    "title": "J",
+    "author": "William Sanders",
+    "author_sort": "Sanders, William",
+    "pub_year": 2001,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:22712",
+    "title": "Martian Knightlife",
+    "author": "James P. Hogan",
+    "author_sort": "Hogan, James P.",
+    "pub_year": 2001,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7115937",
     "title": "Oxygen",
     "author": "Randall Scott Ingermanson",
@@ -4999,6 +7114,21 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:21014",
+    "title": "Terraforming Earth",
+    "author": "Jack Williamson",
+    "author_sort": "Williamson, Jack",
+    "pub_year": 2001,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -5052,6 +7182,21 @@
     ]
   },
   {
+    "book_id": "p45ol:23399",
+    "title": "Probability Space",
+    "author": "Nancy Kress",
+    "author_sort": "Kress, Nancy",
+    "pub_year": 2002,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q3202275",
     "title": "Redemption Ark",
     "author": "Alastair Reynolds",
@@ -5068,6 +7213,21 @@
     ]
   },
   {
+    "book_id": "p45ol:1385039",
+    "title": "Shooting Stars",
+    "author": "Christopher Watson",
+    "author_sort": "Watson, Christopher",
+    "pub_year": 2002,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7542032",
     "title": "Slow Life",
     "author": "Michael Swanwick",
@@ -5079,6 +7239,36 @@
       {
         "body_id": "gcat:606:Titan",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:23444",
+    "title": "The Forge of Mars",
+    "author": "Bruce Balfour",
+    "author_sort": "Balfour, Bruce",
+    "pub_year": 2002,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:33273",
+    "title": "The Golden Age",
+    "author": "John C. Wright",
+    "author_sort": "Wright, John C.",
+    "pub_year": 2002,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -5111,6 +7301,21 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1012643",
+    "title": "Aurora: A Child of Two Worlds",
+    "author": "David A. Hardy",
+    "author_sort": "Hardy, David A.",
+    "pub_year": 2003,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -5164,6 +7369,71 @@
     ]
   },
   {
+    "book_id": "p45ol:23913",
+    "title": "In the Hall of the Martian King",
+    "author": "John Barnes",
+    "author_sort": "Barnes, John",
+    "pub_year": 2003,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:23630",
+    "title": "Jovian",
+    "author": "Donald Moffitt",
+    "author_sort": "Moffitt, Donald",
+    "pub_year": 2003,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:912747",
+    "title": "Nobody Gets the Girl",
+    "author": "James Maxey",
+    "author_sort": "Maxey, James",
+    "pub_year": 2003,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:24539",
+    "title": "Phobos",
+    "author": "Ty Drago",
+    "author_sort": "Drago, Ty",
+    "pub_year": 2003,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7305169",
     "title": "Red Thunder",
     "author": "John Varley",
@@ -5176,6 +7446,26 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:23640",
+    "title": "Saturn",
+    "author": "Ben Bova",
+    "author_sort": "Bova, Ben",
+    "pub_year": 2003,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -5196,6 +7486,76 @@
     ]
   },
   {
+    "book_id": "p45ol:156926",
+    "title": "The Orion Protocol",
+    "author": "Gary Tigerman",
+    "author_sort": "Tigerman, Gary",
+    "pub_year": 2003,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:152800",
+    "title": "Flash",
+    "author": "Jr L. E. Modesitt",
+    "author_sort": "L. E. Modesitt, Jr.",
+    "pub_year": 2004,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:967528",
+    "title": "Haydn of Mars",
+    "author": "Al Sarrantonio",
+    "author_sort": "Sarrantonio, Al",
+    "pub_year": 2004,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:156669",
+    "title": "Orphanage",
+    "author": "Robert Buettner",
+    "author_sort": "Buettner, Robert",
+    "pub_year": 2004,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q16203024",
     "title": "The Indestructible Man",
     "author": "Simon Messingham",
@@ -5208,6 +7568,21 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:172882",
+    "title": "Glory Be to Mars",
+    "author": "Thomas W. Cronin",
+    "author_sort": "Cronin, Thomas W.",
+    "pub_year": 2005,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -5260,6 +7635,96 @@
     ]
   },
   {
+    "book_id": "p45ol:967527",
+    "title": "Sebastian of Mars",
+    "author": "Al Sarrantonio",
+    "author_sort": "Sarrantonio, Al",
+    "pub_year": 2005,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:158099",
+    "title": "Spin",
+    "author": "Robert Charles Wilson",
+    "author_sort": "Wilson, Robert Charles",
+    "pub_year": 2005,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:879290",
+    "title": "The Martian War",
+    "author": "Kevin J. Anderson",
+    "author_sort": "Anderson, Kevin J.",
+    "pub_year": 2005,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:157280",
+    "title": "The Sunborn",
+    "author": "Gregory Benford",
+    "author_sort": "Benford, Gregory",
+    "pub_year": 2005,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:174084",
+    "title": "UniTazia: Passage of Homo Universalis",
+    "author": "Alex Farkas",
+    "author_sort": "Farkas, Alex",
+    "pub_year": 2005,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:402:Deimos",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:901:Charon",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q8031798",
     "title": "Wonder of the Worlds",
     "author": "Sesh Heri",
@@ -5304,6 +7769,21 @@
         "body_id": "gcat:008:Neptune",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:904843",
+    "title": "Dead Man on the Moon",
+    "author": "Steven Piziks",
+    "author_sort": "Piziks, Steven",
+    "pub_year": 2006,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -5407,6 +7887,51 @@
     ]
   },
   {
+    "book_id": "p45ol:330611",
+    "title": "Proteus Rising",
+    "author": "Peter Dingus",
+    "author_sort": "Dingus, Peter",
+    "pub_year": 2006,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:181356",
+    "title": "Queen of Mars",
+    "author": "Al Sarrantonio",
+    "author_sort": "Sarrantonio, Al",
+    "pub_year": 2006,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:180997",
+    "title": "Red Lightning",
+    "author": "John Varley",
+    "author_sort": "Varley, John",
+    "pub_year": 2006,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7315938",
     "title": "Resplendent",
     "author": "Stephen Baxter",
@@ -5456,6 +7981,26 @@
         "body_id": "gcat:002:Venus",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:180490",
+    "title": "Titan",
+    "author": "Ben Bova",
+    "author_sort": "Bova, Ben",
+    "pub_year": 2006,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -5572,6 +8117,51 @@
     ]
   },
   {
+    "book_id": "p45gb:1290098",
+    "title": "New Botany on Mars",
+    "author": "C. E. B. Beliveau",
+    "author_sort": "Beliveau, C. E. B.",
+    "pub_year": 2007,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:659589",
+    "title": "One Day on Mars",
+    "author": "Travis S. Taylor",
+    "author_sort": "Taylor, Travis S.",
+    "pub_year": 2007,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:373331",
+    "title": "Revelation",
+    "author": "Drew Karpyshyn",
+    "author_sort": "Karpyshyn, Drew",
+    "pub_year": 2007,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7601544",
     "title": "Starcross",
     "author": "Philip Reeve",
@@ -5583,6 +8173,56 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:544133",
+    "title": "The Blue-Haired Bombshell",
+    "author": "John Zakour",
+    "author_sort": "Zakour, John",
+    "pub_year": 2007,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:877051",
+    "title": "The Heart of Mars",
+    "author": "Chuck Rosenthal",
+    "author_sort": "Rosenthal, Chuck",
+    "pub_year": 2007,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:223591",
+    "title": "The Margarets",
+    "author": "Sheri S. Tepper",
+    "author_sort": "Tepper, Sheri S.",
+    "pub_year": 2007,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -5699,6 +8339,26 @@
     ]
   },
   {
+    "book_id": "p45ol:714973",
+    "title": "Rolling Thunder",
+    "author": "John Varley",
+    "author_sort": "Varley, John",
+    "pub_year": 2008,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7426767",
     "title": "Saturn's Children",
     "author": "Charles Stross",
@@ -5753,6 +8413,21 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:828942",
+    "title": "The Martian General's Daughter",
+    "author": "Theodore Judson",
+    "author_sort": "Judson, Theodore",
+    "pub_year": 2008,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -5834,6 +8509,21 @@
     ]
   },
   {
+    "book_id": "p45ol:1003246",
+    "title": "Galileo's Dream",
+    "author": "Kim Stanley Robinson",
+    "author_sort": "Robinson, Kim Stanley",
+    "pub_year": 2009,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q5522495",
     "title": "Gardens of the Sun",
     "author": "Paul J. McAuley",
@@ -5886,6 +8576,21 @@
     ]
   },
   {
+    "book_id": "p45ol:926037",
+    "title": "Steal Across the Sky",
+    "author": "Nancy Kress",
+    "author_sort": "Kress, Nancy",
+    "pub_year": 2009,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q85807923",
     "title": "The Moment",
     "author": "Lawrence M. Schoen",
@@ -5914,6 +8619,31 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1322316",
+    "title": "Ceres",
+    "author": "L. Neil Smith",
+    "author_sort": "Smith, L. Neil",
+    "pub_year": 2010,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:(2):Pallas",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -5950,6 +8680,21 @@
     ]
   },
   {
+    "book_id": "p45ol:1070626",
+    "title": "Impact",
+    "author": "Douglas Preston",
+    "author_sort": "Preston, Douglas",
+    "pub_year": 2010,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q42378123",
     "title": "Machineries of Empire",
     "author": "Yoon Ha Lee",
@@ -5961,6 +8706,56 @@
       {
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1153592",
+    "title": "Peace Lord of the Red Planet",
+    "author": "Steven H. Wilson",
+    "author_sort": "Wilson, Steven H.",
+    "pub_year": 2010,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1166181",
+    "title": "Red Moon",
+    "author": "Chris Berman",
+    "author_sort": "Berman, Chris",
+    "pub_year": 2010,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1153159",
+    "title": "The Bialien Trilogy: Rise of the Bialiensapien: Human Evolved",
+    "author": "Vlane Carter",
+    "author_sort": "Carter, Vlane",
+    "pub_year": 2010,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -5982,6 +8777,36 @@
     ]
   },
   {
+    "book_id": "p45gb:1145145",
+    "title": "The Egesta Crisis",
+    "author": "Kenneth Tam",
+    "author_sort": "Tam, Kenneth",
+    "pub_year": 2010,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1131915",
+    "title": "The Four Fingers of Death",
+    "author": "Rick Moody",
+    "author_sort": "Moody, Rick",
+    "pub_year": 2010,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7736686",
     "title": "The Glamour Chase",
     "author": "Gary Russell",
@@ -5993,6 +8818,21 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1143707",
+    "title": "The Japanese Devil Fish Girl and Other Unnatural Attractions",
+    "author": "Robert Rankin",
+    "author_sort": "Rankin, Robert",
+    "pub_year": 2010,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -6014,6 +8854,36 @@
     ]
   },
   {
+    "book_id": "p45ol:1197773",
+    "title": "Transcendence",
+    "author": "Christopher McKitterick",
+    "author_sort": "McKitterick, Christopher",
+    "pub_year": 2010,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:801:Triton",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1129420",
+    "title": "Venus Rain",
+    "author": "Kirt Hickman",
+    "author_sort": "Hickman, Kirt",
+    "pub_year": 2010,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q5546674",
     "title": "George and the Big Bang",
     "author": "Stephen Hawking & Lucy Hawking",
@@ -6025,6 +8895,56 @@
       {
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1221605",
+    "title": "Jahaz Chronicles II",
+    "author": "James Templer",
+    "author_sort": "Templer, James",
+    "pub_year": 2011,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1618957",
+    "title": "Jupiter IV",
+    "author": "Doug Turnbull",
+    "author_sort": "Turnbull, Doug",
+    "pub_year": 2011,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1297391",
+    "title": "Legacy",
+    "author": "David L. Golemon",
+    "author_sort": "Golemon, David L.",
+    "pub_year": 2011,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -6071,6 +8991,21 @@
     ]
   },
   {
+    "book_id": "p45gb:1343716",
+    "title": "Mars Armor Forged",
+    "author": "Ben Parris",
+    "author_sort": "Parris, Ben",
+    "pub_year": 2011,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q104899999",
     "title": "Martian Heart",
     "author": "John Barnes",
@@ -6078,6 +9013,41 @@
     "pub_year": 2011,
     "source": "Wikidata",
     "external_url": "https://www.wikidata.org/wiki/Q104899999",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1494067",
+    "title": "The Articles of Empire",
+    "author": "Kenneth Tam",
+    "author_sort": "Tam, Kenneth",
+    "pub_year": 2011,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1774463",
+    "title": "The Blood Red Sands of Mars",
+    "author": "Greg Fowlkes",
+    "author_sort": "Fowlkes, Greg",
+    "pub_year": 2011,
+    "source": "Post45 / Google Books",
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
@@ -6169,6 +9139,56 @@
     ]
   },
   {
+    "book_id": "p45gb:1220182",
+    "title": "The Martian Ambassador",
+    "author": "Alan K. Baker",
+    "author_sort": "Baker, Alan K.",
+    "pub_year": 2011,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1243701",
+    "title": "The Moon Maze Game",
+    "author": "Larry Niven & Steven Barnes",
+    "author_sort": "Niven, Larry",
+    "pub_year": 2011,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1772433",
+    "title": "The Queen's Martian Rifles",
+    "author": "M. E. Brines",
+    "author_sort": "Brines, M. E.",
+    "pub_year": 2011,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7764234",
     "title": "The Silent Stars Go By",
     "author": "Dan Abnett",
@@ -6211,6 +9231,21 @@
       {
         "body_id": "gcat:606:Titan",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1774470",
+    "title": "A Death at Station Alpha",
+    "author": "Greg Fowlkes",
+    "author_sort": "Fowlkes, Greg",
+    "pub_year": 2012,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -6273,6 +9308,21 @@
     ]
   },
   {
+    "book_id": "p45ol:1323152",
+    "title": "Champion of Mars",
+    "author": "Guy Haley",
+    "author_sort": "Haley, Guy",
+    "pub_year": 2012,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q5120404",
     "title": "Cinder",
     "author": "Marissa Meyer",
@@ -6289,6 +9339,71 @@
     ]
   },
   {
+    "book_id": "p45ol:1607170",
+    "title": "Finches of Mars",
+    "author": "Brian W. Aldiss",
+    "author_sort": "Aldiss, Brian W.",
+    "pub_year": 2012,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1450086",
+    "title": "Shine Shine Shine",
+    "author": "Lydia Netzer",
+    "author_sort": "Netzer, Lydia",
+    "pub_year": 2012,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1453087",
+    "title": "The Proof",
+    "author": "Austin Boyd",
+    "author_sort": "Boyd, Austin",
+    "pub_year": 2012,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1541625",
+    "title": "The Saturn Moon",
+    "author": "Michelle Murrain",
+    "author_sort": "Murrain, Michelle",
+    "pub_year": 2012,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q7774389",
     "title": "The Wheel of Ice",
     "author": "Stephen Baxter",
@@ -6300,6 +9415,21 @@
       {
         "body_id": "gcat:006:Saturn",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1498859",
+    "title": "Time's Arrow",
+    "author": "Jonathan Green",
+    "author_sort": "Green, Jonathan",
+    "pub_year": 2012,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -6331,6 +9461,66 @@
     ]
   },
   {
+    "book_id": "p45gb:1582259",
+    "title": "Clandestine Classics: A Princess of Mars",
+    "author": "Edgar Rice Burroughs & Bebe Balocca",
+    "author_sort": "Burroughs, Edgar Rice",
+    "pub_year": 2013,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1616087",
+    "title": "Jupiter War",
+    "author": "Neal Asher",
+    "author_sort": "Asher, Neal",
+    "pub_year": 2013,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1728006",
+    "title": "Jupiter, Deadly",
+    "author": "Mary E. Lowd",
+    "author_sort": "Lowd, Mary E.",
+    "pub_year": 2013,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1613209",
+    "title": "Lords of Mars",
+    "author": "Graham McNeill",
+    "author_sort": "McNeill, Graham",
+    "pub_year": 2013,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "ol:OL17825115W",
     "title": "Mars, Inc",
     "author": "Ben Bova",
@@ -6343,6 +9533,36 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1596198",
+    "title": "Martian Sands",
+    "author": "Lavie Tidhar",
+    "author_sort": "Tidhar, Lavie",
+    "pub_year": 2013,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1615616",
+    "title": "Mercury Awaits",
+    "author": "Robert Gibson",
+    "author_sort": "Gibson, Robert",
+    "pub_year": 2013,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -6390,6 +9610,66 @@
       {
         "body_id": "gcat:002:Venus",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1704271",
+    "title": "Orphans",
+    "author": "Ben Tanzer",
+    "author_sort": "Tanzer, Ben",
+    "pub_year": 2013,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1552228",
+    "title": "Red Planet Blues",
+    "author": "Robert J. Sawyer",
+    "author_sort": "Sawyer, Robert J.",
+    "pub_year": 2013,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1578867",
+    "title": "The Daedalus Incident",
+    "author": "Michael J. Martinez",
+    "author_sort": "Martinez, Michael J.",
+    "pub_year": 2013,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1611659",
+    "title": "The Omega Project",
+    "author": "Steve Alten",
+    "author_sort": "Alten, Steve",
+    "pub_year": 2013,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -6464,6 +9744,56 @@
     ]
   },
   {
+    "book_id": "p45ol:1710712",
+    "title": "Running Toward Home",
+    "author": "MB Panichi",
+    "author_sort": "Panichi, MB",
+    "pub_year": 2014,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1711701",
+    "title": "Steadfast",
+    "author": "Jack Campbell",
+    "author_sort": "Campbell, Jack",
+    "pub_year": 2014,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1710695",
+    "title": "The Enceladus Crisis",
+    "author": "Michael J. Martinez",
+    "author_sort": "Martinez, Michael J.",
+    "pub_year": 2014,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:602:Enceladus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q18636337",
     "title": "The Great Abraham Lincoln Pocket Watch Conspiracy",
     "author": "Jacopo della Quercia",
@@ -6475,6 +9805,21 @@
       {
         "body_id": "gcat:1P/:Halley",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1733053",
+    "title": "The Kraken Project",
+    "author": "Douglas Preston",
+    "author_sort": "Preston, Douglas",
+    "pub_year": 2014,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -6523,6 +9868,21 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1891265",
+    "title": "A Borrowed Man",
+    "author": "Gene Wolfe",
+    "author_sort": "Wolfe, Gene",
+    "pub_year": 2015,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -6591,6 +9951,76 @@
     ]
   },
   {
+    "book_id": "p45gb:2036046",
+    "title": "Hand of Mars",
+    "author": "Glynn Stewart",
+    "author_sort": "Stewart, Glynn",
+    "pub_year": 2015,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1898592",
+    "title": "Killing Titan",
+    "author": "Greg Bear",
+    "author_sort": "Bear, Greg",
+    "pub_year": 2015,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2037767",
+    "title": "Life on Mars",
+    "author": "Michael J. Dawson",
+    "author_sort": "Dawson, Michael J.",
+    "pub_year": 2015,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:1842068",
+    "title": "Lost on Mars",
+    "author": "Paul Magrs",
+    "author_sort": "Magrs, Paul",
+    "pub_year": 2015,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q21065522",
     "title": "Luna: New Moon",
     "author": "Ian McDonald",
@@ -6628,6 +10058,56 @@
     ]
   },
   {
+    "book_id": "p45gb:3345017",
+    "title": "Orson Welles of Mars",
+    "author": "Mac Boyle",
+    "author_sort": "Boyle, Mac",
+    "pub_year": 2015,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2208895",
+    "title": "Phobos",
+    "author": "Victor Dixen",
+    "author_sort": "Dixen, Victor",
+    "pub_year": 2015,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1898423",
+    "title": "Radiance",
+    "author": "Catherynne M. Valente",
+    "author_sort": "Valente, Catherynne M.",
+    "pub_year": 2015,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q19902777",
     "title": "Seveneves",
     "author": "Neal Stephenson",
@@ -6640,6 +10120,21 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2867936",
+    "title": "Smartass of Mars",
+    "author": "Jim Gavin",
+    "author_sort": "Gavin, Jim",
+    "pub_year": 2015,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -6660,6 +10155,91 @@
     ]
   },
   {
+    "book_id": "p45gb:2634948",
+    "title": "The Martian Dawn",
+    "author": "Robert James",
+    "author_sort": "James, Robert",
+    "pub_year": 2015,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2146222",
+    "title": "The Mercury Rebellion",
+    "author": "Felix R. Savage",
+    "author_sort": "Savage, Felix R.",
+    "pub_year": 2015,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1840041",
+    "title": "The Venusian Gambit",
+    "author": "Michael J. Martinez",
+    "author_sort": "Martinez, Michael J.",
+    "pub_year": 2015,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:602:Enceladus",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1830128",
+    "title": "Trail of Evil",
+    "author": "Travis S. Taylor",
+    "author_sort": "Taylor, Travis S.",
+    "pub_year": 2015,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2177666",
+    "title": "Accord of Mars",
+    "author": "Kevin McLaughlin",
+    "author_sort": "McLaughlin, Kevin",
+    "pub_year": 2016,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "ol:OL21141034W",
     "title": "Arabella of Mars",
     "author": "David D. Levine",
@@ -6670,6 +10250,51 @@
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2084531",
+    "title": "Breakthrough",
+    "author": "Scott Washburn",
+    "author_sort": "Washburn, Scott",
+    "pub_year": 2016,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2331832",
+    "title": "Colony One Mars",
+    "author": "Gerald M. Kilby",
+    "author_sort": "Kilby, Gerald M.",
+    "pub_year": 2016,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2094048",
+    "title": "Europa's Lost Expedition",
+    "author": "Michael Carroll",
+    "author_sort": "Carroll, Michael",
+    "pub_year": 2016,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:502:Europa",
         "relationship": "featured",
         "in_title": true
       }
@@ -6688,6 +10313,46 @@
         "body_id": "gcat:005:Jupiter",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2072236",
+    "title": "Jupiter Bound",
+    "author": "Geir Lanesskog",
+    "author_sort": "Lanesskog, Geir",
+    "pub_year": 2016,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2549887",
+    "title": "Lunar Alchemy",
+    "author": "Stefon Mears",
+    "author_sort": "Mears, Stefon",
+    "pub_year": 2016,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -6748,6 +10413,71 @@
     ]
   },
   {
+    "book_id": "p45ol:2082462",
+    "title": "Ocean of Storms",
+    "author": "Jeremy K. Brown & Christopher Mari",
+    "author_sort": "Brown, Jeremy K.",
+    "pub_year": 2016,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2083477",
+    "title": "Take Back the Sky",
+    "author": "Greg Bear",
+    "author_sort": "Bear, Greg",
+    "pub_year": 2016,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2670873",
+    "title": "The Ares Weapon",
+    "author": "D. M. Pruden",
+    "author_sort": "Pruden, D. M.",
+    "pub_year": 2016,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2260055",
+    "title": "The Martian Inheritance",
+    "author": "T. S. Paul",
+    "author_sort": "Paul, T. S.",
+    "pub_year": 2016,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q30337352",
     "title": "The Obelisk Gate",
     "author": "N. K. Jemisin",
@@ -6764,6 +10494,71 @@
     ]
   },
   {
+    "book_id": "p45ol:2146228",
+    "title": "The Phobos Maneuver",
+    "author": "Felix R. Savage",
+    "author_sort": "Savage, Felix R.",
+    "pub_year": 2016,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:1960252",
+    "title": "Titan's Fall",
+    "author": "Zachary Brown",
+    "author_sort": "Brown, Zachary",
+    "pub_year": 2016,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2002421",
+    "title": "Waypoint Kangaroo",
+    "author": "Curtis C. Chen",
+    "author_sort": "Chen, Curtis C.",
+    "pub_year": 2016,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2210378",
+    "title": "Arabella and the Battle of Venus",
+    "author": "David D. Levine",
+    "author_sort": "Levine, David D.",
+    "pub_year": 2017,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q43262764",
     "title": "Artemis",
     "author": "Andy Weir",
@@ -6775,6 +10570,136 @@
       {
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2153026",
+    "title": "Avengers of the Moon",
+    "author": "Allen Steele",
+    "author_sort": "Steele, Allen",
+    "pub_year": 2017,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2247190",
+    "title": "Breach of Containment",
+    "author": "Elizabeth Bonesteel",
+    "author_sort": "Bonesteel, Elizabeth",
+    "pub_year": 2017,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2362275",
+    "title": "Charlie Ellis and the Day Trip to Mars",
+    "author": "Paul Sutton",
+    "author_sort": "Sutton, Paul",
+    "pub_year": 2017,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2671437",
+    "title": "Child of Mars",
+    "author": "D. M. Pruden",
+    "author_sort": "Pruden, D. M.",
+    "pub_year": 2017,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2670868",
+    "title": "Europa",
+    "author": "Aurora Springer",
+    "author_sort": "Springer, Aurora",
+    "pub_year": 2017,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2613563",
+    "title": "Europa Nightmare",
+    "author": "Wayne Faust & Charles Eugene Anderson",
+    "author_sort": "Faust, Wayne",
+    "pub_year": 2017,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2405883",
+    "title": "Jupiter's Sword",
+    "author": "Nick Webb",
+    "author_sort": "Webb, Nick",
+    "pub_year": 2017,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:501:Io",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:504:Callisto",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -6796,6 +10721,31 @@
     ]
   },
   {
+    "book_id": "p45gb:2214574",
+    "title": "Mars Awakened",
+    "author": "Bob Buckley",
+    "author_sort": "Buckley, Bob",
+    "pub_year": 2017,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "ol:OL20047010W",
     "title": "Martians abroad",
     "author": "Carrie Vaughn",
@@ -6807,6 +10757,21 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3254953",
+    "title": "Mission One",
+    "author": "Samuel Best",
+    "author_sort": "Best, Samuel",
+    "pub_year": 2017,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -6844,6 +10809,66 @@
     ]
   },
   {
+    "book_id": "p45gb:2235350",
+    "title": "Species War",
+    "author": "David Robbins",
+    "author_sort": "Robbins, David",
+    "pub_year": 2017,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2211651",
+    "title": "Sungrazer",
+    "author": "Jay Posey",
+    "author_sort": "Posey, Jay",
+    "pub_year": 2017,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3007009",
+    "title": "The Mars of Malcontents",
+    "author": "Kate MacLeod",
+    "author_sort": "MacLeod, Kate",
+    "pub_year": 2017,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2112193",
+    "title": "The Massacre of Mankind",
+    "author": "Stephen Baxter",
+    "author_sort": "Baxter, Stephen",
+    "pub_year": 2017,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q39049663",
     "title": "The Moon and the Other",
     "author": "John Kessel",
@@ -6872,6 +10897,66 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2132308",
+    "title": "The Wanderers",
+    "author": "Meg Howrey",
+    "author_sort": "Howrey, Meg",
+    "pub_year": 2017,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2157145",
+    "title": "Uncharted",
+    "author": "Evangeline Anderson",
+    "author_sort": "Anderson, Evangeline",
+    "pub_year": 2017,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:1P/:Halley",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2167910",
+    "title": "Vanguard",
+    "author": "Jack Campbell",
+    "author_sort": "Campbell, Jack",
+    "pub_year": 2017,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2370682",
+    "title": "Arabella the Traitor of Mars",
+    "author": "David D. Levine",
+    "author_sort": "Levine, David D.",
+    "pub_year": 2018,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -6949,6 +11034,86 @@
     ]
   },
   {
+    "book_id": "p45gb:2671439",
+    "title": "Legacy of Mars",
+    "author": "D. M. Pruden",
+    "author_sort": "Pruden, D. M.",
+    "pub_year": 2018,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2458179",
+    "title": "Losing Mars",
+    "author": "Peter Cawdron",
+    "author_sort": "Cawdron, Peter",
+    "pub_year": 2018,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2502350",
+    "title": "Martian Dog",
+    "author": "H. C. Turk",
+    "author_sort": "Turk, H. C.",
+    "pub_year": 2018,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2405878",
+    "title": "Neptune's War",
+    "author": "Nick Webb",
+    "author_sort": "Webb, Nick",
+    "pub_year": 2018,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2332177",
+    "title": "One Way",
+    "author": "Simon Morden",
+    "author_sort": "Morden, Simon",
+    "pub_year": 2018,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q60741201",
     "title": "Red Moon",
     "author": "Kim Stanley Robinson",
@@ -6981,6 +11146,21 @@
     ]
   },
   {
+    "book_id": "p45ol:2303460",
+    "title": "The Universe Between Us",
+    "author": "Jane C. Esther",
+    "author_sort": "Esther, Jane C.",
+    "pub_year": 2018,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q65119231",
     "title": "Thin Air",
     "author": "Richard K. Morgan",
@@ -6993,6 +11173,76 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2528026",
+    "title": "Titan",
+    "author": "Brandon Q. Morris",
+    "author_sort": "Morris, Brandon Q.",
+    "pub_year": 2018,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:602:Enceladus",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2632291",
+    "title": "Tom Swift and the Venusian InvulnoSuit",
+    "author": "Thomas Hudson",
+    "author_sort": "Hudson, Thomas",
+    "pub_year": 2018,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2313911",
+    "title": "Zero Limit",
+    "author": "Jeremy K. Brown",
+    "author_sort": "Brown, Jeremy K.",
+    "pub_year": 2018,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3310590",
+    "title": "Clouds of Venus",
+    "author": "Brandon Q. Morris & Ashton McLee",
+    "author_sort": "Morris, Brandon Q.",
+    "pub_year": 2019,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -7028,6 +11278,36 @@
     ]
   },
   {
+    "book_id": "p45gb:2532088",
+    "title": "Detonation Event",
+    "author": "John Andrew Karr",
+    "author_sort": "Karr, John Andrew",
+    "pub_year": 2019,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2503626",
+    "title": "Europe Ablaze",
+    "author": "Scott Washburn",
+    "author_sort": "Washburn, Scott",
+    "pub_year": 2019,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q62113776",
     "title": "Luna: Moon Rising",
     "author": "Ian McDonald",
@@ -7038,6 +11318,66 @@
     "bodies": [
       {
         "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3310458",
+    "title": "Mars Nation 1",
+    "author": "Brandon Q. Morris",
+    "author_sort": "Morris, Brandon Q.",
+    "pub_year": 2019,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3310473",
+    "title": "Mars Nation 2",
+    "author": "Brandon Q. Morris",
+    "author_sort": "Morris, Brandon Q.",
+    "pub_year": 2019,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3310476",
+    "title": "Mars Nation 3",
+    "author": "Brandon Q. Morris",
+    "author_sort": "Morris, Brandon Q.",
+    "pub_year": 2019,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2586532",
+    "title": "Martian Insurrection",
+    "author": "Brandon Ellis",
+    "author_sort": "Ellis, Brandon",
+    "pub_year": 2019,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
       }
@@ -7092,6 +11432,126 @@
     ]
   },
   {
+    "book_id": "p45gb:2712580",
+    "title": "A Few Cyborgs More",
+    "author": "Honey Phillips",
+    "author_sort": "Phillips, Honey",
+    "pub_year": 2020,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2788582",
+    "title": "Bright and Dangerous Objects",
+    "author": "Anneliese Mackintosh",
+    "author_sort": "Mackintosh, Anneliese",
+    "pub_year": 2020,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2756824",
+    "title": "Fearless",
+    "author": "Allen Stroud",
+    "author_sort": "Stroud, Allen",
+    "pub_year": 2020,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2752893",
+    "title": "Gates of Mars",
+    "author": "Clark Hays & Kathleen McFall",
+    "author_sort": "Hays, Clark",
+    "pub_year": 2020,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2897233",
+    "title": "Hell on Mars",
+    "author": "Justin M. Woodward & J. Z. Foster",
+    "author_sort": "Woodward, Justin M.",
+    "pub_year": 2020,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2688297",
+    "title": "Mr. Wells & the Martians",
+    "author": "Kevin J. Anderson",
+    "author_sort": "Anderson, Kevin J.",
+    "pub_year": 2020,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2687453",
+    "title": "Rogue Planet",
+    "author": "John Andrew Karr",
+    "author_sort": "Karr, John Andrew",
+    "pub_year": 2020,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2676619",
+    "title": "Tarzan, Conqueror of Mars",
+    "author": "Will Murray",
+    "author_sort": "Murray, Will",
+    "pub_year": 2020,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q107504354",
     "title": "The First Sister",
     "author": "Linden A. Lewis",
@@ -7108,6 +11568,36 @@
     ]
   },
   {
+    "book_id": "p45gb:2763501",
+    "title": "The House of Styx",
+    "author": "Derek Künsken",
+    "author_sort": "Künsken, Derek",
+    "pub_year": 2020,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2667925",
+    "title": "The Martian Menace",
+    "author": "Eric Brown",
+    "author_sort": "Brown, Eric",
+    "pub_year": 2020,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q128035050",
     "title": "The Oppenheimer Alternative",
     "author": "Robert J. Sawyer",
@@ -7119,6 +11609,61 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2742113",
+    "title": "The Relentless Moon",
+    "author": "Mary Robinette Kowal",
+    "author_sort": "Kowal, Mary Robinette",
+    "pub_year": 2020,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2744002",
+    "title": "Uranus",
+    "author": "Ben Bova",
+    "author_sort": "Bova, Ben",
+    "pub_year": 2020,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2875359",
+    "title": "Around the Solar System in 80 Days",
+    "author": "Jonathan Ammon",
+    "author_sort": "Ammon, Jonathan",
+    "pub_year": 2021,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -7140,6 +11685,41 @@
     ]
   },
   {
+    "book_id": "p45ol:2999382",
+    "title": "Dust Up at the Crater School",
+    "author": "Chaz Brenchley",
+    "author_sort": "Brenchley, Chaz",
+    "pub_year": 2021,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2882559",
+    "title": "In the Shadow of Deimos",
+    "author": "Jane Killick",
+    "author_sort": "Killick, Jane",
+    "pub_year": 2021,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:402:Deimos",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q107316509",
     "title": "Leviathan Falls",
     "author": "James S. A. Corey & Daniel Abraham",
@@ -7151,6 +11731,36 @@
       {
         "body_id": "gcat:502:Europa",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2884477",
+    "title": "Neptune",
+    "author": "Ben Bova",
+    "author_sort": "Bova, Ben",
+    "pub_year": 2021,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2840076",
+    "title": "Power Challenges",
+    "author": "Ben Bova",
+    "author_sort": "Bova, Ben",
+    "pub_year": 2021,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -7172,6 +11782,36 @@
     ]
   },
   {
+    "book_id": "p45gb:3158034",
+    "title": "Someday the Stars",
+    "author": "John E. Siers",
+    "author_sort": "Siers, John E.",
+    "pub_year": 2021,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2944089",
+    "title": "The Apollo Murders",
+    "author": "Chris Hadfield",
+    "author_sort": "Hadfield, Chris",
+    "pub_year": 2021,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q131382891",
     "title": "The Book of All Skies",
     "author": "Greg Egan",
@@ -7184,6 +11824,66 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3580796",
+    "title": "The Moon and Beyond",
+    "author": "John E. Siers",
+    "author_sort": "Siers, John E.",
+    "pub_year": 2021,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2934238",
+    "title": "Three Twins at the Crater School",
+    "author": "Chaz Brenchley",
+    "author_sort": "Brenchley, Chaz",
+    "pub_year": 2021,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2921740",
+    "title": "Titan",
+    "author": "Robert Kroese",
+    "author_sort": "Kroese, Robert",
+    "pub_year": 2021,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:2945825",
+    "title": "Titan's Return",
+    "author": "Michael Anderle & David Beers",
+    "author_sort": "Anderle, Michael",
+    "pub_year": 2021,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -7204,6 +11904,21 @@
     ]
   },
   {
+    "book_id": "p45gb:3006848",
+    "title": "Beyond the Eyes of Mars",
+    "author": "Glynn Stewart",
+    "author_sort": "Stewart, Glynn",
+    "pub_year": 2022,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q119488591",
     "title": "Colony (New Dark Ages)",
     "author": "Max Kidruk",
@@ -7215,6 +11930,101 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3088707",
+    "title": "Edge of Catastrophe",
+    "author": "Jane Killick",
+    "author_sort": "Killick, Jane",
+    "pub_year": 2022,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:402:Deimos",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3078008",
+    "title": "Magnesium and Ice",
+    "author": "Alex P. Berg",
+    "author_sort": "Berg, Alex P.",
+    "pub_year": 2022,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3246640",
+    "title": "Mars 2242",
+    "author": "Brian Wilson",
+    "author_sort": "Wilson, Brian",
+    "pub_year": 2022,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3297688",
+    "title": "Mars Awakens",
+    "author": "H. M. Waugh",
+    "author_sort": "Waugh, H. M.",
+    "pub_year": 2022,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3010785",
+    "title": "Mercury Rising",
+    "author": "R. W. W. Greene",
+    "author_sort": "Greene, R. W. W.",
+    "pub_year": 2022,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:2996589",
+    "title": "Resilient",
+    "author": "Allen Stroud",
+    "author_sort": "Stroud, Allen",
+    "pub_year": 2022,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -7236,6 +12046,41 @@
     ]
   },
   {
+    "book_id": "p45gb:3238465",
+    "title": "The Daedalus Mission",
+    "author": "Dietmar Arthur Wehr",
+    "author_sort": "Wehr, Dietmar Arthur",
+    "pub_year": 2022,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3094954",
+    "title": "Ulla: Martian Song Book 1",
+    "author": "Martin L. Shoemaker",
+    "author_sort": "Shoemaker, Martin L.",
+    "pub_year": 2022,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q130565185",
     "title": "Creation Node",
     "author": "Stephen Baxter",
@@ -7253,6 +12098,51 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:3250207",
+    "title": "Dark Tides of Mars",
+    "author": "Chris L Adams",
+    "author_sort": "Adams, Chris L",
+    "pub_year": 2023,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3222426",
+    "title": "Europa Deep",
+    "author": "Gary Gibson",
+    "author_sort": "Gibson, Gary",
+    "pub_year": 2023,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3250175",
+    "title": "Life and Death on Mars",
+    "author": "Edward M. Lerner",
+    "author_sort": "Lerner, Edward M.",
+    "pub_year": 2023,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -7318,6 +12208,21 @@
     ]
   },
   {
+    "book_id": "p45gb:3270759",
+    "title": "Lunar Supremacy",
+    "author": "Rhett C. Bruno & Felix R. Savage",
+    "author_sort": "Bruno, Rhett C.",
+    "pub_year": 2023,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q131382913",
     "title": "Scale",
     "author": "Greg Egan",
@@ -7339,6 +12244,36 @@
     ]
   },
   {
+    "book_id": "p45gb:3208385",
+    "title": "Tarzan: Back to Mars",
+    "author": "Will Murray",
+    "author_sort": "Murray, Will",
+    "pub_year": 2023,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3240744",
+    "title": "The Grand Alliance",
+    "author": "Scott Washburn",
+    "author_sort": "Washburn, Scott",
+    "pub_year": 2023,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q128995914",
     "title": "The Investigations of Mossa and Pleiti",
     "author": "Malka Older",
@@ -7350,6 +12285,146 @@
       {
         "body_id": "gcat:005:Jupiter",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3216509",
+    "title": "The Omega-Tango Missions",
+    "author": "Dietmar Arthur Wehr",
+    "author_sort": "Wehr, Dietmar Arthur",
+    "pub_year": 2023,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:3320030",
+    "title": "Theft of Fire",
+    "author": "Devon Eriksen",
+    "author_sort": "Eriksen, Devon",
+    "pub_year": 2023,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3318915",
+    "title": "Ambassador for Mars",
+    "author": "Glynn Stewart",
+    "author_sort": "Stewart, Glynn",
+    "pub_year": 2024,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3294186",
+    "title": "Earthforce Mars",
+    "author": "John Schettler",
+    "author_sort": "Schettler, John",
+    "pub_year": 2024,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3349955",
+    "title": "Freelancers of Neptune",
+    "author": "Jacob Holo",
+    "author_sort": "Holo, Jacob",
+    "pub_year": 2024,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3327889",
+    "title": "Jovian Reverie",
+    "author": "Plum Parrot",
+    "author_sort": "Parrot, Plum",
+    "pub_year": 2024,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:501:Io",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3398253",
+    "title": "Lunar Logic",
+    "author": "Adeena Mignogna",
+    "author_sort": "Mignogna, Adeena",
+    "pub_year": 2024,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3381779",
+    "title": "Mars in Carnage",
+    "author": "William Paul Lazarus",
+    "author_sort": "Lazarus, William Paul",
+    "pub_year": 2024,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3252649",
+    "title": "Shores of a New Horizon",
+    "author": "M. Darusha Wehm",
+    "author_sort": "Wehm, M. Darusha",
+    "pub_year": 2024,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -7376,6 +12451,21 @@
     ]
   },
   {
+    "book_id": "p45gb:3277724",
+    "title": "The Mars House",
+    "author": "Natasha Pulley",
+    "author_sort": "Pulley, Natasha",
+    "pub_year": 2024,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q126112936",
     "title": "The Object",
     "author": "Joshua Tree",
@@ -7398,6 +12488,131 @@
         "body_id": "gcat:009:Pluto",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3292230",
+    "title": "World War Mars",
+    "author": "Rick Partlow",
+    "author_sort": "Partlow, Rick",
+    "pub_year": 2024,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3318959",
+    "title": "World War Mars 2",
+    "author": "Rick Partlow",
+    "author_sort": "Partlow, Rick",
+    "pub_year": 2024,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3461829",
+    "title": "A Rebel's History of Mars",
+    "author": "Nadia Afifi",
+    "author_sort": "Afifi, Nadia",
+    "pub_year": 2025,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:3596540",
+    "title": "Artificial Intelligence: A Martian Odyssey",
+    "author": "Alireza Mehrnia",
+    "author_sort": "Mehrnia, Alireza",
+    "pub_year": 2025,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:3459064",
+    "title": "Bee Speaker",
+    "author": "Adrian Tchaikovsky",
+    "author_sort": "Tchaikovsky, Adrian",
+    "pub_year": 2025,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3556043",
+    "title": "Guns of Mars",
+    "author": "Chuck Dixon",
+    "author_sort": "Dixon, Chuck",
+    "pub_year": 2025,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3518214",
+    "title": "Pluto",
+    "author": "Ben Bova & Les Johnson",
+    "author_sort": "Bova, Ben",
+    "pub_year": 2025,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:901:Charon",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:3406759",
+    "title": "The Martian Contingency",
+    "author": "Mary Robinette Kowal",
+    "author_sort": "Kowal, Mary Robinette",
+    "pub_year": 2025,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -7430,6 +12645,46 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3411149",
+    "title": "Titan War",
+    "author": "B. V. Larson & David VanDyke",
+    "author_sort": "Larson, B. V.",
+    "pub_year": 2025,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "p45gb:3404500",
+    "title": "Tripping Toward Mars: A Deep Space Love Odyssey",
+    "author": "Richmond Scott",
+    "author_sort": "Scott, Richmond",
+    "pub_year": 2025,
+    "source": "Post45 / Google Books",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   }
