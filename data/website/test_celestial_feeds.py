@@ -492,6 +492,16 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertEqual([r["body_id"] for r in by_title_lower["project hail mary"]["bodies"]], ["gcat:002:Venus"])
         self.assertEqual([r["body_id"] for r in by_title_lower["the apollo murders"]["bodies"]], ["gcat:301:Luna"])
 
+        # Audited planet-link recoveries (e.g. character origin "orbital ring of Neptune" -> mentioned, not featured)
+        fon_by_id = {r["body_id"]: r for r in by_title_lower["freelancers of neptune"]["bodies"]}
+        self.assertIn("gcat:008:Neptune", fon_by_id)
+        self.assertEqual(fon_by_id["gcat:008:Neptune"]["relationship"], "mentioned")
+        self.assertTrue(fon_by_id["gcat:008:Neptune"]["in_title"])
+        self.assertIn("gcat:005:Jupiter", fon_by_id)
+        self.assertIn("gcat:005:Jupiter", {r["body_id"] for r in by_title_lower["outpost of jupiter"]["bodies"]})
+        self.assertIn("gcat:004:Mars", {r["body_id"] for r in by_title_lower["john carter of mars"]["bodies"]})
+        self.assertIn("gcat:503:Ganymede", {r["body_id"] for r in by_title_lower["the ganymede club"]["bodies"]})
+
         # Every body link must be canonical and satisfy the discovery-year floor
         post_2010 = 0
         post_2020 = 0
