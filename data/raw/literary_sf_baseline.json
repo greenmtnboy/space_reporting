@@ -1,0 +1,1356 @@
+{
+  "source": "Post45 Data Collective (Speculative Fiction Novels in English, 1800-2025) x Open Library CC0 Works Dump",
+  "license": "CC BY 4.0 (Post45) / CC0 1.0 (Open Library)",
+  "years": [
+    {
+      "year": 1800,
+      "post45_speculative": 3,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1801,
+      "post45_speculative": 3,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1802,
+      "post45_speculative": 6,
+      "ol_matched": 3,
+      "sf_classified": 1
+    },
+    {
+      "year": 1803,
+      "post45_speculative": 1,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1804,
+      "post45_speculative": 1,
+      "ol_matched": 0,
+      "sf_classified": 0
+    },
+    {
+      "year": 1805,
+      "post45_speculative": 4,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1806,
+      "post45_speculative": 3,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1807,
+      "post45_speculative": 2,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1808,
+      "post45_speculative": 2,
+      "ol_matched": 0,
+      "sf_classified": 0
+    },
+    {
+      "year": 1809,
+      "post45_speculative": 2,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1810,
+      "post45_speculative": 1,
+      "ol_matched": 0,
+      "sf_classified": 0
+    },
+    {
+      "year": 1811,
+      "post45_speculative": 7,
+      "ol_matched": 4,
+      "sf_classified": 0
+    },
+    {
+      "year": 1812,
+      "post45_speculative": 1,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1813,
+      "post45_speculative": 5,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1815,
+      "post45_speculative": 4,
+      "ol_matched": 3,
+      "sf_classified": 0
+    },
+    {
+      "year": 1816,
+      "post45_speculative": 2,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1817,
+      "post45_speculative": 2,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1818,
+      "post45_speculative": 2,
+      "ol_matched": 2,
+      "sf_classified": 1
+    },
+    {
+      "year": 1819,
+      "post45_speculative": 3,
+      "ol_matched": 0,
+      "sf_classified": 0
+    },
+    {
+      "year": 1820,
+      "post45_speculative": 7,
+      "ol_matched": 3,
+      "sf_classified": 0
+    },
+    {
+      "year": 1821,
+      "post45_speculative": 3,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1822,
+      "post45_speculative": 4,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1823,
+      "post45_speculative": 3,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1824,
+      "post45_speculative": 4,
+      "ol_matched": 4,
+      "sf_classified": 0
+    },
+    {
+      "year": 1825,
+      "post45_speculative": 2,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1826,
+      "post45_speculative": 5,
+      "ol_matched": 3,
+      "sf_classified": 0
+    },
+    {
+      "year": 1827,
+      "post45_speculative": 5,
+      "ol_matched": 2,
+      "sf_classified": 1
+    },
+    {
+      "year": 1828,
+      "post45_speculative": 7,
+      "ol_matched": 4,
+      "sf_classified": 0
+    },
+    {
+      "year": 1829,
+      "post45_speculative": 2,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1830,
+      "post45_speculative": 2,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1831,
+      "post45_speculative": 3,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1832,
+      "post45_speculative": 3,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1833,
+      "post45_speculative": 5,
+      "ol_matched": 3,
+      "sf_classified": 0
+    },
+    {
+      "year": 1834,
+      "post45_speculative": 7,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1835,
+      "post45_speculative": 3,
+      "ol_matched": 0,
+      "sf_classified": 0
+    },
+    {
+      "year": 1836,
+      "post45_speculative": 4,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1837,
+      "post45_speculative": 6,
+      "ol_matched": 3,
+      "sf_classified": 0
+    },
+    {
+      "year": 1838,
+      "post45_speculative": 4,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1839,
+      "post45_speculative": 6,
+      "ol_matched": 5,
+      "sf_classified": 0
+    },
+    {
+      "year": 1840,
+      "post45_speculative": 1,
+      "ol_matched": 0,
+      "sf_classified": 0
+    },
+    {
+      "year": 1841,
+      "post45_speculative": 3,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1842,
+      "post45_speculative": 3,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1843,
+      "post45_speculative": 2,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1844,
+      "post45_speculative": 6,
+      "ol_matched": 3,
+      "sf_classified": 0
+    },
+    {
+      "year": 1845,
+      "post45_speculative": 3,
+      "ol_matched": 0,
+      "sf_classified": 0
+    },
+    {
+      "year": 1846,
+      "post45_speculative": 6,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1847,
+      "post45_speculative": 9,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1848,
+      "post45_speculative": 9,
+      "ol_matched": 5,
+      "sf_classified": 0
+    },
+    {
+      "year": 1849,
+      "post45_speculative": 9,
+      "ol_matched": 5,
+      "sf_classified": 0
+    },
+    {
+      "year": 1850,
+      "post45_speculative": 7,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1851,
+      "post45_speculative": 5,
+      "ol_matched": 3,
+      "sf_classified": 0
+    },
+    {
+      "year": 1852,
+      "post45_speculative": 6,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1853,
+      "post45_speculative": 4,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1854,
+      "post45_speculative": 2,
+      "ol_matched": 0,
+      "sf_classified": 0
+    },
+    {
+      "year": 1855,
+      "post45_speculative": 6,
+      "ol_matched": 3,
+      "sf_classified": 0
+    },
+    {
+      "year": 1856,
+      "post45_speculative": 6,
+      "ol_matched": 3,
+      "sf_classified": 0
+    },
+    {
+      "year": 1857,
+      "post45_speculative": 6,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1858,
+      "post45_speculative": 4,
+      "ol_matched": 2,
+      "sf_classified": 0
+    },
+    {
+      "year": 1859,
+      "post45_speculative": 6,
+      "ol_matched": 3,
+      "sf_classified": 0
+    },
+    {
+      "year": 1860,
+      "post45_speculative": 9,
+      "ol_matched": 4,
+      "sf_classified": 0
+    },
+    {
+      "year": 1861,
+      "post45_speculative": 5,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1862,
+      "post45_speculative": 8,
+      "ol_matched": 6,
+      "sf_classified": 1
+    },
+    {
+      "year": 1863,
+      "post45_speculative": 12,
+      "ol_matched": 6,
+      "sf_classified": 1
+    },
+    {
+      "year": 1864,
+      "post45_speculative": 9,
+      "ol_matched": 6,
+      "sf_classified": 0
+    },
+    {
+      "year": 1865,
+      "post45_speculative": 15,
+      "ol_matched": 3,
+      "sf_classified": 0
+    },
+    {
+      "year": 1866,
+      "post45_speculative": 9,
+      "ol_matched": 3,
+      "sf_classified": 0
+    },
+    {
+      "year": 1867,
+      "post45_speculative": 6,
+      "ol_matched": 1,
+      "sf_classified": 0
+    },
+    {
+      "year": 1868,
+      "post45_speculative": 10,
+      "ol_matched": 8,
+      "sf_classified": 0
+    },
+    {
+      "year": 1869,
+      "post45_speculative": 10,
+      "ol_matched": 7,
+      "sf_classified": 1
+    },
+    {
+      "year": 1870,
+      "post45_speculative": 5,
+      "ol_matched": 3,
+      "sf_classified": 1
+    },
+    {
+      "year": 1871,
+      "post45_speculative": 15,
+      "ol_matched": 12,
+      "sf_classified": 0
+    },
+    {
+      "year": 1872,
+      "post45_speculative": 11,
+      "ol_matched": 6,
+      "sf_classified": 0
+    },
+    {
+      "year": 1873,
+      "post45_speculative": 9,
+      "ol_matched": 7,
+      "sf_classified": 2
+    },
+    {
+      "year": 1874,
+      "post45_speculative": 11,
+      "ol_matched": 5,
+      "sf_classified": 0
+    },
+    {
+      "year": 1875,
+      "post45_speculative": 10,
+      "ol_matched": 4,
+      "sf_classified": 0
+    },
+    {
+      "year": 1876,
+      "post45_speculative": 8,
+      "ol_matched": 4,
+      "sf_classified": 1
+    },
+    {
+      "year": 1877,
+      "post45_speculative": 14,
+      "ol_matched": 10,
+      "sf_classified": 1
+    },
+    {
+      "year": 1878,
+      "post45_speculative": 10,
+      "ol_matched": 5,
+      "sf_classified": 0
+    },
+    {
+      "year": 1879,
+      "post45_speculative": 16,
+      "ol_matched": 8,
+      "sf_classified": 0
+    },
+    {
+      "year": 1880,
+      "post45_speculative": 9,
+      "ol_matched": 4,
+      "sf_classified": 0
+    },
+    {
+      "year": 1881,
+      "post45_speculative": 12,
+      "ol_matched": 5,
+      "sf_classified": 0
+    },
+    {
+      "year": 1882,
+      "post45_speculative": 21,
+      "ol_matched": 10,
+      "sf_classified": 0
+    },
+    {
+      "year": 1883,
+      "post45_speculative": 18,
+      "ol_matched": 7,
+      "sf_classified": 1
+    },
+    {
+      "year": 1884,
+      "post45_speculative": 21,
+      "ol_matched": 10,
+      "sf_classified": 0
+    },
+    {
+      "year": 1885,
+      "post45_speculative": 23,
+      "ol_matched": 13,
+      "sf_classified": 0
+    },
+    {
+      "year": 1886,
+      "post45_speculative": 39,
+      "ol_matched": 18,
+      "sf_classified": 1
+    },
+    {
+      "year": 1887,
+      "post45_speculative": 42,
+      "ol_matched": 22,
+      "sf_classified": 3
+    },
+    {
+      "year": 1888,
+      "post45_speculative": 59,
+      "ol_matched": 27,
+      "sf_classified": 3
+    },
+    {
+      "year": 1889,
+      "post45_speculative": 61,
+      "ol_matched": 26,
+      "sf_classified": 2
+    },
+    {
+      "year": 1890,
+      "post45_speculative": 62,
+      "ol_matched": 31,
+      "sf_classified": 3
+    },
+    {
+      "year": 1891,
+      "post45_speculative": 69,
+      "ol_matched": 32,
+      "sf_classified": 2
+    },
+    {
+      "year": 1892,
+      "post45_speculative": 74,
+      "ol_matched": 33,
+      "sf_classified": 2
+    },
+    {
+      "year": 1893,
+      "post45_speculative": 69,
+      "ol_matched": 36,
+      "sf_classified": 1
+    },
+    {
+      "year": 1894,
+      "post45_speculative": 59,
+      "ol_matched": 32,
+      "sf_classified": 3
+    },
+    {
+      "year": 1895,
+      "post45_speculative": 93,
+      "ol_matched": 44,
+      "sf_classified": 3
+    },
+    {
+      "year": 1896,
+      "post45_speculative": 75,
+      "ol_matched": 40,
+      "sf_classified": 3
+    },
+    {
+      "year": 1897,
+      "post45_speculative": 77,
+      "ol_matched": 45,
+      "sf_classified": 4
+    },
+    {
+      "year": 1898,
+      "post45_speculative": 94,
+      "ol_matched": 50,
+      "sf_classified": 2
+    },
+    {
+      "year": 1899,
+      "post45_speculative": 73,
+      "ol_matched": 26,
+      "sf_classified": 3
+    },
+    {
+      "year": 1900,
+      "post45_speculative": 83,
+      "ol_matched": 37,
+      "sf_classified": 4
+    },
+    {
+      "year": 1901,
+      "post45_speculative": 70,
+      "ol_matched": 34,
+      "sf_classified": 6
+    },
+    {
+      "year": 1902,
+      "post45_speculative": 74,
+      "ol_matched": 36,
+      "sf_classified": 0
+    },
+    {
+      "year": 1903,
+      "post45_speculative": 74,
+      "ol_matched": 27,
+      "sf_classified": 1
+    },
+    {
+      "year": 1904,
+      "post45_speculative": 87,
+      "ol_matched": 49,
+      "sf_classified": 4
+    },
+    {
+      "year": 1905,
+      "post45_speculative": 76,
+      "ol_matched": 35,
+      "sf_classified": 1
+    },
+    {
+      "year": 1906,
+      "post45_speculative": 91,
+      "ol_matched": 40,
+      "sf_classified": 4
+    },
+    {
+      "year": 1907,
+      "post45_speculative": 80,
+      "ol_matched": 30,
+      "sf_classified": 2
+    },
+    {
+      "year": 1908,
+      "post45_speculative": 115,
+      "ol_matched": 52,
+      "sf_classified": 6
+    },
+    {
+      "year": 1909,
+      "post45_speculative": 99,
+      "ol_matched": 50,
+      "sf_classified": 4
+    },
+    {
+      "year": 1910,
+      "post45_speculative": 95,
+      "ol_matched": 50,
+      "sf_classified": 5
+    },
+    {
+      "year": 1911,
+      "post45_speculative": 93,
+      "ol_matched": 48,
+      "sf_classified": 7
+    },
+    {
+      "year": 1912,
+      "post45_speculative": 96,
+      "ol_matched": 49,
+      "sf_classified": 3
+    },
+    {
+      "year": 1913,
+      "post45_speculative": 74,
+      "ol_matched": 39,
+      "sf_classified": 2
+    },
+    {
+      "year": 1914,
+      "post45_speculative": 73,
+      "ol_matched": 40,
+      "sf_classified": 5
+    },
+    {
+      "year": 1915,
+      "post45_speculative": 67,
+      "ol_matched": 47,
+      "sf_classified": 5
+    },
+    {
+      "year": 1916,
+      "post45_speculative": 61,
+      "ol_matched": 30,
+      "sf_classified": 2
+    },
+    {
+      "year": 1917,
+      "post45_speculative": 54,
+      "ol_matched": 32,
+      "sf_classified": 5
+    },
+    {
+      "year": 1918,
+      "post45_speculative": 57,
+      "ol_matched": 35,
+      "sf_classified": 4
+    },
+    {
+      "year": 1919,
+      "post45_speculative": 65,
+      "ol_matched": 47,
+      "sf_classified": 5
+    },
+    {
+      "year": 1920,
+      "post45_speculative": 76,
+      "ol_matched": 47,
+      "sf_classified": 6
+    },
+    {
+      "year": 1921,
+      "post45_speculative": 79,
+      "ol_matched": 45,
+      "sf_classified": 0
+    },
+    {
+      "year": 1922,
+      "post45_speculative": 82,
+      "ol_matched": 43,
+      "sf_classified": 7
+    },
+    {
+      "year": 1923,
+      "post45_speculative": 104,
+      "ol_matched": 52,
+      "sf_classified": 6
+    },
+    {
+      "year": 1924,
+      "post45_speculative": 122,
+      "ol_matched": 66,
+      "sf_classified": 3
+    },
+    {
+      "year": 1925,
+      "post45_speculative": 120,
+      "ol_matched": 55,
+      "sf_classified": 5
+    },
+    {
+      "year": 1926,
+      "post45_speculative": 124,
+      "ol_matched": 69,
+      "sf_classified": 6
+    },
+    {
+      "year": 1927,
+      "post45_speculative": 144,
+      "ol_matched": 81,
+      "sf_classified": 6
+    },
+    {
+      "year": 1928,
+      "post45_speculative": 125,
+      "ol_matched": 68,
+      "sf_classified": 6
+    },
+    {
+      "year": 1929,
+      "post45_speculative": 130,
+      "ol_matched": 75,
+      "sf_classified": 13
+    },
+    {
+      "year": 1930,
+      "post45_speculative": 124,
+      "ol_matched": 80,
+      "sf_classified": 8
+    },
+    {
+      "year": 1931,
+      "post45_speculative": 127,
+      "ol_matched": 69,
+      "sf_classified": 10
+    },
+    {
+      "year": 1932,
+      "post45_speculative": 118,
+      "ol_matched": 69,
+      "sf_classified": 9
+    },
+    {
+      "year": 1933,
+      "post45_speculative": 120,
+      "ol_matched": 68,
+      "sf_classified": 8
+    },
+    {
+      "year": 1934,
+      "post45_speculative": 127,
+      "ol_matched": 69,
+      "sf_classified": 8
+    },
+    {
+      "year": 1935,
+      "post45_speculative": 163,
+      "ol_matched": 84,
+      "sf_classified": 8
+    },
+    {
+      "year": 1936,
+      "post45_speculative": 145,
+      "ol_matched": 71,
+      "sf_classified": 5
+    },
+    {
+      "year": 1937,
+      "post45_speculative": 130,
+      "ol_matched": 68,
+      "sf_classified": 6
+    },
+    {
+      "year": 1938,
+      "post45_speculative": 103,
+      "ol_matched": 58,
+      "sf_classified": 7
+    },
+    {
+      "year": 1939,
+      "post45_speculative": 114,
+      "ol_matched": 70,
+      "sf_classified": 9
+    },
+    {
+      "year": 1940,
+      "post45_speculative": 86,
+      "ol_matched": 54,
+      "sf_classified": 7
+    },
+    {
+      "year": 1941,
+      "post45_speculative": 62,
+      "ol_matched": 33,
+      "sf_classified": 3
+    },
+    {
+      "year": 1942,
+      "post45_speculative": 63,
+      "ol_matched": 44,
+      "sf_classified": 5
+    },
+    {
+      "year": 1943,
+      "post45_speculative": 64,
+      "ol_matched": 35,
+      "sf_classified": 5
+    },
+    {
+      "year": 1944,
+      "post45_speculative": 66,
+      "ol_matched": 39,
+      "sf_classified": 3
+    },
+    {
+      "year": 1945,
+      "post45_speculative": 78,
+      "ol_matched": 50,
+      "sf_classified": 6
+    },
+    {
+      "year": 1946,
+      "post45_speculative": 105,
+      "ol_matched": 69,
+      "sf_classified": 10
+    },
+    {
+      "year": 1947,
+      "post45_speculative": 121,
+      "ol_matched": 80,
+      "sf_classified": 12
+    },
+    {
+      "year": 1948,
+      "post45_speculative": 112,
+      "ol_matched": 75,
+      "sf_classified": 14
+    },
+    {
+      "year": 1949,
+      "post45_speculative": 112,
+      "ol_matched": 77,
+      "sf_classified": 22
+    },
+    {
+      "year": 1950,
+      "post45_speculative": 142,
+      "ol_matched": 84,
+      "sf_classified": 38
+    },
+    {
+      "year": 1951,
+      "post45_speculative": 179,
+      "ol_matched": 114,
+      "sf_classified": 48
+    },
+    {
+      "year": 1952,
+      "post45_speculative": 198,
+      "ol_matched": 116,
+      "sf_classified": 52
+    },
+    {
+      "year": 1953,
+      "post45_speculative": 222,
+      "ol_matched": 151,
+      "sf_classified": 85
+    },
+    {
+      "year": 1954,
+      "post45_speculative": 227,
+      "ol_matched": 161,
+      "sf_classified": 78
+    },
+    {
+      "year": 1955,
+      "post45_speculative": 168,
+      "ol_matched": 129,
+      "sf_classified": 60
+    },
+    {
+      "year": 1956,
+      "post45_speculative": 153,
+      "ol_matched": 112,
+      "sf_classified": 40
+    },
+    {
+      "year": 1957,
+      "post45_speculative": 145,
+      "ol_matched": 109,
+      "sf_classified": 41
+    },
+    {
+      "year": 1958,
+      "post45_speculative": 171,
+      "ol_matched": 129,
+      "sf_classified": 55
+    },
+    {
+      "year": 1959,
+      "post45_speculative": 178,
+      "ol_matched": 136,
+      "sf_classified": 53
+    },
+    {
+      "year": 1960,
+      "post45_speculative": 189,
+      "ol_matched": 135,
+      "sf_classified": 41
+    },
+    {
+      "year": 1961,
+      "post45_speculative": 195,
+      "ol_matched": 135,
+      "sf_classified": 41
+    },
+    {
+      "year": 1962,
+      "post45_speculative": 220,
+      "ol_matched": 140,
+      "sf_classified": 54
+    },
+    {
+      "year": 1963,
+      "post45_speculative": 232,
+      "ol_matched": 145,
+      "sf_classified": 49
+    },
+    {
+      "year": 1964,
+      "post45_speculative": 270,
+      "ol_matched": 174,
+      "sf_classified": 64
+    },
+    {
+      "year": 1965,
+      "post45_speculative": 277,
+      "ol_matched": 195,
+      "sf_classified": 44
+    },
+    {
+      "year": 1966,
+      "post45_speculative": 321,
+      "ol_matched": 211,
+      "sf_classified": 60
+    },
+    {
+      "year": 1967,
+      "post45_speculative": 358,
+      "ol_matched": 249,
+      "sf_classified": 70
+    },
+    {
+      "year": 1968,
+      "post45_speculative": 419,
+      "ol_matched": 277,
+      "sf_classified": 70
+    },
+    {
+      "year": 1969,
+      "post45_speculative": 516,
+      "ol_matched": 349,
+      "sf_classified": 80
+    },
+    {
+      "year": 1970,
+      "post45_speculative": 511,
+      "ol_matched": 323,
+      "sf_classified": 70
+    },
+    {
+      "year": 1971,
+      "post45_speculative": 471,
+      "ol_matched": 333,
+      "sf_classified": 85
+    },
+    {
+      "year": 1972,
+      "post45_speculative": 434,
+      "ol_matched": 331,
+      "sf_classified": 76
+    },
+    {
+      "year": 1973,
+      "post45_speculative": 495,
+      "ol_matched": 347,
+      "sf_classified": 90
+    },
+    {
+      "year": 1974,
+      "post45_speculative": 536,
+      "ol_matched": 360,
+      "sf_classified": 91
+    },
+    {
+      "year": 1975,
+      "post45_speculative": 595,
+      "ol_matched": 422,
+      "sf_classified": 116
+    },
+    {
+      "year": 1976,
+      "post45_speculative": 636,
+      "ol_matched": 477,
+      "sf_classified": 134
+    },
+    {
+      "year": 1977,
+      "post45_speculative": 687,
+      "ol_matched": 518,
+      "sf_classified": 131
+    },
+    {
+      "year": 1978,
+      "post45_speculative": 705,
+      "ol_matched": 569,
+      "sf_classified": 142
+    },
+    {
+      "year": 1979,
+      "post45_speculative": 775,
+      "ol_matched": 589,
+      "sf_classified": 149
+    },
+    {
+      "year": 1980,
+      "post45_speculative": 764,
+      "ol_matched": 618,
+      "sf_classified": 173
+    },
+    {
+      "year": 1981,
+      "post45_speculative": 752,
+      "ol_matched": 599,
+      "sf_classified": 163
+    },
+    {
+      "year": 1982,
+      "post45_speculative": 751,
+      "ol_matched": 590,
+      "sf_classified": 157
+    },
+    {
+      "year": 1983,
+      "post45_speculative": 762,
+      "ol_matched": 602,
+      "sf_classified": 171
+    },
+    {
+      "year": 1984,
+      "post45_speculative": 852,
+      "ol_matched": 655,
+      "sf_classified": 188
+    },
+    {
+      "year": 1985,
+      "post45_speculative": 950,
+      "ol_matched": 723,
+      "sf_classified": 203
+    },
+    {
+      "year": 1986,
+      "post45_speculative": 991,
+      "ol_matched": 764,
+      "sf_classified": 229
+    },
+    {
+      "year": 1987,
+      "post45_speculative": 1143,
+      "ol_matched": 899,
+      "sf_classified": 242
+    },
+    {
+      "year": 1988,
+      "post45_speculative": 1177,
+      "ol_matched": 927,
+      "sf_classified": 247
+    },
+    {
+      "year": 1989,
+      "post45_speculative": 1217,
+      "ol_matched": 978,
+      "sf_classified": 244
+    },
+    {
+      "year": 1990,
+      "post45_speculative": 1171,
+      "ol_matched": 898,
+      "sf_classified": 210
+    },
+    {
+      "year": 1991,
+      "post45_speculative": 1205,
+      "ol_matched": 898,
+      "sf_classified": 209
+    },
+    {
+      "year": 1992,
+      "post45_speculative": 1083,
+      "ol_matched": 871,
+      "sf_classified": 212
+    },
+    {
+      "year": 1993,
+      "post45_speculative": 1206,
+      "ol_matched": 954,
+      "sf_classified": 234
+    },
+    {
+      "year": 1994,
+      "post45_speculative": 1299,
+      "ol_matched": 1039,
+      "sf_classified": 283
+    },
+    {
+      "year": 1995,
+      "post45_speculative": 1469,
+      "ol_matched": 1092,
+      "sf_classified": 256
+    },
+    {
+      "year": 1996,
+      "post45_speculative": 1459,
+      "ol_matched": 1105,
+      "sf_classified": 274
+    },
+    {
+      "year": 1997,
+      "post45_speculative": 1426,
+      "ol_matched": 1040,
+      "sf_classified": 290
+    },
+    {
+      "year": 1998,
+      "post45_speculative": 1372,
+      "ol_matched": 986,
+      "sf_classified": 251
+    },
+    {
+      "year": 1999,
+      "post45_speculative": 1451,
+      "ol_matched": 1060,
+      "sf_classified": 279
+    },
+    {
+      "year": 2000,
+      "post45_speculative": 1401,
+      "ol_matched": 1031,
+      "sf_classified": 291
+    },
+    {
+      "year": 2001,
+      "post45_speculative": 1515,
+      "ol_matched": 1187,
+      "sf_classified": 274
+    },
+    {
+      "year": 2002,
+      "post45_speculative": 1503,
+      "ol_matched": 1146,
+      "sf_classified": 280
+    },
+    {
+      "year": 2003,
+      "post45_speculative": 1661,
+      "ol_matched": 1293,
+      "sf_classified": 283
+    },
+    {
+      "year": 2004,
+      "post45_speculative": 2402,
+      "ol_matched": 1771,
+      "sf_classified": 337
+    },
+    {
+      "year": 2005,
+      "post45_speculative": 2598,
+      "ol_matched": 1892,
+      "sf_classified": 313
+    },
+    {
+      "year": 2006,
+      "post45_speculative": 2407,
+      "ol_matched": 1768,
+      "sf_classified": 288
+    },
+    {
+      "year": 2007,
+      "post45_speculative": 2875,
+      "ol_matched": 2156,
+      "sf_classified": 392
+    },
+    {
+      "year": 2008,
+      "post45_speculative": 2937,
+      "ol_matched": 2164,
+      "sf_classified": 417
+    },
+    {
+      "year": 2009,
+      "post45_speculative": 3483,
+      "ol_matched": 2507,
+      "sf_classified": 417
+    },
+    {
+      "year": 2010,
+      "post45_speculative": 4682,
+      "ol_matched": 3155,
+      "sf_classified": 434
+    },
+    {
+      "year": 2011,
+      "post45_speculative": 5391,
+      "ol_matched": 3821,
+      "sf_classified": 453
+    },
+    {
+      "year": 2012,
+      "post45_speculative": 5354,
+      "ol_matched": 3797,
+      "sf_classified": 498
+    },
+    {
+      "year": 2013,
+      "post45_speculative": 5913,
+      "ol_matched": 4168,
+      "sf_classified": 583
+    },
+    {
+      "year": 2014,
+      "post45_speculative": 6118,
+      "ol_matched": 4262,
+      "sf_classified": 589
+    },
+    {
+      "year": 2015,
+      "post45_speculative": 6672,
+      "ol_matched": 4555,
+      "sf_classified": 578
+    },
+    {
+      "year": 2016,
+      "post45_speculative": 7068,
+      "ol_matched": 4765,
+      "sf_classified": 524
+    },
+    {
+      "year": 2017,
+      "post45_speculative": 7388,
+      "ol_matched": 4859,
+      "sf_classified": 520
+    },
+    {
+      "year": 2018,
+      "post45_speculative": 7836,
+      "ol_matched": 5426,
+      "sf_classified": 482
+    },
+    {
+      "year": 2019,
+      "post45_speculative": 7741,
+      "ol_matched": 4974,
+      "sf_classified": 335
+    },
+    {
+      "year": 2020,
+      "post45_speculative": 7111,
+      "ol_matched": 3736,
+      "sf_classified": 284
+    },
+    {
+      "year": 2021,
+      "post45_speculative": 6403,
+      "ol_matched": 3457,
+      "sf_classified": 268
+    },
+    {
+      "year": 2022,
+      "post45_speculative": 5801,
+      "ol_matched": 2958,
+      "sf_classified": 270
+    },
+    {
+      "year": 2023,
+      "post45_speculative": 5453,
+      "ol_matched": 2569,
+      "sf_classified": 232
+    },
+    {
+      "year": 2024,
+      "post45_speculative": 4898,
+      "ol_matched": 2388,
+      "sf_classified": 182
+    },
+    {
+      "year": 2025,
+      "post45_speculative": 4128,
+      "ol_matched": 1694,
+      "sf_classified": 79
+    }
+  ]
+}

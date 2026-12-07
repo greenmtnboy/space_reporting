@@ -31,6 +31,8 @@ from literary_core import (  # noqa: E402
     TARGETS as LITERARY_TARGETS,
     _dedup_key,
     load_first_editions,
+    load_post45_hathitrust_sf,
+    load_sf_baseline,
     load_supplemental_books,
 )
 
@@ -454,11 +456,11 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
 
     def test_supplemental_books_integrity_and_coverage(self):
         supp = load_supplemental_books()
-        self.assertGreaterEqual(len(supp), 350)
+        self.assertGreaterEqual(len(supp), 700)
         by_id = {t.body_id: t for t in LITERARY_TARGETS}
         titles_lower = {b["title"].lower() for b in supp}
 
-        # Must cover pre-1865 classics, 1930s pulp, and 2020s modern SF
+        # Must cover pre-1865 classics, 1930s pulp, and 2020s modern SF (Wiki + Post45 OL + Post45 Google Books)
         self.assertIn("somnium", titles_lower)
         self.assertIn("micromégas", titles_lower)
         self.assertIn("the whisperer in darkness", titles_lower)
@@ -467,10 +469,28 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertIn("light bringer", titles_lower)
         self.assertIn("bear head", titles_lower)
         self.assertIn("leviathan falls", titles_lower)
+        self.assertIn("the house of styx", titles_lower)
+        self.assertIn("the mars house", titles_lower)
+        self.assertIn("europa deep", titles_lower)
+        self.assertIn("the martian contingency", titles_lower)
+        self.assertIn("a rebel's history of mars", titles_lower)
 
-        # Must exclude non-fiction astronomy treatises and mythological non-SF leaks
-        for forbidden in ("selenographia, sive lunae descriptio", "systema saturnium", "les amours de mirtil", "turning dust to gold"):
+        # Must exclude non-fiction treatises, myth/character-name leaks, and ungrounded pulp reprints
+        for forbidden in (
+            "selenographia, sive lunae descriptio",
+            "systema saturnium",
+            "les amours de mirtil",
+            "turning dust to gold",
+            "the unexplainable disappearance of mars patel",
+            "conspiracy on callisto",
+            "an earthman on venus",
+        ):
             self.assertNotIn(forbidden, titles_lower)
+
+        # Author-bio / comp-title praise leaks ("fans of The Martian") must never link Mars
+        by_title_lower = {b["title"].lower(): b for b in supp}
+        self.assertEqual([r["body_id"] for r in by_title_lower["project hail mary"]["bodies"]], ["gcat:002:Venus"])
+        self.assertEqual([r["body_id"] for r in by_title_lower["the apollo murders"]["bodies"]], ["gcat:301:Luna"])
 
         # Every body link must be canonical and satisfy the discovery-year floor
         post_2010 = 0
@@ -491,8 +511,35 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
                 dy = by_id[bid].discovery_year
                 if dy is not None:
                     self.assertGreaterEqual(yr, dy, f"Pre-discovery leak: {b['title']} ({yr}) -> {bid} ({dy})")
-        self.assertGreaterEqual(post_2010, 70)
-        self.assertGreaterEqual(post_2020, 13)
+        self.assertGreaterEqual(post_2010, 200)
+        self.assertGreaterEqual(post_2020, 60)
+
+    def test_post45_hathitrust_and_sf_baseline_integrity(self):
+        p45_ht = load_post45_hathitrust_sf()
+        self.assertGreaterEqual(len(p45_ht), 150)
+        seen_htids: set[str] = set()
+        titles_lower: set[str] = set()
+        for row in p45_ht:
+            self.assertNotIn(row["htid"], seen_htids)
+            seen_htids.add(row["htid"])
+            self.assertIsInstance(row["pub_year"], int)
+            self.assertGreaterEqual(row["pub_year"], 1800)
+            self.assertLessEqual(row["pub_year"], 2025)
+            titles_lower.add(row["title"].lower())
+        # Key Post45 HathiTrust classics recovered
+        self.assertIn("a plunge into space", titles_lower)
+        self.assertIn("two planets", titles_lower)
+        self.assertIn("a honeymoon in space", titles_lower)
+        # Audited occult/non-SF/duplicate exclusions must stay out
+        for forbidden in ("moonchild: a prologue", "the night life of the gods", "ægypt", "dæmonomania", "sunshine"):
+            self.assertNotIn(forbidden, titles_lower)
+
+        baseline = load_sf_baseline()
+        years = baseline.get("years") or []
+        self.assertGreaterEqual(len(years), 200)
+        by_y = {r["year"]: r for r in years}
+        self.assertGreater(by_y[2015]["sf_classified"], 400)
+        self.assertGreater(by_y[2020]["post45_speculative"], 3000)
 
 
 if __name__ == "__main__":

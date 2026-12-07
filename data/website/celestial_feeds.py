@@ -11,9 +11,11 @@ publish:
 
 from __future__ import annotations
 
+import json
 import math
 import re
 from collections import defaultdict
+from pathlib import Path
 from typing import Any, Callable
 
 AU_KM = 149_597_870.7
@@ -945,6 +947,43 @@ def collect_literary_references(
                 bc["featured"] += 1
             bc["mentions"] += r["mention_count"] or 0
 
+    sf_baseline_by_decade: list[dict[str, Any]] = []
+    baseline_path = Path(__file__).resolve().parents[1] / "raw" / "literary_sf_baseline.json"
+    if baseline_path.is_file():
+        try:
+            baseline_data = json.loads(baseline_path.read_text(encoding="utf-8"))
+            dec_map: dict[str, dict[str, int]] = defaultdict(
+                lambda: {"post45_speculative": 0, "ol_matched": 0, "sf_classified": 0, "solar_system_books": 0}
+            )
+            for yrow in baseline_data.get("years") or []:
+                yr = yrow.get("year")
+                if not isinstance(yr, int):
+                    continue
+                dk = f"{(yr // 10) * 10}s" if yr >= 1900 else "1800s"
+                dec_map[dk]["post45_speculative"] += int(yrow.get("post45_speculative") or 0)
+                dec_map[dk]["ol_matched"] += int(yrow.get("ol_matched") or 0)
+                dec_map[dk]["sf_classified"] += int(yrow.get("sf_classified") or 0)
+            for b in books:
+                yr = b.get("pub_year")
+                if isinstance(yr, int) and yr >= 1800:
+                    dk = f"{(yr // 10) * 10}s" if yr >= 1900 else "1800s"
+                    dec_map[dk]["solar_system_books"] += 1
+            for dk in sorted(dec_map.keys()):
+                rec = dec_map[dk]
+                sf_n = rec["sf_classified"]
+                sf_baseline_by_decade.append(
+                    {
+                        "decade": dk,
+                        "post45_speculative": rec["post45_speculative"],
+                        "ol_matched": rec["ol_matched"],
+                        "sf_classified": sf_n,
+                        "solar_system_books": rec["solar_system_books"],
+                        "solar_pct_of_sf": round(100.0 * rec["solar_system_books"] / sf_n, 2) if sf_n else None,
+                    }
+                )
+        except Exception:
+            sf_baseline_by_decade = []
+
     top_bodies = sorted(body_counts.values(), key=lambda x: (-x["books"], -x["mentions"], x["name"]))
     book_stats = {
         "total_books": len(books),
@@ -956,5 +995,6 @@ def collect_literary_references(
         "earliest_year": min(all_years) if all_years else None,
         "latest_year": max(all_years) if all_years else None,
         "top_bodies": top_bodies,
+        "sf_baseline_by_decade": sf_baseline_by_decade,
     }
     return books, book_stats
