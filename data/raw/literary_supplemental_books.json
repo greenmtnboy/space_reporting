@@ -1764,13 +1764,13 @@
     "title": "Into Plutonian Depths",
     "author": "Stanton A. Coblentz",
     "author_sort": "Coblentz, Stanton A.",
-    "pub_year": 1950,
+    "pub_year": 1931,
     "source": "Post45 / Open Library",
     "bodies": [
       {
         "body_id": "gcat:009:Pluto",
-        "relationship": "mentioned",
-        "in_title": false
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
