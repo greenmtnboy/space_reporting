@@ -371,6 +371,12 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertEqual(by_id["gcat:901:Charon"].ambiguity, "strict_parent")
         self.assertIn("pluto", STRICT_PARENT_CORE["gcat:901:Charon"])
         self.assertNotIn("moon", by_id["gcat:901:Charon"].parent_cues)
+        self.assertEqual(by_id["gcat:505:Amalthea"].discovery_year, 1892)
+        self.assertEqual(by_id["gcat:505:Amalthea"].ambiguity, "strict_parent")
+        self.assertIn("jupiter", STRICT_PARENT_CORE["gcat:505:Amalthea"])
+        self.assertEqual(by_id["gcat:610:Janus"].discovery_year, 1966)
+        self.assertEqual(by_id["gcat:610:Janus"].ambiguity, "strict_parent")
+        self.assertIn("saturn", STRICT_PARENT_CORE["gcat:610:Janus"])
 
         # Uranian Shakespearean moons must require Uranus, not mutual fairy names
         for uranian_id in ("gcat:701:Ariel", "gcat:703:Titania", "gcat:704:Oberon", "gcat:705:Miranda"):
@@ -501,6 +507,9 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertIn("gcat:005:Jupiter", {r["body_id"] for r in by_title_lower["outpost of jupiter"]["bodies"]})
         self.assertIn("gcat:004:Mars", {r["body_id"] for r in by_title_lower["john carter of mars"]["bodies"]})
         self.assertIn("gcat:503:Ganymede", {r["body_id"] for r in by_title_lower["the ganymede club"]["bodies"]})
+        self.assertIn("gcat:505:Amalthea", {r["body_id"] for r in by_title_lower["jupiter five"]["bodies"]})
+        self.assertIn("gcat:505:Amalthea", {r["body_id"] for r in by_title_lower["the way to amalthea"]["bodies"]})
+        self.assertIn("gcat:505:Amalthea", {r["body_id"] for r in by_title_lower["breaking strain"]["bodies"]})
 
         # Every body link must be canonical and satisfy the discovery-year floor
         post_2010 = 0

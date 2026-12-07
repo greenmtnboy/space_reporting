@@ -104,7 +104,38 @@ def extract_jpl_spk_id(id_name: str, ephemeris: str) -> Optional[int]:
     return None
 
 
-def parse_worlds_tsv(raw_bytes: io.BytesIO) -> pa.Table:
+# Notable planetary satellites absent from GCAT worlds.tsv (which stops at the
+# 4 Galilean moons for Jupiter), sourced from NASA JPL Solar System Dynamics
+# (JUP365 physical/orbital parameters: https://ssd.jpl.nasa.gov/sats/).
+# Appended only when not already present in upstream worlds.tsv.
+SUPPLEMENTAL_JPL_MOONS: tuple[dict[str, object], ...] = (
+    {
+        "IDT": "P",
+        "IDName": "505",
+        "Name": "Amalthea",
+        "AltName": "Jupiter V",
+        "RadiusKm": 83.5,
+        "PolarRadiusKm": 64.0,
+        "MassKg": 2.466e18,
+        "SemiMajorAxisKm": 181400.0,
+        "PeriapsisKm": 180856.0,
+        "Ecc": 0.003,
+        "Inc": 0.4,
+        "Node": None,
+        "Peri": None,
+        "M": None,
+        "Epoch": "2000-01-01.5",
+        "RotPeriodDays": 0.4982,
+        "OrbPeriodDays": 0.4982,
+        "Ephemeris": "JPL 505",
+        "WType": "M",
+        "Primary": "Jupiter",
+        "JplSpkId": 505,
+    },
+)
+
+
+def parse_worlds_tsv(raw_bytes: io.BytesIO, *, include_supplemental: bool = False) -> pa.Table:
     raw_bytes.seek(0)
     lines = raw_bytes.read().decode(ENCODING, errors="replace").splitlines()
     rows: list[list[str]] = []
@@ -172,6 +203,19 @@ def parse_worlds_tsv(raw_bytes: io.BytesIO) -> pa.Table:
         cols["Primary"].append(opt_str(r[19]))
         cols["JplSpkId"].append(extract_jpl_spk_id(id_name, r[17]))
 
+    if include_supplemental:
+        existing_keys = {
+            (id_name, name.lower())
+            for id_name, name in zip(cols["IDName"], cols["Name"])
+        }
+        existing_ids = set(cols["IDName"])
+        for extra in SUPPLEMENTAL_JPL_MOONS:
+            ekey = (str(extra["IDName"]), str(extra["Name"]).lower())
+            if ekey in existing_keys or str(extra["IDName"]) in existing_ids:
+                continue
+            for col_name, col_vals in cols.items():
+                col_vals.append(extra.get(col_name))
+
     schema = pa.schema(
         [
             ("IDT", pa.string()),
@@ -201,4 +245,4 @@ def parse_worlds_tsv(raw_bytes: io.BytesIO) -> pa.Table:
 
 
 if __name__ == "__main__":
-    emit(parse_worlds_tsv(download_tsv("tsv/worlds/worlds.tsv")))
+    emit(parse_worlds_tsv(download_tsv("tsv/worlds/worlds.tsv"), include_supplemental=True))

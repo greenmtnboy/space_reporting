@@ -69,11 +69,12 @@ TARGETS: tuple[TargetBody, ...] = (
     # Mars moons
     TargetBody("gcat:401:Phobos", "Phobos", "Moon", ("Phobos",), ("mars", "martian", "deimos", "moon", "moons", "orbit"), "low", ("phobos",), 1877),
     TargetBody("gcat:402:Deimos", "Deimos", "Moon", ("Deimos",), ("mars", "martian", "phobos", "moon", "moons", "orbit"), "low", ("deimos",), 1877),
-    # Galilean moons
+    # Galilean & inner Jovian moons
     TargetBody("gcat:501:Io", "Io", "Moon", ("Io",), ("jupiter", "jovian", "europa", "ganymede", "callisto", "moon", "volcano", "sulfur", "orbit"), "strict_parent", (), 1610),
     TargetBody("gcat:502:Europa", "Europa", "Moon", ("Europa",), ("jupiter", "jovian", "ganymede", "io", "callisto", "moon", "ice", "orbit", "ocean"), "high", ("europa",), 1610),
     TargetBody("gcat:503:Ganymede", "Ganymede", "Moon", ("Ganymede",), ("jupiter", "jovian", "europa", "io", "callisto", "moon", "orbit"), "low", ("ganymede",), 1610),
     TargetBody("gcat:504:Callisto", "Callisto", "Moon", ("Callisto",), ("jupiter", "jovian", "europa", "ganymede", "io", "moon", "orbit"), "low", ("callisto",), 1610),
+    TargetBody("gcat:505:Amalthea", "Amalthea", "Moon", ("Amalthea",), ("jupiter", "jovian", "io", "europa", "ganymede", "callisto", "moon", "orbit"), "strict_parent", ("amalthea",), 1892),
     # Saturn moons
     TargetBody("gcat:606:Titan", "Titan", "Moon", ("Titan",), ("saturn", "saturnian", "enceladus", "iapetus", "methane", "moon", "orbit", "rings"), "high", ("titan",), 1655),
     TargetBody("gcat:602:Enceladus", "Enceladus", "Moon", ("Enceladus",), ("saturn", "saturnian", "titan", "iapetus", "moon", "ice", "orbit"), "low", ("enceladus",), 1789),
@@ -84,6 +85,7 @@ TARGETS: tuple[TargetBody, ...] = (
     TargetBody("gcat:601:Mimas", "Mimas", "Moon", ("Mimas",), ("saturn", "saturnian", "titan", "enceladus", "moon", "orbit"), "strict_parent", (), 1789),
     TargetBody("gcat:607:Hyperion", "Hyperion", "Moon", ("Hyperion",), ("saturn", "saturnian", "titan", "iapetus", "moon", "orbit"), "strict_parent", (), 1848),
     TargetBody("gcat:609:Phoebe", "Phoebe", "Moon", ("Phoebe",), ("saturn", "saturnian", "titan", "iapetus", "moon", "orbit"), "strict_parent", (), 1898),
+    TargetBody("gcat:610:Janus", "Janus", "Moon", ("Janus",), ("saturn", "saturnian", "titan", "enceladus", "epimetheus", "iapetus", "rings", "moon", "orbit"), "strict_parent", ("janus",), 1966),
     # Uranus, Neptune & Pluto moons
     TargetBody("gcat:703:Titania", "Titania", "Moon", ("Titania",), ("uranus", "uranian", "oberon", "miranda", "umbriel", "moon", "orbit"), "strict_parent", (), 1787),
     TargetBody("gcat:704:Oberon", "Oberon", "Moon", ("Oberon",), ("uranus", "uranian", "titania", "miranda", "umbriel", "moon", "orbit"), "strict_parent", (), 1787),
@@ -257,6 +259,7 @@ MODERN_SF_SUPPLEMENT: tuple[dict[str, Any], ...] = (
         "author_sort": "Reynolds, Alastair",
         "pub_year": 2005,
         "bodies": [
+            ("gcat:610:Janus", "featured", False),
             ("gcat:006:Saturn", "featured", False),
             ("gcat:602:Enceladus", "mentioned", False),
             ("gcat:606:Titan", "mentioned", False),
@@ -327,12 +330,14 @@ MYTH_OR_NONSPACE_CUES = frozenset({
 STRICT_PARENT_CORE: dict[str, frozenset[str]] = {
     "gcat:301:Luna": frozenset({"lunar", "crater", "craters", "tycho", "mare", "apollo", "dome", "airlock", "colony", "tranquility", "spacesuit", "spaceship", "rocket", "orbit", "selenite", "selenites", "cavorite", "projectile", "telescope", "observatory"}),
     "gcat:501:Io": frozenset({"jupiter", "jovian", "europa", "ganymede", "callisto"}),
+    "gcat:505:Amalthea": frozenset({"jupiter", "jovian", "io", "europa", "ganymede", "callisto"}),
     "gcat:605:Rhea": frozenset({"saturn", "saturnian", "titan", "dione", "tethys", "enceladus"}),
     "gcat:604:Dione": frozenset({"saturn", "saturnian", "titan", "rhea", "tethys", "enceladus"}),
     "gcat:603:Tethys": frozenset({"saturn", "saturnian", "titan", "rhea", "dione", "enceladus"}),
     "gcat:601:Mimas": frozenset({"saturn", "saturnian", "titan", "enceladus", "rings"}),
     "gcat:607:Hyperion": frozenset({"saturn", "saturnian", "titan", "iapetus", "rings"}),
     "gcat:609:Phoebe": frozenset({"saturn", "saturnian", "titan", "iapetus", "rings"}),
+    "gcat:610:Janus": frozenset({"saturn", "saturnian", "titan", "enceladus", "epimetheus", "iapetus", "rings"}),
     # Uranian moons: require Uranus itself (never let Shakespeare's fairies Titania/Oberon/Ariel/Miranda validate each other!)
     "gcat:703:Titania": frozenset({"uranus", "uranian"}),
     "gcat:704:Oberon": frozenset({"uranus", "uranian"}),

@@ -48,6 +48,32 @@ class TestWorldsIngest(unittest.TestCase):
         self.assertEqual(rows[0]["JplSpkId"], 399)
         self.assertEqual(rows[1]["JplSpkId"], 499)
 
+    def test_parse_worlds_tsv_includes_supplemental_amalthea_without_duplicates(self) -> None:
+        sample = "\n".join(
+            [
+                "#IDT\tIDName\tName\tAltName\tRadius\tPolarRadius\tMass\tSemiMajorAxis\tPeriapsis\tEcc\tInc\tNode\tPeri\tM\tEpoch\tRotPeriod\tOrbPeriod\tEphemeris\tWType\tPrimary",
+                "P\t501\tIo\tJupiter I\t1830\t1815\t89.213M\t422000\t420312\t0.004\t0.04\t-\t-\t-\t-\t1.7691\t1.7691\tJPL 501\tW\tJupiter",
+            ]
+        ).encode("utf-8")
+        table = ingest_worlds.parse_worlds_tsv(io.BytesIO(sample), include_supplemental=True)
+        rows_by_id = {r["IDName"]: r for r in table.to_pylist()}
+        self.assertIn("505", rows_by_id)
+        amalthea = rows_by_id["505"]
+        self.assertEqual(amalthea["Name"], "Amalthea")
+        self.assertEqual(amalthea["AltName"], "Jupiter V")
+        self.assertEqual(amalthea["Primary"], "Jupiter")
+        self.assertEqual(amalthea["WType"], "M")
+        self.assertEqual(amalthea["JplSpkId"], 505)
+        self.assertAlmostEqual(amalthea["RadiusKm"], 83.5)
+
+        # If upstream worlds.tsv already includes 505 Amalthea, do not duplicate it
+        sample_with_505 = (
+            sample.decode("utf-8")
+            + "\nP\t505\tAmalthea\tJupiter V\t83.5\t64.0\t2466\t181400\t180856\t0.003\t0.4\t-\t-\t-\t-\t0.4982\t0.4982\tJPL 505\tM\tJupiter"
+        ).encode("utf-8")
+        dedup_table = ingest_worlds.parse_worlds_tsv(io.BytesIO(sample_with_505), include_supplemental=True)
+        self.assertEqual(sum(1 for r in dedup_table.to_pylist() if r["IDName"] == "505"), 1)
+
 
 class TestSbdbIngest(unittest.TestCase):
     def test_classify_asteroid_orbit(self) -> None:

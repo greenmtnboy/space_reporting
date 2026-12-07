@@ -2324,6 +2324,27 @@
     ]
   },
   {
+    "book_id": "wiki:jupiter-five-clarke",
+    "title": "Jupiter Five",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1953,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Jupiter_Five",
+    "bodies": [
+      {
+        "body_id": "gcat:505:Amalthea",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q785014",
     "title": "Lucky Starr and the Pirates of the Asteroids",
     "author": "Isaac Asimov",
@@ -3424,6 +3445,27 @@
       {
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wiki:the-way-to-amalthea-strugatsky",
+    "title": "The Way to Amalthea",
+    "author": "Arkady & Boris Strugatsky",
+    "author_sort": "Strugatsky, Arkady & Boris",
+    "pub_year": 1960,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Way_to_Amalthea",
+    "bodies": [
+      {
+        "body_id": "gcat:505:Amalthea",
+        "relationship": "featured",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
@@ -5708,6 +5750,11 @@
       {
         "body_id": "gcat:005:Jupiter",
         "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:505:Amalthea",
+        "relationship": "featured",
         "in_title": false
       }
     ]
