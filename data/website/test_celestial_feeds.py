@@ -411,6 +411,10 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertEqual(fe["coo.31924006462125"]["first_pub_year"], 1877)
         self.assertEqual(fe["osu.32435059734038"]["first_pub_year"], 1953)
         self.assertEqual(fe["mdp.39015003449090"]["first_pub_year"], 1976)
+        # Campbell's Fall 1930 Amazing Stories Quarterly printing of The Black Star Passes
+        # had an 8-planet Solar System ending at Neptune; Pluto was retroconned in the 1953
+        # Fantasy Press book revision, so 1953 is the historically accurate Pluto year.
+        self.assertEqual(fe["osu.32435053307864"]["first_pub_year"], 1953)
 
     def test_collect_literary_references_emits_first_and_edition_years(self):
         con = duckdb.connect(":memory:")
@@ -510,6 +514,14 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertIn("gcat:505:Amalthea", {r["body_id"] for r in by_title_lower["jupiter five"]["bodies"]})
         self.assertIn("gcat:505:Amalthea", {r["body_id"] for r in by_title_lower["the way to amalthea"]["bodies"]})
         self.assertIn("gcat:505:Amalthea", {r["body_id"] for r in by_title_lower["breaking strain"]["bodies"]})
+
+        # Into Plutonian Depths first appeared in Spring 1931 Wonder Stories Quarterly
+        # (verified 50 Pluto / 79 Plutonian occurrences), predating the 1950 Avon paperback.
+        ipd = by_title_lower["into plutonian depths"]
+        self.assertEqual(ipd["pub_year"], 1931)
+        self.assertEqual(ipd["bodies"][0]["body_id"], "gcat:009:Pluto")
+        self.assertEqual(ipd["bodies"][0]["relationship"], "featured")
+        self.assertTrue(ipd["bodies"][0]["in_title"])
 
         # Every body link must be canonical and satisfy the discovery-year floor
         post_2010 = 0
