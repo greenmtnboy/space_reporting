@@ -1259,7 +1259,37 @@
     "external_url": "https://en.wikipedia.org/wiki/Spacehounds_of_IPC",
     "bodies": [
       {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
         "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:504:Callisto",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:606:Titan",
         "relationship": "featured",
         "in_title": false
       }
@@ -1596,6 +1626,11 @@
     "bodies": [
       {
         "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
       }
@@ -3065,6 +3100,11 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:608:Iapetus",
+        "relationship": "featured",
+        "in_title": false
       }
     ]
   },
@@ -3111,6 +3151,22 @@
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3345309",
+    "title": "Nova",
+    "author": "Samuel R. Delany",
+    "author_sort": "Delany, Samuel R.",
+    "pub_year": 1968,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Nova_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:801:Triton",
         "relationship": "featured",
         "in_title": false
       }
@@ -3447,6 +3503,27 @@
     ]
   },
   {
+    "book_id": "wd:Q7600896",
+    "title": "Star Smashers of the Galaxy Rangers",
+    "author": "Harry Harrison",
+    "author_sort": "Harrison, Harry",
+    "pub_year": 1973,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Star_Smashers_of_the_Galaxy_Rangers",
+    "bodies": [
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q39053476",
     "title": "The Man Who Loved Mars",
     "author": "Lin Carter",
@@ -3606,6 +3683,22 @@
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q651682",
+    "title": "Gateway",
+    "author": "Frederik Pohl",
+    "author_sort": "Pohl, Frederik",
+    "pub_year": 1976,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Gateway_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
         "relationship": "featured",
         "in_title": false
       }
@@ -4012,6 +4105,11 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": false
       }
     ]
   },
@@ -4329,9 +4427,59 @@
     "external_url": "https://en.wikipedia.org/wiki/Mars_trilogy",
     "bodies": [
       {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:402:Deimos",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:504:Callisto",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:703:Titania",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:705:Miranda",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:801:Triton",
+        "relationship": "featured",
+        "in_title": false
       }
     ]
   },
@@ -4362,6 +4510,27 @@
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5025936",
+    "title": "Camelot 30K",
+    "author": "Robert L. Forward",
+    "author_sort": "Forward, Robert L.",
+    "pub_year": 1993,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Camelot_30K",
+    "bodies": [
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:009:Pluto",
         "relationship": "featured",
         "in_title": false
       }
@@ -4739,6 +4908,22 @@
     ]
   },
   {
+    "book_id": "wd:Q7714276",
+    "title": "The Armageddon Inheritance",
+    "author": "David Weber",
+    "author_sort": "Weber, David",
+    "pub_year": 1999,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Armageddon_Inheritance",
+    "bodies": [
+      {
+        "body_id": "gcat:608:Iapetus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q6314575",
     "title": "Jupiter",
     "author": "Ben Bova",
@@ -4858,6 +5043,22 @@
     "pub_year": 2002,
     "source": "Wikipedia / Wikidata",
     "external_url": "https://en.wikipedia.org/wiki/First_Landing",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q3202275",
+    "title": "Redemption Ark",
+    "author": "Alastair Reynolds",
+    "author_sort": "Reynolds, Alastair",
+    "pub_year": 2002,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Redemption_Ark",
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
@@ -5091,6 +5292,22 @@
     ]
   },
   {
+    "book_id": "wd:Q2511421",
+    "title": "Blindsight",
+    "author": "Peter Watts",
+    "author_sort": "Watts, Peter",
+    "pub_year": 2006,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Blindsight_%28Watts_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q106256280",
     "title": "Dead Men Walking",
     "author": "Paul J. McAuley",
@@ -5153,6 +5370,21 @@
       },
       {
         "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:402:Deimos",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:501:Io",
         "relationship": "featured",
         "in_title": false
       }
@@ -5525,6 +5757,62 @@
     ]
   },
   {
+    "book_id": "wd:Q7759106",
+    "title": "The Quiet War",
+    "author": "Paul J. McAuley",
+    "author_sort": "McAuley, Paul J.",
+    "pub_year": 2008,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Quiet_War",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:504:Callisto",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:604:Dione",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:609:Phoebe",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q4791614",
     "title": "Ark",
     "author": "Stephen Baxter",
@@ -5535,6 +5823,47 @@
     "bodies": [
       {
         "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:501:Io",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q5522495",
+    "title": "Gardens of the Sun",
+    "author": "Paul J. McAuley",
+    "author_sort": "McAuley, Paul J.",
+    "pub_year": 2009,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Gardens_of_the_Sun",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:009:Pluto",
         "relationship": "featured",
         "in_title": false
       }
@@ -5605,6 +5934,38 @@
     ]
   },
   {
+    "book_id": "wd:Q607511",
+    "title": "Death's End",
+    "author": "Liu Cixin",
+    "author_sort": "Cixin, Liu",
+    "pub_year": 2010,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Death%27s_End",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q42378123",
+    "title": "Machineries of Empire",
+    "author": "Yoon Ha Lee",
+    "author_sort": "Lee, Yoon Ha",
+    "pub_year": 2010,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Machineries_of_Empire",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q28449357",
     "title": "The Boy Who Climbed Into the Moon",
     "author": "David Almond",
@@ -5617,6 +5978,22 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q7736686",
+    "title": "The Glamour Chase",
+    "author": "Gary Russell",
+    "author_sort": "Russell, Gary",
+    "pub_year": 2010,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Glamour_Chase",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
       }
     ]
   },
@@ -5637,6 +6014,22 @@
     ]
   },
   {
+    "book_id": "wd:Q5546674",
+    "title": "George and the Big Bang",
+    "author": "Stephen Hawking & Lucy Hawking",
+    "author_sort": "Hawking, Stephen",
+    "pub_year": 2011,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/George_and_the_Big_Bang",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q6535598",
     "title": "Leviathan Wakes",
     "author": "James S. A. Corey & Daniel Abraham",
@@ -5651,12 +6044,27 @@
         "in_title": false
       },
       {
+        "body_id": "gcat:(433):Eros",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
         "body_id": "gcat:002:Venus",
         "relationship": "featured",
         "in_title": false
       },
       {
         "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:609:Phoebe",
         "relationship": "featured",
         "in_title": false
       }
@@ -5688,7 +6096,57 @@
     "external_url": "https://en.wikipedia.org/wiki/The_Expanse_%28novel_series%29",
     "bodies": [
       {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:(433):Eros",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
         "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:609:Phoebe",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:703:Titania",
         "relationship": "featured",
         "in_title": false
       }
@@ -5711,6 +6169,22 @@
     ]
   },
   {
+    "book_id": "wd:Q7764234",
+    "title": "The Silent Stars Go By",
+    "author": "Dan Abnett",
+    "author_sort": "Abnett, Dan",
+    "pub_year": 2011,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Silent_Stars_Go_By_%28Abnett_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q4631472",
     "title": "2312",
     "author": "Kim Stanley Robinson",
@@ -5721,6 +6195,21 @@
     "bodies": [
       {
         "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:501:Io",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:606:Titan",
         "relationship": "featured",
         "in_title": false
       }
@@ -5739,6 +6228,11 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "featured",
+        "in_title": false
       }
     ]
   },
@@ -5752,13 +6246,28 @@
     "external_url": "https://en.wikipedia.org/wiki/Caliban%27s_War",
     "bodies": [
       {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
       },
       {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:501:Io",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
         "body_id": "gcat:503:Ganymede",
-        "relationship": "mentioned",
+        "relationship": "featured",
         "in_title": false
       }
     ]
@@ -5805,7 +6314,17 @@
     "external_url": "https://en.wikipedia.org/wiki/Abaddon%27s_Gate",
     "bodies": [
       {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
         "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:007:Uranus",
         "relationship": "featured",
         "in_title": false
       }
@@ -5824,6 +6343,22 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q48797243",
+    "title": "Nichts von euch auf Erden",
+    "author": "Reinhard Jirgl",
+    "author_sort": "Jirgl, Reinhard",
+    "pub_year": 2013,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Nichts_von_euch_auf_Erden",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
       }
     ]
   },
@@ -5872,6 +6407,27 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q17016080",
+    "title": "My Real Children",
+    "author": "Jo Walton",
+    "author_sort": "Walton, Jo",
+    "pub_year": 2014,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/My_Real_Children",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
       }
     ]
   },
@@ -5908,6 +6464,22 @@
     ]
   },
   {
+    "book_id": "wd:Q18636337",
+    "title": "The Great Abraham Lincoln Pocket Watch Conspiracy",
+    "author": "Jacopo della Quercia",
+    "author_sort": "Quercia, Jacopo della",
+    "pub_year": 2014,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Great_Abraham_Lincoln_Pocket_Watch_Conspiracy",
+    "bodies": [
+      {
+        "body_id": "gcat:1P/:Halley",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q17402007",
     "title": "The Long Mars",
     "author": "Terry Pratchett & Stephen Baxter",
@@ -5924,6 +6496,22 @@
     ]
   },
   {
+    "book_id": "wd:Q124528462",
+    "title": "Transport",
+    "author": "Phillip P. Peterson",
+    "author_sort": "Peterson, Phillip P.",
+    "pub_year": 2014,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Transport_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q41663473",
     "title": "War Dogs",
     "author": "Greg Bear",
@@ -5934,6 +6522,22 @@
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q20311908",
+    "title": "Armada",
+    "author": "Ernest Cline",
+    "author_sort": "Cline, Ernest",
+    "pub_year": 2015,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Armada_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:502:Europa",
         "relationship": "featured",
         "in_title": false
       }
@@ -5968,6 +6572,21 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": false
       }
     ]
   },
@@ -5997,6 +6616,11 @@
     "external_url": "https://en.wikipedia.org/wiki/Nemesis_Games",
     "bodies": [
       {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
@@ -6014,6 +6638,22 @@
     "bodies": [
       {
         "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q28452086",
+    "title": "Something Coming Through",
+    "author": "Paul J. McAuley",
+    "author_sort": "McAuley, Paul J.",
+    "pub_year": 2015,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Something_Coming_Through",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
       }
@@ -6061,6 +6701,16 @@
     "external_url": "https://en.wikipedia.org/wiki/Morning_Star_%28Brown_novel%29",
     "bodies": [
       {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
@@ -6072,6 +6722,42 @@
       },
       {
         "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:501:Io",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q30337352",
+    "title": "The Obelisk Gate",
+    "author": "N. K. Jemisin",
+    "author_sort": "Jemisin, N. K.",
+    "pub_year": 2016,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Obelisk_Gate",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
       }
@@ -6120,6 +6806,22 @@
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q29649673",
+    "title": "Seven Surrenders",
+    "author": "Ada Palmer",
+    "author_sort": "Palmer, Ada",
+    "pub_year": 2017,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Seven_Surrenders",
+    "bodies": [
+      {
+        "body_id": "gcat:503:Ganymede",
         "relationship": "featured",
         "in_title": false
       }
@@ -6190,6 +6892,22 @@
     ]
   },
   {
+    "book_id": "wd:Q138568952",
+    "title": "Clone",
+    "author": "Priya Sarukkai Chabria",
+    "author_sort": "Chabria, Priya Sarukkai",
+    "pub_year": 2018,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Clone_%28Chabria_novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q30324122",
     "title": "Iron Gold",
     "author": "Pierce Brown",
@@ -6212,6 +6930,21 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:501:Io",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": false
       }
     ]
   },
@@ -6228,6 +6961,22 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q63965925",
+    "title": "The Calculating Stars",
+    "author": "Mary Robinette Kowal",
+    "author_sort": "Kowal, Mary Robinette",
+    "pub_year": 2018,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Calculating_Stars",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
       }
     ]
   },
@@ -6262,6 +7011,11 @@
         "in_title": false
       },
       {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
@@ -6286,6 +7040,150 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q62113879",
+    "title": "The Light Brigade",
+    "author": "Kameron Hurley",
+    "author_sort": "Hurley, Kameron",
+    "pub_year": 2019,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Light_Brigade_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q62481331",
+    "title": "Tiamat's Wrath",
+    "author": "James S. A. Corey & Daniel Abraham",
+    "author_sort": "Corey, James S. A.",
+    "pub_year": 2019,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Tiamat%27s_Wrath",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q109661040",
+    "title": "Walking to Aldebaran",
+    "author": "Adrian Tchaikovsky",
+    "author_sort": "Tchaikovsky, Adrian",
+    "pub_year": 2019,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Walking_to_Aldebaran",
+    "bodies": [
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q107504354",
+    "title": "The First Sister",
+    "author": "Linden A. Lewis",
+    "author_sort": "Lewis, Linden A.",
+    "pub_year": 2020,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_First_Sister",
+    "bodies": [
+      {
+        "body_id": "gcat:(1):Ceres",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q128035050",
+    "title": "The Oppenheimer Alternative",
+    "author": "Robert J. Sawyer",
+    "author_sort": "Sawyer, Robert J.",
+    "pub_year": 2020,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Oppenheimer_Alternative",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q131314393",
+    "title": "Bear Head",
+    "author": "Adrian Tchaikovsky",
+    "author_sort": "Tchaikovsky, Adrian",
+    "pub_year": 2021,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Bear_Head",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q107316509",
+    "title": "Leviathan Falls",
+    "author": "James S. A. Corey & Daniel Abraham",
+    "author_sort": "Corey, James S. A.",
+    "pub_year": 2021,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Leviathan_Falls",
+    "bodies": [
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q106852836",
+    "title": "Project Hail Mary",
+    "author": "Andy Weir",
+    "author_sort": "Weir, Andy",
+    "pub_year": 2021,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Project_Hail_Mary",
+    "bodies": [
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q131382891",
+    "title": "The Book of All Skies",
+    "author": "Greg Egan",
+    "author_sort": "Egan, Greg",
+    "pub_year": 2021,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Book_of_All_Skies",
+    "bodies": [
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
       }
     ]
   },
@@ -6368,6 +7266,11 @@
     "external_url": "https://en.wikipedia.org/wiki/Light_Bringer_%28novel%29",
     "bodies": [
       {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
         "body_id": "gcat:002:Venus",
         "relationship": "featured",
         "in_title": false
@@ -6378,71 +7281,153 @@
         "in_title": false
       },
       {
+        "body_id": "gcat:301:Luna",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:401:Phobos",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
         "body_id": "gcat:402:Deimos",
         "relationship": "featured",
         "in_title": false
-      }
-    ]
-  },
-  {
-    "book_id": "ol:OL45885225W",
-    "title": "Asteroid Savage",
-    "author": "Thomas Trang",
-    "author_sort": "Trang, Thomas",
-    "pub_year": 2026,
-    "source": "Open Library",
-    "external_url": "https://openlibrary.org/works/OL45885225W",
-    "bodies": [
+      },
       {
-        "body_id": "gcat:004:Mars",
+        "body_id": "gcat:501:Io",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:504:Callisto",
         "relationship": "featured",
         "in_title": false
       }
     ]
   },
   {
-    "book_id": "ol:OL45885246W",
-    "title": "Killing A Perfect Beast",
-    "author": "Thomas Trang",
-    "author_sort": "Trang, Thomas",
-    "pub_year": 2026,
-    "source": "Open Library",
-    "external_url": "https://openlibrary.org/works/OL45885246W",
+    "book_id": "wd:Q131382913",
+    "title": "Scale",
+    "author": "Greg Egan",
+    "author_sort": "Egan, Greg",
+    "pub_year": 2023,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Scale_%28novel%29",
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
       }
     ]
   },
   {
-    "book_id": "ol:OL45885231W",
-    "title": "Late Night Mars",
-    "author": "Thomas Trang",
-    "author_sort": "Trang, Thomas",
-    "pub_year": 2026,
-    "source": "Open Library",
-    "external_url": "https://openlibrary.org/works/OL45885231W",
+    "book_id": "wd:Q128995914",
+    "title": "The Investigations of Mossa and Pleiti",
+    "author": "Malka Older",
+    "author_sort": "Older, Malka",
+    "pub_year": 2023,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Mimicking_of_Known_Successes",
     "bodies": [
       {
-        "body_id": "gcat:004:Mars",
+        "body_id": "gcat:005:Jupiter",
         "relationship": "featured",
-        "in_title": true
+        "in_title": false
       }
     ]
   },
   {
-    "book_id": "ol:OL45883640W",
-    "title": "Red Dust",
-    "author": "David Hicks",
-    "author_sort": "Hicks, David",
-    "pub_year": 2026,
-    "source": "Open Library",
-    "external_url": "https://openlibrary.org/works/OL45883640W",
+    "book_id": "wd:Q134741347",
+    "title": "The Imposition of Unnecessary Obstacles",
+    "author": "Malka Older",
+    "author_sort": "Older, Malka",
+    "pub_year": 2024,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Imposition_of_Unnecessary_Obstacles",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:501:Io",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q126112936",
+    "title": "The Object",
+    "author": "Joshua Tree",
+    "author_sort": "Tree, Joshua",
+    "pub_year": 2024,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Object",
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q136497180",
+    "title": "The Potency of Ungovernable Impulses",
+    "author": "Malka Older",
+    "author_sort": "Older, Malka",
+    "pub_year": 2025,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Potency_of_Ungovernable_Impulses",
+    "bodies": [
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "wd:Q134543551",
+    "title": "This is the Year",
+    "author": "Gloria Muñoz",
+    "author_sort": "Muñoz, Gloria",
+    "pub_year": 2025,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/This_Is_the_Year_%28novel%29",
+    "bodies": [
+      {
+        "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
       }
