@@ -420,6 +420,55 @@ export function classifyLanderEvent(
   return { kind: 'landing', profile: 'vacuum-landing' }
 }
 
+/**
+ * GCAT `landercat` occasionally emits a separate Component (`lander_type === 'C'`) row
+ * for a still-attached sample-return capsule sharing the exact same contact date as its
+ * parent spacecraft (e.g. `OSIRIS-REx SRC`, "Sample return capsule, attached to O-REx",
+ * on Bennu 2020-10-20). Deduplicate those attached-component rows on the contact body
+ * while preserving separate Earth capsule returns (which occur on Earth on a later date).
+ */
+export function isRedundantAttachedComponent(
+  lander: LanderRecord,
+  siblingsOnSameBody: LanderRecord[]
+): boolean {
+  const lt = String(lander.lander_type || '').toUpperCase().trim()
+  if (lt !== 'C') return false
+  if (!/\battached\s+to\b/i.test(String(lander.comment || ''))) return false
+  const dateKey = String(lander.land_date || '').slice(0, 10)
+  if (!dateKey) return false
+  return siblingsOnSameBody.some(
+    (other) =>
+      other !== lander &&
+      String(other.lander_type || '').toUpperCase().trim() !== 'C' &&
+      String(other.land_date || '').slice(0, 10) === dateKey
+  )
+}
+
+/**
+ * Resolve the display target name and site label for lander/impactor events whose
+ * actual target is a minor moonlet linked to its primary system page in Compendium
+ * (e.g. NASA DART impacted Dimorphos, moonlet of 65803 Didymos).
+ */
+export function resolveLanderTargetDisplay(
+  lander: LanderRecord,
+  bodySlug: string,
+  bodyName: string
+): { targetName: string; site: string | null; commentOverride: string | null } {
+  const jcat = String(lander.jcat || '').toUpperCase().trim()
+  if (jcat === 'D01089' || (bodySlug === 'didymos' && /\bdart\b/i.test(lander.name))) {
+    return {
+      targetName: 'Dimorphos',
+      site: lander.landing_site || 'Dimorphos (Didymos system)',
+      commentOverride: 'Kinetic impact on Dimorphos (moonlet of 65803 Didymos)',
+    }
+  }
+  return {
+    targetName: bodyName,
+    site: lander.landing_site || null,
+    commentOverride: null,
+  }
+}
+
 export function inferLaunchOrbitRegime(
   rawOrbit: string | null | undefined,
   targetBodySlug: string,
@@ -733,9 +782,15 @@ async function loadAllCosmicData(): Promise<void> {
       for (const body of allBodies) {
         if (body.kind !== 'world' || !body.landers.length) continue
         for (const lander of body.landers) {
+          if (isRedundantAttachedComponent(lander, body.landers)) continue
           const parsed = parseDateToSortKey(lander.land_date || lander.launch_date)
           if (!parsed) continue
           const { kind, profile } = classifyLanderEvent(lander, body.slug)
+          const { targetName, site, commentOverride } = resolveLanderTargetDisplay(
+            lander,
+            body.slug,
+            body.name
+          )
           const id = makeUniqueId(`${kind}-${body.slug}-${lander.name}-${parsed.date}`)
           const actionVerb =
             profile === 'atmo-plunge'
@@ -747,8 +802,8 @@ async function loadAllCosmicData(): Promise<void> {
                   : 'Touchdown on'
 
           const summaryParts = [
-            lander.comment || `${actionVerb} ${body.name}`,
-            lander.landing_site ? `Site: ${lander.landing_site}` : null,
+            commentOverride || lander.comment || `${actionVerb} ${targetName}`,
+            site ? `Site: ${site}` : null,
             lander.duration_days != null && lander.duration_days > 0
               ? `Surface ops: ${Math.round(lander.duration_days).toLocaleString()} days`
               : null,
@@ -768,7 +823,7 @@ async function loadAllCosmicData(): Promise<void> {
             year: parsed.year,
             sortKey: parsed.sortKey,
             era: eraForYear(parsed.year),
-            title: `${lander.name} — ${actionVerb} ${body.name}`,
+            title: `${lander.name} — ${actionVerb} ${targetName}`,
             subtitle: `${lander.owner_name || lander.state || 'Spaceflight'} · ${lander.lander_type_label}`,
             summary: summaryParts.join(' · '),
             bodySlug: body.slug,
@@ -779,7 +834,7 @@ async function loadAllCosmicData(): Promise<void> {
             hasRings: body.hasRings,
             atmosphereColor: ATMOSPHERE_COLORS[body.slug] || null,
             owner: lander.owner_name || lander.owner_code || lander.state || null,
-            site: lander.landing_site || null,
+            site,
             vehicle: null,
             animationProfile: profile,
             hasAnimation: true,
