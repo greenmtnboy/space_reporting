@@ -523,6 +523,21 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertEqual(ipd["bodies"][0]["relationship"], "featured")
         self.assertTrue(ipd["bodies"][0]["in_title"])
 
+        # Early Pluto destination mention (Wonder Stories, April 1931, p. 1217) — mentioned, not setting
+        eos = by_title_lower["the emperor of the stars"]
+        self.assertEqual(eos["pub_year"], 1931)
+        self.assertEqual(eos["bodies"][0]["body_id"], "gcat:009:Pluto")
+        self.assertEqual(eos["bodies"][0]["relationship"], "mentioned")
+
+        # Vanguard to Neptune first appeared in Spring 1932 Wonder Stories Quarterly (not 1953 book)
+        vtn = by_title_lower["vanguard to neptune"]
+        self.assertEqual(vtn["pub_year"], 1932)
+        self.assertIn("gcat:008:Neptune", {r["body_id"] for r in vtn["bodies"]})
+
+        # Micromégas (1752, Ch. III): Saturn + year on Jupiter + pass Mars (no unnamed Phobos/Deimos!)
+        mic_ids = {r["body_id"] for r in by_title_lower["micromégas"]["bodies"]}
+        self.assertEqual(mic_ids, {"gcat:006:Saturn", "gcat:005:Jupiter", "gcat:004:Mars"})
+
         # Every body link must be canonical and satisfy the discovery-year floor
         post_2010 = 0
         post_2020 = 0
