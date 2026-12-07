@@ -3,7 +3,9 @@ import {
   classifyLanderEvent,
   eraForYear,
   inferLaunchOrbitRegime,
+  isRedundantAttachedComponent,
   parseDateToSortKey,
+  resolveLanderTargetDisplay,
   SOURCED_DEEP_SPACE_ENCOUNTERS,
   type LanderRecord,
 } from './useCosmicData'
@@ -122,5 +124,51 @@ describe('useCosmicData helpers', () => {
     expect(getEventFrameState('orbital-launch', 0.95, 'geo').phase).toContain('GEO')
     expect(getEventFrameState('orbital-launch', 0.95, 'lunar').phase).toContain('TLI')
     expect(getEventFrameState('orbital-launch', 0.95, 'deep-space').phase).toContain('ESCAPE')
+  })
+
+  it('deduplicates attached sample-return capsule on Bennu while keeping separate Earth return', () => {
+    const orex = makeLander({
+      jcat: 'D00975',
+      name: 'OSIRIS-REx',
+      lander_type: 'L',
+      land_date: '2020-10-20',
+      landing_site: 'Nightingale',
+      comment: 'Sample return touch-and-go',
+    })
+    const srcAttached = makeLander({
+      jcat: 'D00977',
+      name: 'OSIRIS-REx SRC',
+      lander_type: 'C',
+      lander_type_label: 'Component',
+      land_date: '2020-10-20',
+      comment: 'Sample return capsule, attached to O-REx',
+    })
+    const srcEarthReturn = makeLander({
+      jcat: 'D00977',
+      name: 'OSIRIS-REx SRC',
+      lander_type: 'C',
+      lander_type_label: 'Component',
+      land_date: '2023-09-24',
+      comment: 'Sample return capsule landing in Utah',
+    })
+    expect(isRedundantAttachedComponent(orex, [orex, srcAttached])).toBe(false)
+    expect(isRedundantAttachedComponent(srcAttached, [orex, srcAttached])).toBe(true)
+    expect(isRedundantAttachedComponent(srcEarthReturn, [srcEarthReturn])).toBe(false)
+  })
+
+  it('targets Dimorphos for DART impact while keeping Didymos as the system link', () => {
+    const dart = makeLander({
+      jcat: 'D01089',
+      name: 'DART',
+      lander_type: 'I',
+      lander_type_label: 'Impactor',
+      land_date: '2022-09-26',
+      comment: 'Impact mission',
+    })
+    const display = resolveLanderTargetDisplay(dart, 'didymos', 'Didymos')
+    expect(display.targetName).toBe('Dimorphos')
+    expect(display.site).toContain('Dimorphos')
+    expect(display.commentOverride).toContain('Dimorphos')
+    expect(display.commentOverride).toContain('Didymos')
   })
 })
