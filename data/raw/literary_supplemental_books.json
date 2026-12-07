@@ -60,6 +60,16 @@
         "body_id": "gcat:006:Saturn",
         "relationship": "featured",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -749,6 +759,36 @@
     ]
   },
   {
+    "book_id": "p45ol:7565",
+    "title": "Into Plutonian Depths",
+    "author": "Stanton A. Coblentz",
+    "author_sort": "Coblentz, Stanton A.",
+    "pub_year": 1931,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "pulp:the-emperor-of-the-stars-schachner-zagat",
+    "title": "The Emperor of the Stars",
+    "author": "Nat Schachner & Arthur Leo Zagat",
+    "author_sort": "Schachner, Nat & Arthur Leo Zagat",
+    "pub_year": 1931,
+    "source": "Wonder Stories (April 1931)",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "p45ol:20614",
     "title": "The Mystery Men of Mars",
     "author": "Carl H. Claudy",
@@ -792,6 +832,21 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "p45ol:900611",
+    "title": "Vanguard to Neptune",
+    "author": "J. M. Walsh",
+    "author_sort": "Walsh, J. M.",
+    "pub_year": 1932,
+    "source": "Post45 / Open Library",
+    "bodies": [
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -1760,21 +1815,6 @@
     ]
   },
   {
-    "book_id": "p45ol:7565",
-    "title": "Into Plutonian Depths",
-    "author": "Stanton A. Coblentz",
-    "author_sort": "Coblentz, Stanton A.",
-    "pub_year": 1931,
-    "source": "Post45 / Open Library",
-    "bodies": [
-      {
-        "body_id": "gcat:009:Pluto",
-        "relationship": "featured",
-        "in_title": true
-      }
-    ]
-  },
-  {
     "book_id": "wd:Q6865659",
     "title": "Minions of the Moon",
     "author": "William Gray Beyer",
@@ -2467,21 +2507,6 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": false
-      }
-    ]
-  },
-  {
-    "book_id": "p45ol:900611",
-    "title": "Vanguard to Neptune",
-    "author": "J. M. Walsh",
-    "author_sort": "Walsh, J. M.",
-    "pub_year": 1953,
-    "source": "Post45 / Open Library",
-    "bodies": [
-      {
-        "body_id": "gcat:008:Neptune",
-        "relationship": "featured",
-        "in_title": true
       }
     ]
   },
