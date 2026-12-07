@@ -381,7 +381,11 @@ def fetch_wikidata_direct_qids() -> dict[str, set[str]]:
     return qid_to_bodies
 
 
-def resolve_wikidata_entities(qid_to_bodies: dict[str, set[str]], wiki_qids: set[str]) -> list[dict[str, Any]]:
+def resolve_wikidata_entities(
+    qid_to_bodies: dict[str, set[str]],
+    wiki_qids: set[str],
+    fallback_year_by_qid: dict[str, int] | None = None,
+) -> list[dict[str, Any]]:
     """Batch-fetch Wikidata entities, filter strictly to literary fiction, and resolve author labels."""
     qids = sorted(qid_to_bodies.keys())
     entities: dict[str, dict[str, Any]] = {}
@@ -423,6 +427,8 @@ def resolve_wikidata_entities(qid_to_bodies: dict[str, set[str]], wiki_qids: set
 
         authors = _extract_qids(claims, "P50")
         pub_year = _parse_wikidata_year(claims)
+        if pub_year is None and fallback_year_by_qid:
+            pub_year = fallback_year_by_qid.get(qid)
         # Require an author AND a valid publication year so entries are clean & chronological
         if not authors or pub_year is None:
             continue
@@ -521,7 +527,7 @@ def fetch_openlibrary_modern() -> list[dict[str, Any]]:
             continue
         params = {
             "q": query,
-            "fields": "key,title,author_name,first_publish_year,subject,language,edition_count",
+            "fields": "key,title,author_name,first_publish_year,subject,language,edition_count,readinglog_count",
             "limit": 100,
         }
         try:
@@ -565,9 +571,13 @@ def fetch_openlibrary_modern() -> list[dict[str, Any]]:
             if required_cues and not any(cue in subj_only for cue in required_cues):
                 continue
 
-            # For broad keyword queries, require at least 2 OL editions to filter out 1-off self-pub noise;
-            # librarian-curated LCSH queries (`required_cues == ()`) are already cataloged so 1 edition is fine.
-            if required_cues and int(doc.get("edition_count") or 0) < 2:
+            # Filter out 1-off self-published noise by requiring multiple editions or real reader logs
+            ed_count = int(doc.get("edition_count") or 0)
+            rl_count = int(doc.get("readinglog_count") or 0)
+            if required_cues:
+                if ed_count < 2:
+                    continue
+            elif ed_count < 2 and rl_count < 2:
                 continue
 
             work_id = key.rsplit("/", 1)[-1]
@@ -615,17 +625,184 @@ def fetch_openlibrary_modern() -> list[dict[str, Any]]:
     return out
 
 
+WIKI_PLOT_TARGET_LINKS: dict[str, str] = {
+    "mercury (planet)": "gcat:001:Mercury",
+    "venus": "gcat:002:Venus",
+    "mars": "gcat:004:Mars",
+    "jupiter": "gcat:005:Jupiter",
+    "saturn": "gcat:006:Saturn",
+    "uranus": "gcat:007:Uranus",
+    "neptune": "gcat:008:Neptune",
+    "moon": "gcat:301:Luna",
+    "the moon": "gcat:301:Luna",
+    "phobos (moon)": "gcat:401:Phobos",
+    "deimos (moon)": "gcat:402:Deimos",
+    "io (moon)": "gcat:501:Io",
+    "europa (moon)": "gcat:502:Europa",
+    "ganymede (moon)": "gcat:503:Ganymede",
+    "callisto (moon)": "gcat:504:Callisto",
+    "titan (moon)": "gcat:606:Titan",
+    "enceladus": "gcat:602:Enceladus",
+    "iapetus (moon)": "gcat:608:Iapetus",
+    "rhea (moon)": "gcat:605:Rhea",
+    "dione (moon)": "gcat:604:Dione",
+    "tethys (moon)": "gcat:603:Tethys",
+    "mimas (moon)": "gcat:601:Mimas",
+    "hyperion (moon)": "gcat:607:Hyperion",
+    "phoebe (moon)": "gcat:609:Phoebe",
+    "titania (moon)": "gcat:703:Titania",
+    "oberon (moon)": "gcat:704:Oberon",
+    "miranda (moon)": "gcat:705:Miranda",
+    "ariel (moon)": "gcat:701:Ariel",
+    "umbriel": "gcat:702:Umbriel",
+    "umbriel (moon)": "gcat:702:Umbriel",
+    "triton (moon)": "gcat:801:Triton",
+    "charon (moon)": "gcat:901:Charon",
+    "pluto": "gcat:009:Pluto",
+    "ceres (dwarf planet)": "gcat:(1):Ceres",
+    "4 vesta": "gcat:(4):Vesta",
+    "2 pallas": "gcat:(2):Pallas",
+    "3 juno": "sbdb:3",
+    "433 eros": "gcat:(433):Eros",
+    "1566 icarus": "sbdb:1566",
+    "eris (dwarf planet)": "gcat:(136199):Eris",
+    "90377 sedna": "gcat:(90377):Sedna",
+    "halley's comet": "gcat:1P/:Halley",
+    "comet encke": "sbdb:2P",
+}
+
+WIKI_PLOT_EXPLICIT_PATTERNS: tuple[tuple[str, str], ...] = (
+    ("gcat:004:Mars", r"\b(?:on Mars|to Mars|of Mars|planet Mars|Martian colony|Martian surface)\b"),
+    ("gcat:301:Luna", r"\b(?:on the Moon|to the Moon|lunar colony|lunar base|lunar surface|Earth's Moon)\b"),
+    ("gcat:002:Venus", r"\b(?:on Venus|to Venus|planet Venus|Venusian)\b"),
+    ("gcat:001:Mercury", r"\b(?:on Mercury|to Mercury|planet Mercury|Mercurian)\b"),
+    ("gcat:005:Jupiter", r"\b(?:on Jupiter|to Jupiter|orbiting Jupiter|planet Jupiter|Jovian)\b"),
+    ("gcat:006:Saturn", r"\b(?:on Saturn|to Saturn|orbiting Saturn|planet Saturn|Saturnian)\b"),
+    ("gcat:007:Uranus", r"\b(?:on Uranus|to Uranus|orbiting Uranus|planet Uranus|Uranian)\b"),
+    ("gcat:008:Neptune", r"\b(?:on Neptune|to Neptune|orbiting Neptune|planet Neptune|Neptunian)\b"),
+    ("gcat:009:Pluto", r"\b(?:on Pluto|to Pluto|dwarf planet Pluto|Plutonian)\b"),
+    ("gcat:502:Europa", r"\b(?:Jupiter's moon Europa|Jovian moon Europa|on Europa|moon Europa)\b"),
+    ("gcat:606:Titan", r"\b(?:Saturn's moon Titan|Saturnian moon Titan|moon Titan)\b"),
+    ("gcat:602:Enceladus", r"\bEnceladus\b"),
+    ("gcat:(1):Ceres", r"\b(?:dwarf planet Ceres|asteroid Ceres|Ceres Station)\b"),
+    ("gcat:503:Ganymede", r"\bGanymede\b"),
+    ("gcat:504:Callisto", r"\b(?:Jupiter's moon Callisto|moon Callisto)\b"),
+    ("gcat:501:Io", r"\b(?:Jupiter's moon Io|Jovian moon Io)\b"),
+    ("gcat:401:Phobos", r"\bPhobos\b"),
+    ("gcat:402:Deimos", r"\bDeimos\b"),
+    ("gcat:801:Triton", r"\b(?:Neptune's moon Triton|moon Triton)\b"),
+    ("gcat:901:Charon", r"\b(?:Pluto's moon Charon|moon Charon)\b"),
+)
+
+
+def fetch_wiki_modern_sf_plots() -> tuple[dict[str, set[str]], dict[str, int]]:
+    """Scan Lead + Plot/Premise sections of Wikipedia's 2010–2026 SF novel, Hard SF,
+    and Space Opera novel categories for human-disambiguated Solar System wikilinks
+    and explicit planetary/lunar plot mentions."""
+    cats: list[tuple[str, int | None]] = [(f"Category:{yr} science fiction novels", yr) for yr in range(2010, 2027)] + [
+        ("Category:2010s science fiction novels", None),
+        ("Category:Hard science fiction novels", None),
+        ("Category:Space opera novels", None),
+    ]
+    novel_titles: set[str] = set()
+    title_year: dict[str, int] = {}
+    for cat, cat_yr in cats:
+        cmcontinue = None
+        while True:
+            params: dict[str, Any] = {
+                "action": "query",
+                "list": "categorymembers",
+                "cmtitle": cat,
+                "cmtype": "page",
+                "cmlimit": 500,
+                "format": "json",
+            }
+            if cmcontinue:
+                params["cmcontinue"] = cmcontinue
+            data = _http_json("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(params))
+            for m in (data.get("query") or {}).get("categorymembers") or []:
+                t = m.get("title") or ""
+                if t and not t.startswith(("List of ", "Category:", "Template:")):
+                    novel_titles.add(t)
+                    if cat_yr is not None and t not in title_year:
+                        title_year[t] = cat_yr
+            cmcontinue = (data.get("continue") or {}).get("cmcontinue")
+            if not cmcontinue:
+                break
+
+    print(f"Scanning Lead/Plot of {len(novel_titles)} modern/hard/space-opera Wikipedia SF novels...")
+    qid_to_bodies: dict[str, set[str]] = defaultdict(set)
+    qid_year: dict[str, int] = {}
+    titles_sorted = sorted(novel_titles)
+
+    for i in range(0, len(titles_sorted), 50):
+        batch = titles_sorted[i : i + 50]
+        params = {
+            "action": "query",
+            "prop": "revisions|pageprops",
+            "rvprop": "content",
+            "rvslots": "main",
+            "ppprop": "wikibase_item",
+            "titles": "|".join(batch),
+            "redirects": 1,
+            "format": "json",
+        }
+        data = _http_json("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(params), timeout=30)
+        for pg in ((data.get("query") or {}).get("pages") or {}).values():
+            revs = pg.get("revisions") or []
+            qid = (pg.get("pageprops") or {}).get("wikibase_item")
+            pg_title = pg.get("title") or ""
+            if not revs or not qid:
+                continue
+            wt = revs[0]["slots"]["main"]["*"]
+
+            # Restrict scan to Lead + Plot / Premise / Synopsis / Setting / Background sections
+            # (never Awards, Reception, References, or navboxes)
+            sections = re.split(r"\n(==\s*[^=]+==)\n", wt)
+            chunks = [sections[0]]
+            for idx in range(1, len(sections) - 1, 2):
+                heading = sections[idx].strip("= ").lower()
+                if any(k in heading for k in ("plot", "premise", "synopsis", "summary", "setting", "background", "story", "world")):
+                    chunks.append(sections[idx + 1])
+            text = "\n".join(chunks)
+            text = re.sub(r"<ref[^>]*>.*?</ref>", " ", text, flags=re.S)
+            text = re.sub(r"<ref[^>]*/>", " ", text)
+
+            found: set[str] = set()
+            # 1. Human-disambiguated wikilinks
+            for link in re.findall(r"\[\[([^|\]]+)(?:\|[^\]]+)?\]\]", text):
+                lk = link.split("#", 1)[0].strip().lower()
+                if lk in WIKI_PLOT_TARGET_LINKS:
+                    found.add(WIKI_PLOT_TARGET_LINKS[lk])
+
+            # 2. Explicit Solar System phrases in cleaned plot prose
+            plain = re.sub(r"\{\{[^}]+\}\}", " ", text)
+            plain = re.sub(r"\[\[(?:[^|\]]+\|)?([^\]]+)\]\]", r"\1", plain)
+            for bid, pat in WIKI_PLOT_EXPLICIT_PATTERNS:
+                if re.search(pat, plain):
+                    found.add(bid)
+
+            if found:
+                qid_to_bodies[qid] |= found
+                if pg_title in title_year and qid not in qid_year:
+                    qid_year[qid] = title_year[pg_title]
+
+    print(f"Wikipedia 2010-2026/Hard-SF/Space-Opera plot scanner matched {len(qid_to_bodies)} novel QIDs.")
+    return qid_to_bodies, qid_year
+
+
 def main() -> None:
     wiki_q2b = fetch_wiki_categories_and_qids()
+    plot_q2b, plot_qid_year = fetch_wiki_modern_sf_plots()
     wd_q2b = fetch_wikidata_direct_qids()
 
     merged_q2b: dict[str, set[str]] = defaultdict(set)
-    for q, bs in wiki_q2b.items():
-        merged_q2b[q] |= bs
-    for q, bs in wd_q2b.items():
-        merged_q2b[q] |= bs
+    for src_map in (wiki_q2b, plot_q2b, wd_q2b):
+        for q, bs in src_map.items():
+            merged_q2b[q] |= bs
 
-    wd_records = resolve_wikidata_entities(merged_q2b, set(wiki_q2b.keys()))
+    wiki_backed_qids = set(wiki_q2b.keys()) | set(plot_q2b.keys())
+    wd_records = resolve_wikidata_entities(merged_q2b, wiki_backed_qids, fallback_year_by_qid=plot_qid_year)
     ol_records = fetch_openlibrary_modern()
 
     # Deduplicate by normalized (title, author), preferring Wikipedia/Wikidata over Open Library

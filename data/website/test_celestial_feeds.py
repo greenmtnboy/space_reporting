@@ -465,6 +465,8 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertIn("flight on titan", titles_lower)
         self.assertIn("sea of tranquility", titles_lower)
         self.assertIn("light bringer", titles_lower)
+        self.assertIn("bear head", titles_lower)
+        self.assertIn("leviathan falls", titles_lower)
 
         # Must exclude non-fiction astronomy treatises and mythological non-SF leaks
         for forbidden in ("selenographia, sive lunae descriptio", "systema saturnium", "les amours de mirtil", "turning dust to gold"):
@@ -472,6 +474,7 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
 
         # Every body link must be canonical and satisfy the discovery-year floor
         post_2010 = 0
+        post_2020 = 0
         for b in supp:
             yr = b.get("pub_year")
             self.assertIsInstance(yr, int)
@@ -479,6 +482,8 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
             self.assertLessEqual(yr, 2026)
             if yr >= 2010:
                 post_2010 += 1
+            if yr >= 2020:
+                post_2020 += 1
             self.assertTrue(b.get("bodies"), f"{b['book_id']} has no body links")
             for ref in b["bodies"]:
                 bid = ref["body_id"]
@@ -486,7 +491,8 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
                 dy = by_id[bid].discovery_year
                 if dy is not None:
                     self.assertGreaterEqual(yr, dy, f"Pre-discovery leak: {b['title']} ({yr}) -> {bid} ({dy})")
-        self.assertGreaterEqual(post_2010, 45)
+        self.assertGreaterEqual(post_2010, 70)
+        self.assertGreaterEqual(post_2020, 13)
 
 
 if __name__ == "__main__":
