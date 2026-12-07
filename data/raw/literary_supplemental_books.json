@@ -2324,6 +2324,27 @@
     ]
   },
   {
+    "book_id": "wiki:jupiter-five-clarke",
+    "title": "Jupiter Five",
+    "author": "Arthur C. Clarke",
+    "author_sort": "Clarke, Arthur C.",
+    "pub_year": 1953,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/Jupiter_Five",
+    "bodies": [
+      {
+        "body_id": "gcat:505:Amalthea",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "featured",
+        "in_title": true
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q785014",
     "title": "Lucky Starr and the Pirates of the Asteroids",
     "author": "Isaac Asimov",
@@ -2691,6 +2712,11 @@
       },
       {
         "body_id": "gcat:801:Triton",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:008:Neptune",
         "relationship": "mentioned",
         "in_title": false
       }
@@ -3424,6 +3450,27 @@
     ]
   },
   {
+    "book_id": "wiki:the-way-to-amalthea-strugatsky",
+    "title": "The Way to Amalthea",
+    "author": "Arkady & Boris Strugatsky",
+    "author_sort": "Strugatsky, Arkady & Boris",
+    "pub_year": 1960,
+    "source": "Wikipedia / Wikidata",
+    "external_url": "https://en.wikipedia.org/wiki/The_Way_to_Amalthea",
+    "bodies": [
+      {
+        "body_id": "gcat:505:Amalthea",
+        "relationship": "featured",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q1986393",
     "title": "A Fall of Moondust",
     "author": "Arthur C. Clarke",
@@ -3692,6 +3739,11 @@
         "body_id": "gcat:503:Ganymede",
         "relationship": "mentioned",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": true
       }
     ]
   },
@@ -3760,6 +3812,11 @@
         "body_id": "gcat:005:Jupiter",
         "relationship": "featured",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -5146,6 +5203,11 @@
         "body_id": "gcat:503:Ganymede",
         "relationship": "featured",
         "in_title": true
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -5689,6 +5751,11 @@
         "body_id": "gcat:005:Jupiter",
         "relationship": "mentioned",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:505:Amalthea",
+        "relationship": "featured",
+        "in_title": false
       }
     ]
   },
@@ -5704,6 +5771,11 @@
         "body_id": "gcat:901:Charon",
         "relationship": "featured",
         "in_title": true
+      },
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -5763,6 +5835,11 @@
     "bodies": [
       {
         "body_id": "gcat:502:Europa",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
         "relationship": "mentioned",
         "in_title": false
       }
@@ -6534,6 +6611,11 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "featured",
+        "in_title": true
       }
     ]
   },
@@ -8355,6 +8437,11 @@
         "body_id": "gcat:502:Europa",
         "relationship": "mentioned",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -9487,6 +9574,11 @@
         "body_id": "gcat:004:Mars",
         "relationship": "mentioned",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": true
       }
     ]
   },
@@ -9790,6 +9882,16 @@
         "body_id": "gcat:602:Enceladus",
         "relationship": "featured",
         "in_title": true
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -10102,6 +10204,11 @@
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:008:Neptune",
         "relationship": "mentioned",
         "in_title": false
       }
@@ -10771,6 +10878,11 @@
     "bodies": [
       {
         "body_id": "gcat:606:Titan",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
         "relationship": "mentioned",
         "in_title": false
       }
@@ -11665,6 +11777,11 @@
         "body_id": "gcat:(1):Ceres",
         "relationship": "mentioned",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -12346,6 +12463,11 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -12359,6 +12481,21 @@
     "bodies": [
       {
         "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "mentioned",
+        "in_title": true
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:001:Mercury",
         "relationship": "mentioned",
         "in_title": false
       }

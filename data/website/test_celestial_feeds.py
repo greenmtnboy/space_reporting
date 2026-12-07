@@ -371,6 +371,12 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertEqual(by_id["gcat:901:Charon"].ambiguity, "strict_parent")
         self.assertIn("pluto", STRICT_PARENT_CORE["gcat:901:Charon"])
         self.assertNotIn("moon", by_id["gcat:901:Charon"].parent_cues)
+        self.assertEqual(by_id["gcat:505:Amalthea"].discovery_year, 1892)
+        self.assertEqual(by_id["gcat:505:Amalthea"].ambiguity, "strict_parent")
+        self.assertIn("jupiter", STRICT_PARENT_CORE["gcat:505:Amalthea"])
+        self.assertEqual(by_id["gcat:610:Janus"].discovery_year, 1966)
+        self.assertEqual(by_id["gcat:610:Janus"].ambiguity, "strict_parent")
+        self.assertIn("saturn", STRICT_PARENT_CORE["gcat:610:Janus"])
 
         # Uranian Shakespearean moons must require Uranus, not mutual fairy names
         for uranian_id in ("gcat:701:Ariel", "gcat:703:Titania", "gcat:704:Oberon", "gcat:705:Miranda"):
@@ -491,6 +497,19 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         by_title_lower = {b["title"].lower(): b for b in supp}
         self.assertEqual([r["body_id"] for r in by_title_lower["project hail mary"]["bodies"]], ["gcat:002:Venus"])
         self.assertEqual([r["body_id"] for r in by_title_lower["the apollo murders"]["bodies"]], ["gcat:301:Luna"])
+
+        # Audited planet-link recoveries (e.g. character origin "orbital ring of Neptune" -> mentioned, not featured)
+        fon_by_id = {r["body_id"]: r for r in by_title_lower["freelancers of neptune"]["bodies"]}
+        self.assertIn("gcat:008:Neptune", fon_by_id)
+        self.assertEqual(fon_by_id["gcat:008:Neptune"]["relationship"], "mentioned")
+        self.assertTrue(fon_by_id["gcat:008:Neptune"]["in_title"])
+        self.assertIn("gcat:005:Jupiter", fon_by_id)
+        self.assertIn("gcat:005:Jupiter", {r["body_id"] for r in by_title_lower["outpost of jupiter"]["bodies"]})
+        self.assertIn("gcat:004:Mars", {r["body_id"] for r in by_title_lower["john carter of mars"]["bodies"]})
+        self.assertIn("gcat:503:Ganymede", {r["body_id"] for r in by_title_lower["the ganymede club"]["bodies"]})
+        self.assertIn("gcat:505:Amalthea", {r["body_id"] for r in by_title_lower["jupiter five"]["bodies"]})
+        self.assertIn("gcat:505:Amalthea", {r["body_id"] for r in by_title_lower["the way to amalthea"]["bodies"]})
+        self.assertIn("gcat:505:Amalthea", {r["body_id"] for r in by_title_lower["breaking strain"]["bodies"]})
 
         # Every body link must be canonical and satisfy the discovery-year floor
         post_2010 = 0
