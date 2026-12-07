@@ -132,6 +132,23 @@
     ]
   },
   {
+    "book_id": "hist:journey-lately-performed-vivenair-1784",
+    "title": "A Journey Lately Performed Through the Air, in an Aerostatic Globe, to the Newly Discovered Planet, Georgium Sidus",
+    "author": "Monsieur Vivenair",
+    "author_sort": "Vivenair, Monsieur",
+    "pub_year": 1784,
+    "work_type": "novel",
+    "source": "Verified Bibliographic Archive",
+    "bodies": [
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "featured",
+        "in_title": true,
+        "matched_alias": "Georgium Sidus"
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q11791943",
     "title": "Baron Munchausen's Narrative of his Marvellous Travels and Campaigns in Russia",
     "author": "Rudolf Erich Raspe",
@@ -191,6 +208,24 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "hist:triumph-of-woman-rowcroft-1848",
+    "title": "The Triumph of Woman",
+    "author": "Charles Rowcroft",
+    "author_sort": "Rowcroft, Charles",
+    "pub_year": 1848,
+    "work_type": "novel",
+    "source": "Verified Bibliographic Archive",
+    "external_url": "https://archive.org/details/triumphwoman00rowcgoog",
+    "bodies": [
+      {
+        "body_id": "gcat:008:Neptune",
+        "relationship": "featured",
+        "in_title": false,
+        "matched_alias": "Le Verrier's planet"
       }
     ]
   },
@@ -666,6 +701,72 @@
     ]
   },
   {
+    "book_id": "pulp:invaders-from-outside-schlossel-1925",
+    "title": "Invaders from Outside",
+    "author": "J. Schlossel",
+    "author_sort": "Schlossel, J.",
+    "pub_year": 1925,
+    "work_type": "short_story",
+    "source": "Weird Tales (January 1925)",
+    "bodies": [
+      {
+        "body_id": "gcat:606:Titan",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:608:Iapetus",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:605:Rhea",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:604:Dione",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:603:Tethys",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:501:Io",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:502:Europa",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:503:Ganymede",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:504:Callisto",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q1405023",
     "title": "The Moon Maid",
     "author": "Edgar Rice Burroughs",
@@ -980,6 +1081,52 @@
     ]
   },
   {
+    "book_id": "pulp:salvage-in-space-williamson-1933",
+    "title": "Salvage in Space",
+    "author": "Jack Williamson",
+    "author_sort": "Williamson, Jack",
+    "pub_year": 1933,
+    "work_type": "short_story",
+    "source": "Astounding Stories (March 1933)",
+    "external_url": "https://archive.org/details/Astounding_v12n01_1933-03",
+    "bodies": [
+      {
+        "body_id": "gcat:703:Titania",
+        "relationship": "featured",
+        "in_title": false,
+        "matched_alias": "Titania"
+      },
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "pulp:evolution-satellite-haggard-1933",
+    "title": "Evolution Satellite",
+    "author": "J. Harvey Haggard",
+    "author_sort": "Haggard, J. Harvey",
+    "pub_year": 1933,
+    "work_type": "short_story",
+    "source": "Wonder Stories (December 1933)",
+    "external_url": "https://archive.org/details/Wonder_Stories_v05n05_1933-12",
+    "bodies": [
+      {
+        "body_id": "gcat:701:Ariel",
+        "relationship": "featured",
+        "in_title": false,
+        "matched_alias": "Satellite Number One"
+      },
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q2462056",
     "title": "A Martian Odyssey",
     "author": "Stanley G. Weinbaum",
@@ -992,6 +1139,29 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "pulp:man-from-ariel-wollheim-1934",
+    "title": "The Man from Ariel",
+    "author": "Donald A. Wollheim",
+    "author_sort": "Wollheim, Donald A.",
+    "pub_year": 1934,
+    "work_type": "short_story",
+    "source": "Wonder Stories (January 1934)",
+    "external_url": "https://archive.org/details/Wonder_Stories_v05n06_1934-01",
+    "bodies": [
+      {
+        "body_id": "gcat:701:Ariel",
+        "relationship": "featured",
+        "in_title": true,
+        "matched_alias": "Ariel"
+      },
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -1093,6 +1263,29 @@
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
         "in_title": true
+      }
+    ]
+  },
+  {
+    "book_id": "pulp:little-hercules-jones-1936",
+    "title": "Little Hercules",
+    "author": "Neil R. Jones",
+    "author_sort": "Jones, Neil R.",
+    "pub_year": 1936,
+    "work_type": "short_story",
+    "source": "Astounding Stories (September 1936)",
+    "external_url": "https://archive.org/details/Astounding_v18n01_1936-09",
+    "bodies": [
+      {
+        "body_id": "gcat:704:Oberon",
+        "relationship": "featured",
+        "in_title": false,
+        "matched_alias": "Oberon"
+      },
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -1325,6 +1518,29 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "pulp:revolt-on-the-tenth-world-hamilton-1940",
+    "title": "The Revolt on the Tenth World",
+    "author": "Edmond Hamilton",
+    "author_sort": "Hamilton, Edmond",
+    "pub_year": 1940,
+    "work_type": "short_story",
+    "source": "Amazing Stories (November 1940)",
+    "external_url": "https://archive.org/details/Amazing_Stories_v14n11_1940-11_jvh-sas",
+    "bodies": [
+      {
+        "body_id": "gcat:702:Umbriel",
+        "relationship": "featured",
+        "in_title": false,
+        "matched_alias": "Umbriel"
+      },
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
