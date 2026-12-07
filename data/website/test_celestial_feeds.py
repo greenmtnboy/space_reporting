@@ -378,8 +378,11 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
         self.assertEqual(by_id["gcat:610:Janus"].discovery_year, 1966)
         self.assertEqual(by_id["gcat:610:Janus"].ambiguity, "strict_parent")
         self.assertIn("saturn", STRICT_PARENT_CORE["gcat:610:Janus"])
-        # Historical spelling alias 'Japetus' must be matched under Iapetus (e.g. Verne 1877, Clarke 2001)
+        # Historical spelling/OCR aliases must be matched under canonical moons
         self.assertIn("Japetus", by_id["gcat:608:Iapetus"].tokens)
+        self.assertIn("Calisto", by_id["gcat:504:Callisto"].tokens)
+        self.assertIn("Phobus", by_id["gcat:401:Phobos"].tokens)
+        self.assertIn("Phœbe", by_id["gcat:609:Phoebe"].tokens)
         # Work type classifier distinguishes novels, collections, short stories, and didactic dialogues
         self.assertEqual(classify_work_type("2001: A Space Odyssey"), "novel")
         self.assertEqual(classify_work_type("Tales of Ten Worlds"), "collection")
