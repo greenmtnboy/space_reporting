@@ -37,6 +37,7 @@ from literary_core import (  # noqa: E402
     classify_work_type,
     clean_author_display,
     load_first_editions,
+    load_literary_provenance,
     load_post45_hathitrust_sf,
     load_sf_baseline,
     load_supplemental_books,
@@ -749,6 +750,40 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
             fairy_ids = {r["body_id"] for r in res_fairy["refs"]} if res_fairy else set()
             for uranian_moon in ("gcat:701:Ariel", "gcat:703:Titania", "gcat:704:Oberon", "gcat:705:Miranda"):
                 self.assertNotIn(uranian_moon, fairy_ids)
+
+    def test_literary_provenance_ledger_integrity(self):
+        prov = load_literary_provenance()
+        by_id = {t.body_id: t for t in LITERARY_TARGETS}
+        supp_ids = {b["book_id"] for b in load_supplemental_books()} | {b["book_id"] for b in MODERN_SF_SUPPLEMENT}
+
+        earliest = prov.get("earliest_mentions") or []
+        self.assertGreaterEqual(len(earliest), 33)
+        seen_bodies: set[str] = set()
+        for rec in earliest:
+            bid = rec["body_id"]
+            self.assertIn(bid, by_id, f"Unknown body_id {bid} in literary_provenance.json")
+            self.assertNotIn(bid, seen_bodies, f"Duplicate earliest_mentions entry for {bid}")
+            seen_bodies.add(bid)
+            book_id = rec["book_id"]
+            self.assertTrue(
+                book_id.startswith("ht:") or book_id in supp_ids,
+                f"Provenance book_id {book_id} not grounded in corpus",
+            )
+            yr = rec["year"]
+            self.assertIsInstance(yr, int)
+            dy = by_id[bid].discovery_year
+            if dy is not None:
+                self.assertGreaterEqual(yr, dy, f"Pre-discovery provenance leak: {bid} {yr} < {dy}")
+
+        ruled_out = prov.get("ruled_out_and_caveats") or []
+        self.assertGreaterEqual(len(ruled_out), 8)
+        for item in ruled_out:
+            self.assertTrue(item.get("body_ids"))
+            for bid in item["body_ids"]:
+                self.assertIn(bid, by_id, f"Unknown body_id {bid} in ruled_out_and_caveats")
+        ruled_ids = {r["id"] for r in ruled_out}
+        self.assertIn("pluto-campbell-1930-retrocon", ruled_ids)
+        self.assertIn("kircher-1656-didactic-dialogue", ruled_ids)
 
 
 if __name__ == "__main__":
