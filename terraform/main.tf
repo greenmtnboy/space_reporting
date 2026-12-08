@@ -3,8 +3,10 @@ terraform {
 
   required_providers {
     google = {
-      source  = "hashicorp/google"
-      version = "~> 5.0"
+      source = "hashicorp/google"
+      # Exact pre-incident pin matching committed .terraform.lock.hcl hashes
+      # (see Dec 2026 HashiCorp release-key compromise advisory; do not upgrade until rotation is confirmed).
+      version = "= 5.45.2"
     }
   }
 
