@@ -12,6 +12,31 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": false
+      },
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -86,6 +111,53 @@
         "body_id": "gcat:301:Luna",
         "relationship": "featured",
         "in_title": true
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "hist:states-and-empires-of-the-sun-cyrano-1662",
+    "title": "Comical History of the States and Empires of the Sun",
+    "author": "Cyrano de Bergerac",
+    "author_sort": "Bergerac, Cyrano de",
+    "pub_year": 1662,
+    "work_type": "novel",
+    "source": "Verified Bibliographic Archive",
+    "external_url": "https://en.wikipedia.org/wiki/Comical_History_of_the_States_and_Empires_of_the_Sun",
+    "bodies": [
+      {
+        "body_id": "gcat:001:Mercury",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:002:Venus",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:004:Mars",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:005:Jupiter",
+        "relationship": "mentioned",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:006:Saturn",
+        "relationship": "mentioned",
+        "in_title": false
       }
     ]
   },
@@ -4164,6 +4236,52 @@
     ]
   },
   {
+    "book_id": "pulp:snowbank-orbit-leiber-1962",
+    "title": "The Snowbank Orbit",
+    "author": "Fritz Leiber",
+    "author_sort": "Leiber, Fritz",
+    "pub_year": 1962,
+    "work_type": "short_story",
+    "source": "If: Worlds of Science Fiction (September 1962)",
+    "bodies": [
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "featured",
+        "in_title": false
+      },
+      {
+        "body_id": "gcat:705:Miranda",
+        "relationship": "mentioned",
+        "in_title": false,
+        "matched_alias": "Miranda"
+      },
+      {
+        "body_id": "gcat:701:Ariel",
+        "relationship": "mentioned",
+        "in_title": false,
+        "matched_alias": "Ariel"
+      },
+      {
+        "body_id": "gcat:702:Umbriel",
+        "relationship": "mentioned",
+        "in_title": false,
+        "matched_alias": "Umbriel"
+      },
+      {
+        "body_id": "gcat:703:Titania",
+        "relationship": "mentioned",
+        "in_title": false,
+        "matched_alias": "Titania"
+      },
+      {
+        "body_id": "gcat:704:Oberon",
+        "relationship": "mentioned",
+        "in_title": false,
+        "matched_alias": "Oberon"
+      }
+    ]
+  },
+  {
     "book_id": "wd:Q4396397",
     "title": "A Rose for Ecclesiastes",
     "author": "Roger Zelazny",
@@ -5744,6 +5862,28 @@
       {
         "body_id": "gcat:004:Mars",
         "relationship": "featured",
+        "in_title": false
+      }
+    ]
+  },
+  {
+    "book_id": "hist:berserker-man-saberhagen-1979",
+    "title": "Berserker Man",
+    "author": "Fred Saberhagen",
+    "author_sort": "Saberhagen, Fred",
+    "pub_year": 1979,
+    "work_type": "novel",
+    "source": "Verified Bibliographic Archive",
+    "bodies": [
+      {
+        "body_id": "gcat:705:Miranda",
+        "relationship": "featured",
+        "in_title": false,
+        "matched_alias": "Miranda"
+      },
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "mentioned",
         "in_title": false
       }
     ]
