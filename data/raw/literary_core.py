@@ -226,6 +226,13 @@ MODERN_SF_SUPPLEMENT: tuple[dict[str, Any], ...] = (
             ("gcat:002:Venus", "mentioned", False),
             ("gcat:705:Miranda", "featured", False),
             ("gcat:606:Titan", "mentioned", False),
+            ("gcat:504:Callisto", "mentioned", False),
+            ("gcat:005:Jupiter", "mentioned", False),
+            ("gcat:006:Saturn", "mentioned", False),
+            ("gcat:703:Titania", "mentioned", False),
+            ("gcat:801:Triton", "mentioned", False),
+            ("gcat:401:Phobos", "mentioned", False),
+            ("gcat:402:Deimos", "mentioned", False),
         ],
     },
     {
@@ -438,6 +445,9 @@ def stubby_path(htid: str) -> str:
     return f"{prefix}/{sub}/{prefix}.{clean}.json.bz2"
 
 
+_GEN_SUFFIX_RE = re.compile(r"(?:,\s*|\s+)(Jr|Sr|II|III|IV)\.?$", re.I)
+
+
 def clean_author_display(raw: str) -> str:
     s = raw.strip()
     s = re.sub(r"(?<!\b[A-Z])\.$", "", s).strip()
@@ -446,16 +456,20 @@ def clean_author_display(raw: str) -> str:
     # Handle "Benford, Gregory and David Brin" -> "Gregory Benford & David Brin"
     if " and " in s and "," in s.split(" and ", 1)[0]:
         first, rest = s.split(" and ", 1)
-        parts = [p.strip() for p in first.split(",", 1)]
-        if len(parts) == 2 and parts[0] and parts[1]:
-            first_fmt = f"{parts[1]} {parts[0]}"
-            return f"{first_fmt} & {rest.strip()}"
+        return f"{clean_author_display(first)} & {clean_author_display(rest)}"
+    # Preserve generational suffix ("Jr.", "Sr.", "III") at the end instead of flipping it to the front
+    suffix = ""
+    m_suf = _GEN_SUFFIX_RE.search(s)
+    if m_suf:
+        suf_tok = m_suf.group(1)
+        suffix = f" {suf_tok}." if suf_tok.lower() in ("jr", "sr") else f" {suf_tok.upper()}"
+        s = s[: m_suf.start()].strip()
     # Handle "Clarke, Arthur C." -> "Arthur C. Clarke"
     if "," in s:
         parts = [p.strip() for p in s.split(",", 1)]
         if len(parts) == 2 and parts[0] and parts[1]:
-            return f"{parts[1]} {parts[0]}"
-    return s
+            return f"{parts[1]} {parts[0]}{suffix}".strip()
+    return f"{s}{suffix}".strip()
 
 
 VALID_WORK_TYPES = frozenset({"novel", "short_story", "collection", "didactic_dialogue"})
@@ -483,7 +497,49 @@ def clean_title_display(raw: str) -> str:
     return s.strip()
 
 
-def _dedup_key(title: str, author: str) -> tuple[str, str]:
+_SURNAME_PARTICLES = frozenset({"van", "von", "le", "la", "de", "del", "di", "du", "da", "st", "saint"})
+# Verified pen-name / real-name equivalences where the same novel appears under both names
+_AUTHOR_PSEUDONYMS: dict[str, str] = {
+    "youd": "christopher",  # Samuel Youd = John Christopher (The Lotus Caves, 1969)
+}
+# Verified alternate-title equivalences for the exact same novel (normalized title, canonical surname)
+_ALT_TITLE_CANONICAL: dict[tuple[str, str], tuple[str, str]] = {
+    ("pawns of null a", "vogt"): ("players of null a", "vogt"),  # A. E. van Vogt (1948/1956)
+    ("mass effect revelation", "karpyshyn"): ("revelation", "karpyshyn"),  # Drew Karpyshyn (2007)
+}
+
+
+def _extract_author_surnames(author: str) -> tuple[str, ...]:
+    """Return sorted canonical author surnames, resilient to 'Last, First', 'First Last, Jr.',
+    compound particles ('van Vogt' / 'Vogt, A. E. van', 'Le Guin' / 'Guin, Ursula K. Le'),
+    co-author order ('Benford & Brin' vs 'Brin & Benford'), and known pen names."""
+    if not author:
+        return ("",)
+    chunks = re.split(r"\s*(?:&|;|\band\b)\s*", author.strip(), flags=re.I)
+    surnames: set[str] = set()
+    for chunk in chunks:
+        c = chunk.strip()
+        if not c:
+            continue
+        c = _GEN_SUFFIX_RE.sub("", c).strip()
+        if "," in c:
+            # "Van Vogt, A. E." / "Le Guin, Ursula K." / "Vogt, A. E. van"
+            raw_last = c.split(",", 1)[0]
+            toks = re.findall(r"[a-z0-9]+", raw_last.lower())
+            while len(toks) > 1 and toks[0] in _SURNAME_PARTICLES:
+                toks = toks[1:]
+            surname = toks[-1] if toks else ""
+        else:
+            # "Kurt Vonnegut" / "A. E. van Vogt" / "Ursula K. Le Guin"
+            toks = re.findall(r"[a-z0-9]+", c.lower())
+            surname = toks[-1] if toks else ""
+        if surname:
+            surname = _AUTHOR_PSEUDONYMS.get(surname, surname)
+            surnames.add(surname)
+    return tuple(sorted(surnames)) if surnames else ("",)
+
+
+def _normalize_dedup_title(title: str) -> str:
     base = title.strip()
     # Strip long subtitles after ":" or ";" so identical works with/without subtitles deduplicate,
     # while keeping short prefixes like "2001: a space odyssey" intact.
@@ -495,8 +551,28 @@ def _dedup_key(title: str, author: str) -> tuple[str, str]:
                 break
     t = re.sub(r"[^a-z0-9]+", " ", base.lower()).strip()
     t = re.sub(r"^(the|a|an)\s+", "", t)
-    a = re.sub(r"[^a-z0-9]+", " ", author.lower()).strip().split(" ")[0] if author else ""
-    return (t[:48], a)
+    return t[:48]
+
+
+def _dedup_keys(title: str, author: str) -> list[tuple[str, str]]:
+    """Return all canonical (normalized_title, surname) dedup keys for a work so co-authored
+    and alternate-title records match reliably across HTRC, Post45, and Wikidata."""
+    full_t = re.sub(r"[^a-z0-9]+", " ", (title or "").lower()).strip()
+    full_t = re.sub(r"^(the|a|an)\s+", "", full_t)[:48]
+    t = _normalize_dedup_title(title)
+    keys: list[tuple[str, str]] = []
+    for surname in _extract_author_surnames(author):
+        if (full_t, surname) in _ALT_TITLE_CANONICAL:
+            k = _ALT_TITLE_CANONICAL[(full_t, surname)]
+        else:
+            k = _ALT_TITLE_CANONICAL.get((t, surname), (t, surname))
+        if k not in keys:
+            keys.append(k)
+    return keys
+
+
+def _dedup_key(title: str, author: str) -> tuple[str, str]:
+    return _dedup_keys(title, author)[0]
 
 
 def _parse_pub_year(val: Any) -> int | None:
@@ -799,11 +875,11 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
         title = (r.get("Volume Title") or "").strip()
         if not htid or not title or htid in seen_htids:
             continue
-        dk = _dedup_key(title, author)
-        if dk in seen_works:
+        dks = _dedup_keys(title, author)
+        if any(dk in seen_works for dk in dks):
             continue
         seen_htids.add(htid)
-        seen_works.add(dk)
+        seen_works.update(dks)
         candidates.append((htid, author, title))
 
     # Phase 1b: append Post45 x Hathifiles verified SF volumes (with exact ISFDB first_pub_year)
@@ -813,11 +889,11 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
         title = p45["title"]
         if htid in seen_htids:
             continue
-        dk = _dedup_key(title, author)
-        if dk in seen_works:
+        dks = _dedup_keys(title, author)
+        if any(dk in seen_works for dk in dks):
             continue
         seen_htids.add(htid)
-        seen_works.add(dk)
+        seen_works.update(dks)
         if p45["pub_year"] is not None and htid not in first_editions:
             first_editions[htid] = {
                 "first_pub_year": p45["pub_year"],
@@ -838,19 +914,20 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
             if not res:
                 continue
             b = res["book"]
-            dk = _dedup_key(b["title"], b["author_sort"])
+            dks = _dedup_keys(b["title"], f"{b['author_sort']} & {b['author']}")
             books_list.append(b)
             refs_list.extend(res["refs"])
-            books_by_dk[dk] = b
+            for dk in dks:
+                books_by_dk[dk] = b
             ref_keys_by_book[b["book_id"]] = {r["body_id"] for r in res["refs"]}
 
     # Phase 3a: Layer automated Wikipedia / Wikidata / Open Library supplemental works
     # (closes pre-1865 classic, 20th-century non-HTRC, and 2010–2026 modern SF gaps)
     for entry in load_supplemental_books():
-        dk = _dedup_key(entry["title"], entry["author_sort"])
+        dks = _dedup_keys(entry["title"], f"{entry['author_sort']} & {entry.get('author') or ''}")
         pub_year = entry.get("pub_year")
         src = str(entry.get("source") or "Wikipedia / Wikidata")
-        existing_book = books_by_dk.get(dk)
+        existing_book = next((books_by_dk[dk] for dk in dks if dk in books_by_dk), None)
         if existing_book is not None:
             # Backfill missing first_pub_year on HathiTrust volume if Wikidata/OL has a valid earlier year
             if (
@@ -861,6 +938,42 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
                 existing_book["first_pub_year"] = pub_year
                 existing_book["pub_year"] = pub_year
                 existing_book["first_pub_year_source"] = src
+            # Merge any missing body references from the duplicate record (e.g. The Lathe of Heaven -> Luna + Mars)
+            bid_existing = existing_book["book_id"]
+            existing_set = ref_keys_by_book.setdefault(bid_existing, set())
+            merged = 0
+            eff_year = existing_book.get("pub_year") or pub_year
+            for b_info in entry.get("bodies") or []:
+                body_id = b_info.get("body_id")
+                if not body_id or body_id in existing_set:
+                    continue
+                target = TARGET_BY_ID.get(body_id)
+                if not target:
+                    continue
+                if target.discovery_year is not None and isinstance(eff_year, int) and eff_year < target.discovery_year:
+                    continue
+                existing_set.add(body_id)
+                refs_list.append(
+                    {
+                        "book_id": bid_existing,
+                        "body_id": body_id,
+                        "body_name": target.name,
+                        "body_category": target.category,
+                        "relationship": b_info.get("relationship") or "mentioned",
+                        "mention_count": None,
+                        "page_count": None,
+                        "parent_cue_pages": 0,
+                        "confidence": 1.0,
+                        "in_title": bool(b_info.get("in_title")),
+                        "source": src,
+                        "matched_alias": b_info.get("matched_alias"),
+                    }
+                )
+                merged += 1
+            if merged:
+                existing_book["referenced_body_count"] = len(existing_set)
+            for dk in dks:
+                books_by_dk.setdefault(dk, existing_book)
             continue
 
         entry_refs: list[dict[str, Any]] = []
@@ -912,14 +1025,15 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
             }
             books_list.append(book_rec)
             refs_list.extend(entry_refs)
-            books_by_dk[dk] = book_rec
+            for dk in dks:
+                books_by_dk[dk] = book_rec
             ref_keys_by_book[book_rec["book_id"]] = seen_bids
 
     # Phase 3b: Layer curated landmark MODERN_SF_SUPPLEMENT (merging extra multi-world links
     # like Blue Mars -> Miranda or Leviathan Wakes -> Ceres/Eros/Phoebe onto existing entries!)
     for entry in MODERN_SF_SUPPLEMENT:
-        dk = _dedup_key(entry["title"], entry["author_sort"])
-        existing_book = books_by_dk.get(dk)
+        dks = _dedup_keys(entry["title"], f"{entry['author_sort']} & {entry.get('author') or ''}")
+        existing_book = next((books_by_dk[dk] for dk in dks if dk in books_by_dk), None)
         if existing_book is not None:
             bid_existing = existing_book["book_id"]
             existing_set = ref_keys_by_book.setdefault(bid_existing, set())
@@ -996,7 +1110,8 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
             }
             books_list.append(book_rec)
             refs_list.extend(entry_refs)
-            books_by_dk[dk] = book_rec
+            for dk in dks:
+                books_by_dk[dk] = book_rec
             ref_keys_by_book[book_rec["book_id"]] = seen_bids
 
     # Sort deterministically for clean diffs & Parquet compression

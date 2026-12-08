@@ -33,7 +33,9 @@ from literary_core import (  # noqa: E402
     TARGETS as LITERARY_TARGETS,
     _analyze_volume,
     _dedup_key,
+    _dedup_keys,
     classify_work_type,
+    clean_author_display,
     load_first_editions,
     load_post45_hathitrust_sf,
     load_sf_baseline,
@@ -413,6 +415,48 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
             _dedup_key("2001: a space odyssey", "Clarke, Arthur C."),
             _dedup_key("2010: odyssey two", "Clarke, Arthur C."),
         )
+        # Compound surnames, Jr. suffixes, co-author order, pen names, and alternate titles deduplicate cleanly
+        self.assertEqual(_dedup_key("Slan", "Van Vogt, A. E."), _dedup_key("Slan", "Vogt, A. E. van"))
+        self.assertEqual(
+            _dedup_key("The lathe of heaven", "Le Guin, Ursula K."),
+            _dedup_key("The Lathe of Heaven", "Guin, Ursula K. Le"),
+        )
+        self.assertEqual(
+            _dedup_key("The sirens of Titan", "Vonnegut, Kurt"),
+            _dedup_key("The Sirens of Titan", "Kurt Vonnegut, Jr."),
+        )
+        self.assertEqual(
+            _dedup_key("Back to the Moon", "Homer H. Hickam, Jr."),
+            _dedup_key("Back to the Moon", "Hickam, Homer"),
+        )
+        self.assertEqual(
+            _dedup_key("Heart of the comet", "Benford, Gregory and David Brin"),
+            _dedup_key("Heart of the Comet", "Brin, David & Benford, Gregory"),
+        )
+        self.assertTrue(
+            set(_dedup_keys("Moon Ahead", "Greener, Leslie"))
+            & set(_dedup_keys("Moon Ahead", "Hutchinson, John & Greener, Leslie"))
+        )
+        self.assertEqual(
+            _dedup_key("The lotus caves", "Christopher, John"),
+            _dedup_key("The Lotus Caves", "Youd, Samuel"),
+        )
+        self.assertEqual(
+            _dedup_key("The players of Null-A", "Van Vogt, A. E."),
+            _dedup_key("The Pawns of Null-A", "Vogt, A. E. van"),
+        )
+        self.assertEqual(
+            _dedup_key("Mass Effect: Revelation", "Karpyshyn, Drew"),
+            _dedup_key("Revelation", "Karpyshyn, Drew"),
+        )
+        # Distinct authors sharing a title must NOT collide
+        self.assertNotEqual(
+            _dedup_key("Breaking Strain", "Preuss, Paul"),
+            _dedup_key("Breaking Strain", "Clarke, Arthur C."),
+        )
+        self.assertEqual(clean_author_display("Homer H. Hickam, Jr."), "Homer H. Hickam Jr.")
+        self.assertEqual(clean_author_display("Campbell, John W., Jr."), "John W. Campbell Jr.")
+        self.assertEqual(clean_author_display("Kurt Vonnegut, Jr."), "Kurt Vonnegut Jr.")
 
         # Checked-in first-edition lookup table integrity
         fe = load_first_editions()
