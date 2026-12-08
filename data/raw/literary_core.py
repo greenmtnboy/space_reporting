@@ -431,6 +431,21 @@ def load_sf_baseline() -> dict[str, Any]:
         return {}
 
 
+PROVENANCE_PATH = Path(__file__).resolve().parent / "literary_provenance.json"
+
+
+def load_literary_provenance() -> dict[str, Any]:
+    """Load the structured provenance ledger documenting verified earliest mentions,
+    ruled-out counterexamples, translation caveats, and pipeline audits."""
+    if not PROVENANCE_PATH.is_file():
+        return {"earliest_mentions": [], "ruled_out_and_caveats": [], "pipeline_audits": []}
+    try:
+        data = json.loads(PROVENANCE_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
 def _cache_dir() -> Path:
     env = os.environ.get("LITERARY_CACHE_DIR") or os.environ.get("GCAT_CACHE_DIR")
     base = Path(env) / "htrc_ef_v25" if env else Path.home() / ".cache" / "space_reporting" / "htrc_ef_v25"
