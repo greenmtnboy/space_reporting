@@ -5749,6 +5749,28 @@
     ]
   },
   {
+    "book_id": "hist:berserker-man-saberhagen-1979",
+    "title": "Berserker Man",
+    "author": "Fred Saberhagen",
+    "author_sort": "Saberhagen, Fred",
+    "pub_year": 1979,
+    "work_type": "novel",
+    "source": "Verified Bibliographic Archive",
+    "bodies": [
+      {
+        "body_id": "gcat:705:Miranda",
+        "relationship": "featured",
+        "in_title": false,
+        "matched_alias": "Miranda"
+      },
+      {
+        "body_id": "gcat:007:Uranus",
+        "relationship": "mentioned",
+        "in_title": false
+      }
+    ]
+  },
+  {
     "book_id": "p45ol:5872",
     "title": "Operation Misfit",
     "author": "E. Hoffmann Price",
