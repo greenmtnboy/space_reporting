@@ -6652,72 +6652,6 @@
     ]
   },
   {
-    "book_id": "wd:Q970160",
-    "title": "Mars trilogy",
-    "author": "Kim Stanley Robinson",
-    "author_sort": "Robinson, Kim Stanley",
-    "pub_year": 1992,
-    "source": "Wikipedia / Wikidata",
-    "external_url": "https://en.wikipedia.org/wiki/Mars_trilogy",
-    "bodies": [
-      {
-        "body_id": "gcat:001:Mercury",
-        "relationship": "featured",
-        "in_title": false
-      },
-      {
-        "body_id": "gcat:002:Venus",
-        "relationship": "featured",
-        "in_title": false
-      },
-      {
-        "body_id": "gcat:004:Mars",
-        "relationship": "featured",
-        "in_title": true
-      },
-      {
-        "body_id": "gcat:005:Jupiter",
-        "relationship": "featured",
-        "in_title": false
-      },
-      {
-        "body_id": "gcat:006:Saturn",
-        "relationship": "featured",
-        "in_title": false
-      },
-      {
-        "body_id": "gcat:401:Phobos",
-        "relationship": "featured",
-        "in_title": false
-      },
-      {
-        "body_id": "gcat:402:Deimos",
-        "relationship": "featured",
-        "in_title": false
-      },
-      {
-        "body_id": "gcat:504:Callisto",
-        "relationship": "featured",
-        "in_title": false
-      },
-      {
-        "body_id": "gcat:703:Titania",
-        "relationship": "featured",
-        "in_title": false
-      },
-      {
-        "body_id": "gcat:705:Miranda",
-        "relationship": "featured",
-        "in_title": false
-      },
-      {
-        "body_id": "gcat:801:Triton",
-        "relationship": "featured",
-        "in_title": false
-      }
-    ]
-  },
-  {
     "book_id": "p45ol:1518",
     "title": "Mining the Oort",
     "author": "Frederik Pohl",
@@ -7878,22 +7812,6 @@
     "pub_year": 2003,
     "source": "Wikipedia / Wikidata",
     "external_url": "https://en.wikipedia.org/wiki/Ilium_%28novel%29",
-    "bodies": [
-      {
-        "body_id": "gcat:004:Mars",
-        "relationship": "featured",
-        "in_title": false
-      }
-    ]
-  },
-  {
-    "book_id": "wd:Q692326",
-    "title": "Ilium/Olympos",
-    "author": "Dan Simmons",
-    "author_sort": "Simmons, Dan",
-    "pub_year": 2003,
-    "source": "Wikipedia / Wikidata",
-    "external_url": "https://en.wikipedia.org/wiki/Ilium/Olympos",
     "bodies": [
       {
         "body_id": "gcat:004:Mars",
