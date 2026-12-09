@@ -628,6 +628,85 @@ def connect_and_register(sources: dict[str, tuple[int, int]]):
     return con
 
 
+def query_rocket_stages(con) -> dict[str, list[dict]]:
+    """Aggregate canonical stage specs per vehicle (including burn duration)."""
+    rocket_stages: dict[str, list[dict]] = defaultdict(list)
+    seen_stage_key: set[tuple[str, str, str]] = set()
+    for (
+        vname,
+        st_no,
+        st_name,
+        mult,
+        eng_name,
+        eng_cnt,
+        st_thrust,
+        st_len,
+        st_diam,
+        st_dur,
+    ) in con.execute("""
+        SELECT lvs.name, lvs.stage_no, lvs.stage_name, max(lvs.multiplicity) AS mult,
+               any_value(st.engine_name) AS eng_name, max(st.engine_count) AS eng_cnt,
+               max(st.thrust) AS thrust, max(st.length) AS length, max(st.diameter) AS diameter,
+               max(st.duration) AS duration
+        FROM lvs_info lvs
+        LEFT JOIN stages st ON lvs.stage_name = st.name
+        WHERE lvs.stage_name IS NOT NULL AND lvs.stage_name != '-'
+          AND coalesce(lvs.dummy, '-') = '-'
+        GROUP BY 1, 2, 3
+        ORDER BY 1, 2, 3
+    """).fetchall():
+        key = (vname, str(st_no), st_name)
+        if key in seen_stage_key:
+            continue
+        seen_stage_key.add(key)
+        rocket_stages[vname].append(
+            {
+                "stage_no": clean_str(st_no) or "1",
+                "stage_name": st_name,
+                "multiplicity": clean_int(mult) or 1,
+                "engine_name": clean_str(eng_name),
+                "engine_count": clean_int(eng_cnt),
+                "thrust_kn": clean_num(st_thrust, 1),
+                "length_m": clean_num(st_len, 2),
+                "diameter_m": clean_num(st_diam, 2),
+                "burn_duration_s": clean_num(st_dur, 1),
+            }
+        )
+    return rocket_stages
+
+
+def query_engine_units_flown(con) -> dict[str, int]:
+    """Sum total physical engine units flown across orbital / deep-space launches.
+
+    Deduplicates per (launch_id, stage_no, stage_name) before multiplying stage
+    multiplicity by engine_count so multi-row lvs_info entries never double-count.
+    """
+    units: dict[str, int] = {}
+    for ename, total in con.execute("""
+        WITH launch_stage_engines AS (
+            SELECT
+                l.id AS launch_id,
+                lvs.stage_no,
+                lvs.stage_name,
+                st.engine_name,
+                max(coalesce(lvs.multiplicity, 1)) * max(coalesce(st.engine_count, 0)) AS stage_units
+            FROM launch l
+            JOIN lvs_info lvs
+              ON l.vehicle_name = lvs.name AND l.vehicle_variant = lvs.variant
+            JOIN stages st ON lvs.stage_name = st.name
+            WHERE substr(l._launch_code, 1, 1) IN ('O', 'D', 'X')
+              AND st.engine_name IS NOT NULL AND st.engine_name != '-'
+              AND coalesce(lvs.dummy, '-') = '-'
+            GROUP BY 1, 2, 3, 4
+        )
+        SELECT engine_name, coalesce(sum(stage_units), 0)::BIGINT AS engines_flown
+        FROM launch_stage_engines
+        GROUP BY 1
+    """).fetchall():
+        units[ename] = int(total)
+    return units
+
+
 def collect_all(sources: dict[str, tuple[int, int]], started: str) -> tuple[dict, dict]:
     con = connect_and_register(sources)
     try:
@@ -841,36 +920,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
     """).fetchall():
         rocket_yearly[vname].append({"year": int(yr), "launches": int(tot), "successes": int(suc)})
 
-    # Stages & engines per rocket
-    rocket_stages: dict[str, list[dict]] = defaultdict(list)
-    seen_stage_key: set[tuple[str, str, str]] = set()
-    for vname, st_no, st_name, mult, eng_name, eng_cnt, st_thrust, st_len, st_diam in con.execute("""
-        SELECT lvs.name, lvs.stage_no, lvs.stage_name, max(lvs.multiplicity) AS mult,
-               any_value(st.engine_name) AS eng_name, max(st.engine_count) AS eng_cnt,
-               max(st.thrust) AS thrust, max(st.length) AS length, max(st.diameter) AS diameter
-        FROM lvs_info lvs
-        LEFT JOIN stages st ON lvs.stage_name = st.name
-        WHERE lvs.stage_name IS NOT NULL AND lvs.stage_name != '-'
-          AND coalesce(lvs.dummy, '-') = '-'
-        GROUP BY 1, 2, 3
-        ORDER BY 1, 2, 3
-    """).fetchall():
-        key = (vname, str(st_no), st_name)
-        if key in seen_stage_key:
-            continue
-        seen_stage_key.add(key)
-        rocket_stages[vname].append(
-            {
-                "stage_no": clean_str(st_no) or "1",
-                "stage_name": st_name,
-                "multiplicity": clean_int(mult) or 1,
-                "engine_name": clean_str(eng_name),
-                "engine_count": clean_int(eng_cnt),
-                "thrust_kn": clean_num(st_thrust, 1),
-                "length_m": clean_num(st_len, 2),
-                "diameter_m": clean_num(st_diam, 2),
-            }
-        )
+    # Stages & engines per rocket (includes burn_duration_s for propulsion consumers)
+    rocket_stages = query_rocket_stages(con)
 
     # Top launch sites & orgs per rocket
     rocket_sites_raw: dict[str, list[tuple[str, int]]] = defaultdict(list)
@@ -943,6 +994,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         GROUP BY 1
     """).fetchall():
         engine_flights[ename] = (int(n), int(s))
+
+    engine_units_flown = query_engine_units_flown(con)
 
     engine_stages: dict[str, list[str]] = defaultdict(list)
     for ename, sname in con.execute("""
@@ -1376,6 +1429,7 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
                 "stage_roles": resolve_engine_stage_roles(ename, clean_str(row[13])),
                 "orbital_flights": flights,
                 "orbital_successes": successes,
+                "engines_flown": engine_units_flown.get(ename, 0),
                 "vehicles": vehs,
                 "stages": engine_stages.get(ename, [])[:12],
             }
