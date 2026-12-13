@@ -12,6 +12,7 @@ import shutil
 import sys
 import tempfile
 import time
+import unicodedata
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -131,6 +132,66 @@ def prune_old_releases(keep: str) -> None:
     for entry in CACHE_DIR.iterdir():
         if entry.is_dir() and entry.name != keep:
             shutil.rmtree(entry, ignore_errors=True)
+
+
+_TEX_COMBINING = {
+    "'": "\u0301",  # acute: \'e -> é
+    "`": "\u0300",  # grave: \`a -> à
+    '"': "\u0308",  # diaeresis: \"o, \"{u} -> ö, ü
+    "^": "\u0302",  # circumflex: \^o -> ô
+    "~": "\u0303",  # tilde: \~n -> ñ
+    "=": "\u0304",  # macron: \=a -> ā
+    ",": "\u0327",  # GCAT cedilla shorthand: \,c -> ç
+}
+_TEX_ALPHA_COMBINING = {
+    "c": "\u0327",  # cedilla: \c{c} -> ç
+    "v": "\u030c",  # caron: \v{s} -> š
+    "u": "\u0306",  # breve: \u{g} -> ğ
+    "r": "\u030a",  # ring above: \r{a} -> å
+}
+_TEX_PUNCT_RE = re.compile(r"\\(['\"`^~=,\.])(?:\{([A-Za-z])\}|([A-Za-z]))")
+_TEX_ALPHA_RE = re.compile(r"\\([cvur])\{([A-Za-z])\}")
+_TEX_SPECIAL_RE = re.compile(r"\\(aa|AA|ss|o|O|l|L)(?:\{\}|(?=[^A-Za-z]|$))")
+_TEX_SPECIAL_MAP = {
+    "aa": "å",
+    "AA": "Å",
+    "ss": "ß",
+    "o": "ø",
+    "O": "Ø",
+    "l": "ł",
+    "L": "Ł",
+}
+
+
+def decode_gcat_tex(value: str) -> str:
+    """
+    Decode GCAT's TeX-style ASCII diacritic escapes into NFC Unicode.
+
+    Examples:
+        "Soci\\'et\\'e Europ\\'eene" -> "Société Européenne"
+        "K\\\"oln" -> "Köln"
+        "M\\\"{u}nchen" -> "München"
+        "A\\,cao" -> "Ação"
+    """
+    if "\\" not in value:
+        return value
+
+    def _sub_punct(m: re.Match[str]) -> str:
+        cmd, braced, bare = m.group(1), m.group(2), m.group(3)
+        letter = braced or bare
+        comb = _TEX_COMBINING.get(cmd)
+        if not comb:
+            return m.group(0)
+        return unicodedata.normalize("NFC", letter + comb)
+
+    def _sub_alpha(m: re.Match[str]) -> str:
+        cmd, letter = m.group(1), m.group(2)
+        return unicodedata.normalize("NFC", letter + _TEX_ALPHA_COMBINING[cmd])
+
+    value = _TEX_PUNCT_RE.sub(_sub_punct, value)
+    value = _TEX_ALPHA_RE.sub(_sub_alpha, value)
+    value = _TEX_SPECIAL_RE.sub(lambda m: _TEX_SPECIAL_MAP[m.group(1)], value)
+    return value
 
 
 def is_blank(value: str) -> bool:
@@ -254,7 +315,7 @@ def clean_tsv_content(raw_bytes: io.BytesIO, layout: Layout) -> io.BytesIO:
         if not line or line.startswith("#"):
             continue
         row_reader = csv.reader(io.StringIO(line), delimiter="\t")
-        data_rows.append([field.strip() for field in next(row_reader)])
+        data_rows.append([decode_gcat_tex(field.strip()) for field in next(row_reader)])
 
     problems = layout.misfits(data_rows)
     if problems:
