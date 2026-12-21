@@ -10,6 +10,7 @@ import re
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import duckdb
 import pyarrow as pa
@@ -750,6 +751,38 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
             fairy_ids = {r["body_id"] for r in res_fairy["refs"]} if res_fairy else set()
             for uranian_moon in ("gcat:701:Ariel", "gcat:703:Titania", "gcat:704:Oberon", "gcat:705:Miranda"):
                 self.assertNotIn(uranian_moon, fairy_ids)
+
+    def test_uranian_moon_mentions_without_generated_catalog(self):
+        import literary_core
+
+        # Exercise both ingest tables with no remote workset or generated supplement.
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(literary_core, "SUPPLEMENTAL_BOOKS_PATH", Path(tmp) / "missing.json"),
+            patch.object(literary_core, "_cache_dir", return_value=Path(tmp)),
+            patch.object(literary_core, "load_post45_hathitrust_sf", return_value=[]),
+            patch("urllib.request.urlopen") as workset,
+        ):
+            workset.return_value.read.return_value = b""
+            books, refs = literary_core.build_literary_tables()
+
+        key = "hist:planetes-geantes-le-faure-graffigny-1891"
+        self.assertEqual([b["pub_year"] for b in books.to_pylist() if b["book_id"] == key], [1891])
+        expected = {
+            "gcat:701:Ariel": "Ariel",
+            "gcat:702:Umbriel": "Umbriel",
+            "gcat:703:Titania": "Titania",
+            "gcat:704:Oberon": "Obéron",
+        }
+        rows = [r for r in refs.to_pylist() if r["book_id"] == key]
+        self.assertEqual(len(rows), 4)
+        self.assertEqual({r["body_id"]: r["matched_alias"] for r in rows}, expected)
+        self.assertTrue(all(r["relationship"] == "mentioned" for r in rows))
+        ledger = load_literary_provenance()["earliest_mentions"]
+        self.assertEqual(
+            {r["body_id"]: r["year"] for r in ledger if r["book_id"] == key},
+            dict.fromkeys(expected, 1891),
+        )
 
     def test_literary_provenance_ledger_integrity(self):
         prov = load_literary_provenance()

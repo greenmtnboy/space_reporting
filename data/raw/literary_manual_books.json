@@ -1,0 +1,38 @@
+[
+  {
+    "book_id": "hist:planetes-geantes-le-faure-graffigny-1891",
+    "title": "Les Planètes géantes et les comètes",
+    "author": "Georges Le Faure and Henri de Graffigny",
+    "author_sort": "Le Faure, Georges and Graffigny, Henri de",
+    "pub_year": 1891,
+    "work_type": "novel",
+    "source": "Project Gutenberg #22078",
+    "external_url": "https://www.gutenberg.org/files/22078/22078-h/22078-h.htm#:~:text=leur%20conservant%20le%20nom",
+    "bodies": [
+      {
+        "body_id": "gcat:701:Ariel",
+        "relationship": "mentioned",
+        "in_title": false,
+        "matched_alias": "Ariel"
+      },
+      {
+        "body_id": "gcat:702:Umbriel",
+        "relationship": "mentioned",
+        "in_title": false,
+        "matched_alias": "Umbriel"
+      },
+      {
+        "body_id": "gcat:703:Titania",
+        "relationship": "mentioned",
+        "in_title": false,
+        "matched_alias": "Titania"
+      },
+      {
+        "body_id": "gcat:704:Oberon",
+        "relationship": "mentioned",
+        "in_title": false,
+        "matched_alias": "Obéron"
+      }
+    ]
+  }
+]
