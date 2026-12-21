@@ -365,6 +365,7 @@ STRICT_PARENT_CORE: dict[str, frozenset[str]] = {
 
 TARGET_BY_ID = {t.body_id: t for t in TARGETS}
 FIRST_EDITIONS_PATH = Path(__file__).resolve().parent / "literary_first_editions.json"
+MANUAL_BOOKS_PATH = Path(__file__).resolve().parent / "literary_manual_books.json"
 SUPPLEMENTAL_BOOKS_PATH = Path(__file__).resolve().parent / "literary_supplemental_books.json"
 POST45_HT_SF_PATH = Path(__file__).resolve().parent / "literary_post45_hathitrust_sf.tsv"
 SF_BASELINE_PATH = Path(__file__).resolve().parent / "literary_sf_baseline.json"
@@ -382,14 +383,15 @@ def load_first_editions() -> dict[str, dict[str, Any]]:
 
 
 def load_supplemental_books() -> list[dict[str, Any]]:
-    """Load checked-in Wikipedia / Wikidata / Post45 supplemental SF works."""
+    """Load verified records first so catalog regeneration cannot replace them."""
+    manual = json.loads(MANUAL_BOOKS_PATH.read_text(encoding="utf-8"))
     if not SUPPLEMENTAL_BOOKS_PATH.is_file():
-        return []
+        return manual
     try:
         data = json.loads(SUPPLEMENTAL_BOOKS_PATH.read_text(encoding="utf-8"))
-        return data if isinstance(data, list) else []
-    except Exception:
-        return []
+        return manual + data if isinstance(data, list) else manual
+    except (OSError, ValueError):
+        return manual
 
 
 def load_post45_hathitrust_sf() -> list[dict[str, Any]]:
