@@ -6,7 +6,9 @@
 
 # Column reference: https://planet4589.org/space/gcat/data/cat/satcat.html
 
-from ingest_core import Layout, emit, ingest_gcat_file
+import pyarrow as pa
+
+from ingest_core import Layout, emit, ingest_gcat_file, is_blank
 
 SATCAT_HEADERS = [
     "JCAT", "Satcat", "Launch_Tag", "Piece", "Type", "Name", "PLName",
@@ -27,5 +29,20 @@ SATCAT_LAYOUT = Layout(
     code_columns=["Owner", "State", "Manufacturer"],
 )
 
+
+def drop_reserved_rows(table: pa.Table) -> pa.Table:
+    """
+    Drop catalog numbers GCAT has listed but not filled in: '-' in every column
+    but JCAT (S69475 in the 2026 Dec 24 data). They describe no object, and their
+    '-' launch tag matches no launch.
+    """
+    columns = [table.column(n).to_pylist() for n in table.schema.names if n != "JCAT"]
+    keep = [
+        any(value is not None and not is_blank(str(value)) for value in row)
+        for row in zip(*columns)
+    ]
+    return table.filter(pa.array(keep, type=pa.bool_()))
+
+
 if __name__ == "__main__":
-    emit(ingest_gcat_file("tsv/cat/satcat.tsv", SATCAT_LAYOUT))
+    emit(drop_reserved_rows(ingest_gcat_file("tsv/cat/satcat.tsv", SATCAT_LAYOUT)))
