@@ -11,8 +11,25 @@ RAW_DIR = Path(__file__).resolve().parents[1]
 if str(RAW_DIR) not in sys.path:
     sys.path.insert(0, str(RAW_DIR))
 
+import pyarrow as pa
+
+import ingest_satcat
 import ingest_sbdb
 import ingest_worlds
+
+
+class TestSatcatIngest(unittest.TestCase):
+    def test_reserved_catalog_numbers_are_dropped(self) -> None:
+        table = pa.table(
+            {
+                "JCAT": ["S00001", "S69475", "S69476"],
+                "Launch_Tag": ["1957 ALP", "-", "-"],
+                "Name": ["Sputnik", "-", "Unidentified"],
+                "Mass": [7790.0, None, None],
+            }
+        )
+        kept = ingest_satcat.drop_reserved_rows(table)
+        self.assertEqual(kept.column("JCAT").to_pylist(), ["S00001", "S69476"])
 
 
 class TestWorldsIngest(unittest.TestCase):
