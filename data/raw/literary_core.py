@@ -7,8 +7,9 @@ Phase 1 (Discover SF):
 
 Phase 2 (Narrow HathiTrust EF v2.5 scan + disambiguation):
   - Downloads page-level Extracted Features v2.5 `.json.bz2` files (CC BY 4.0)
-    directly from `data.analytics.hathitrust.org/features-2025.04/` with a local
-    disk cache so repeat runs finish in seconds.
+    from HTRC's `features-2025.04/` tree (`EF_BASES`) with a local disk cache so
+    repeat runs finish in seconds. A volume HTRC does not hold is skipped; one
+    that cannot be fetched fails the build rather than going missing from it.
   - Matches ~45 off-world Solar System bodies (planets, moons, dwarf planets,
     asteroids, and comets) mapped directly to canonical `celestial_bodies.body_id`s.
   - Disambiguates mythological / geographic / OCR false positives using Penn
@@ -26,10 +27,13 @@ from __future__ import annotations
 import bz2
 import concurrent.futures
 import csv
+import http.client
 import io
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -38,7 +42,12 @@ from typing import Any
 import pyarrow as pa
 
 HEADERS = {"User-Agent": "compendium.space/1.0 (open solar system atlas; CC BY 4.0 HTRC EF)"}
-EF_BASE = "https://data.analytics.hathitrust.org/features-2025.04"
+# HTRC serves the same EF v2.5 tree from both hosts; tried in order.
+EF_BASES = (
+    "https://data.htrc.illinois.edu/features-2025.04",
+    "https://data.analytics.hathitrust.org/features-2025.04",
+)
+EF_ATTEMPTS = 3
 SCIFI_TSV_URL = "https://raw.githubusercontent.com/laurejt/authorless-tms/master/scifi-metadata.tsv"
 
 
@@ -599,25 +608,51 @@ def _parse_pub_year(val: Any) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def _download_ef_volume(htid: str) -> bytes | None:
+    """The volume's EF file, or None when HTRC answers that it has none.
+
+    Raises when no host gives an answer: an outage is not a missing volume.
+    """
+    path = stubby_path(htid)
+    errors: list[str] = []
+    for attempt in range(EF_ATTEMPTS):
+        if attempt:
+            time.sleep(2**attempt)
+        for base in EF_BASES:
+            try:
+                req = urllib.request.Request(f"{base}/{path}", headers=HEADERS)
+                with urllib.request.urlopen(req, timeout=25) as resp:
+                    raw = resp.read()
+                bz2.decompress(raw)
+                return raw
+            except urllib.error.HTTPError as exc:
+                if exc.code == 404:
+                    return None
+                errors.append(f"{base}: {exc}")
+            except (OSError, EOFError, ValueError, http.client.HTTPException) as exc:
+                errors.append(f"{base}: {exc!r}")
+    raise RuntimeError(
+        f"HathiTrust EF volume {htid} could not be fetched; refusing to build the "
+        f"literary tables without it. {'; '.join(errors[-len(EF_BASES):])}"
+    )
+
+
 def _fetch_ef_volume_cached(htid: str, cache_dir: Path) -> dict | None:
     safe_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", htid) + ".json.bz2"
     cached = cache_dir / safe_name
-    raw: bytes | None = None
-    if cached.is_file() and cached.stat().st_size > 0:
-        raw = cached.read_bytes()
-    else:
-        url = f"{EF_BASE}/{stubby_path(htid)}"
+    if cached.is_file():
         try:
-            req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                raw = resp.read()
-            cached.write_bytes(raw)
-        except Exception:
-            return None
-    try:
-        return json.loads(bz2.decompress(raw))
-    except Exception:
+            return json.loads(bz2.decompress(cached.read_bytes()))
+        except (OSError, EOFError, ValueError):
+            pass  # truncated by an interrupted run: fetch it again
+    raw = _download_ef_volume(htid)
+    if raw is None:
         return None
+    # Both literary ingests fill this cache, possibly at once.
+    partial = cached.with_name(f"{cached.name}.{os.getpid()}.partial")
+    partial.write_bytes(raw)
+    os.replace(partial, cached)
+    return json.loads(bz2.decompress(raw))
 
 
 def _analyze_volume(
@@ -927,7 +962,11 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
         futs = [pool.submit(_analyze_volume, h, a, t, cache_dir, first_editions) for h, a, t in candidates]
         for fut in concurrent.futures.as_completed(futs):
-            res = fut.result()
+            try:
+                res = fut.result()
+            except Exception:
+                pool.shutdown(wait=False, cancel_futures=True)
+                raise
             if not res:
                 continue
             b = res["book"]
@@ -937,6 +976,10 @@ def build_literary_tables(max_workers: int = 16) -> tuple[pa.Table, pa.Table]:
             for dk in dks:
                 books_by_dk[dk] = b
             ref_keys_by_book[b["book_id"]] = {r["body_id"] for r in res["refs"]}
+
+    # Every volume a 404 means HTRC moved the tree, not that it lost the corpus.
+    if candidates and not books_list:
+        raise RuntimeError(f"No HathiTrust EF volume was found under {EF_BASES}")
 
     # Phase 3a: Layer automated Wikipedia / Wikidata / Open Library supplemental works
     # (closes pre-1865 classic, 20th-century non-HTRC, and 2010–2026 modern SF gaps)

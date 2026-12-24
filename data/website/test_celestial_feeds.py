@@ -10,7 +10,8 @@ import re
 import sys
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
+import urllib.error
 
 import duckdb
 import pyarrow as pa
@@ -783,6 +784,33 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
             {r["body_id"]: r["year"] for r in ledger if r["book_id"] == key},
             dict.fromkeys(expected, 1891),
         )
+
+    def test_ef_fetch_falls_back_to_second_host_and_caches(self):
+        import literary_core
+
+        payload = bz2.compress(json.dumps({"features": {}}).encode())
+        ok = MagicMock()
+        ok.__enter__.return_value.read.return_value = payload
+        with (
+            TemporaryDirectory() as tmp,
+            patch("urllib.request.urlopen", side_effect=[ConnectionResetError(), ok]) as urlopen,
+        ):
+            for _ in range(2):
+                doc = literary_core._fetch_ef_volume_cached("mdp.390150", Path(tmp))
+                self.assertEqual(doc, {"features": {}})
+        hosts = [call.args[0].full_url.rsplit("/", 3)[0] for call in urlopen.call_args_list]
+        self.assertEqual(hosts, list(literary_core.EF_BASES))
+
+    def test_ef_missing_volume_is_skipped_but_outage_raises(self):
+        import literary_core
+
+        missing = urllib.error.HTTPError("u", 404, "Not Found", None, None)
+        with TemporaryDirectory() as tmp, patch.object(literary_core.time, "sleep"):
+            with patch("urllib.request.urlopen", side_effect=missing):
+                self.assertIsNone(literary_core._fetch_ef_volume_cached("mdp.390150", Path(tmp)))
+            with patch("urllib.request.urlopen", side_effect=ConnectionResetError()):
+                with self.assertRaisesRegex(RuntimeError, "could not be fetched"):
+                    literary_core._fetch_ef_volume_cached("mdp.390150", Path(tmp))
 
     def test_literary_provenance_ledger_integrity(self):
         prov = load_literary_provenance()
