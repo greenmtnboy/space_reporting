@@ -43,7 +43,9 @@ HEADERS = {
 }
 GP_MIN_INTERVAL_S = 7200  # CelesTrak GP updates once every 2 hours
 DEFAULT_CACHE_DIR = Path(
-    os.environ.get("SPACE_REPORTING_CACHE_DIR") or (Path.home() / ".cache" / "space_reporting")
+    os.environ.get("SPACE_REPORTING_CACHE_DIR")
+    or os.environ.get("GCAT_CACHE_DIR")
+    or (Path.home() / ".cache" / "space_reporting")
 )
 
 # WGS-84 Earth constants for derived osculating apsides & period
@@ -232,7 +234,12 @@ def fetch_active_gp_csv(
             pass
 
     http = session or requests
-    resp = http.get(CELESTRAK_ACTIVE_GP_CSV_URL, headers=HEADERS, timeout=60)
+    try:
+        resp = http.get(CELESTRAK_ACTIVE_GP_CSV_URL, headers=HEADERS, timeout=60)
+    except requests.RequestException:
+        if csv_cache is not None and csv_cache.is_file():
+            return csv_cache.read_text(encoding="utf-8")
+        raise
     if resp.status_code in (403, 429):
         if csv_cache is not None and csv_cache.is_file():
             return csv_cache.read_text(encoding="utf-8")

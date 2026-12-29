@@ -33,7 +33,9 @@ HEADERS = {
 }
 PROBE_MIN_INTERVAL_S = 3600  # CelesTrak policy: max 1 query/hour for jsonDir.php
 DEFAULT_CACHE_DIR = Path(
-    os.environ.get("SPACE_REPORTING_CACHE_DIR") or (Path.home() / ".cache" / "space_reporting")
+    os.environ.get("SPACE_REPORTING_CACHE_DIR")
+    or os.environ.get("GCAT_CACHE_DIR")
+    or (Path.home() / ".cache" / "space_reporting")
 )
 
 
@@ -66,7 +68,14 @@ def fetch_celestrak_update_date(
             pass
 
     http = session or requests
-    resp = http.get(CELESTRAK_JSON_DIR_URL, headers=HEADERS, timeout=30)
+    try:
+        resp = http.get(CELESTRAK_JSON_DIR_URL, headers=HEADERS, timeout=30)
+    except requests.RequestException:
+        if cache_file is not None and cache_file.is_file():
+            cached = json.loads(cache_file.read_text(encoding="utf-8"))
+            if cached.get("file_mtime"):
+                return parse_celestrak_mtime(cached["file_mtime"])
+        raise
     if resp.status_code in (403, 429):
         if cache_file is not None and cache_file.is_file():
             cached = json.loads(cache_file.read_text(encoding="utf-8"))
