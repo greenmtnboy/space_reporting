@@ -781,17 +781,39 @@ def collect_planets_and_small_bodies(
     return planets, small_bodies_summary
 
 
+def _norm_title_author_key(title: str, creator: str) -> tuple[str, str]:
+    """Canonical (title, creator_last) key for deduplicating Wikidata books against HathiTrust."""
+    t = re.sub(r"[:;(\[].*$", "", title or "").lower()
+    t = re.sub(r"^(?:the|a|an)\s+", "", t.strip())
+    t = re.sub(r"[^a-z0-9]+", " ", t).strip()
+    c_part = (creator or "").split(",")[0].strip()
+    last = c_part.split()[-1].lower() if c_part else ""
+    last = re.sub(r"[^a-z0-9]+", "", last)
+    return t, last
+
+
+def _table_exists(con, name: str) -> bool:
+    try:
+        rows = con.execute("SHOW TABLES").fetchall()
+        return any(r[0] == name for r in rows)
+    except Exception:
+        return False
+
+
 def collect_literary_references(
     con,
     slugify: Callable[[str, set[str], str], str],
     planets: list[dict],
+    rockets: list[dict] | None = None,
 ) -> tuple[list[dict], dict[str, Any]]:
-    """Aggregate Sci-Fi books & Solar System literary references from the unified
-    `literary_books` and `literary_body_references` Parquets and enrich `planets`
-    in place with `literary_references` summaries."""
+    """Aggregate Sci-Fi books, films, and TV series referencing Solar System bodies
+    and launch vehicles from `literary_books` / `literary_body_references` and
+    (when present) `wikidata_media_*`, enriching `planets` and `rockets` in place."""
 
     planet_by_body_id = {p["body_id"]: p for p in planets if p.get("body_id")}
     planet_by_name = {p["name"].lower(): p for p in planets if p.get("name")}
+    rocket_by_name = {r["name"]: r for r in (rockets or []) if r.get("name")}
+    rocket_by_lower = {r["name"].lower(): r for r in (rockets or []) if r.get("name")}
 
     book_cols = {row[0] for row in con.execute("DESCRIBE literary_books").fetchall()}
     ref_cols = {row[0] for row in con.execute("DESCRIBE literary_body_references").fetchall()}
@@ -854,7 +876,8 @@ def collect_literary_references(
 
     book_slugs: set[str] = set()
     books: list[dict] = []
-    books_by_body_id: dict[str, list[dict]] = defaultdict(list)
+    book_by_dedup: dict[tuple[str, str], dict] = {}
+    book_by_title_only: dict[str, list[dict]] = defaultdict(list)
 
     for rank, row in enumerate(raw_books, 1):
         book_id = row[0]
@@ -867,15 +890,17 @@ def collect_literary_references(
 
         b_refs = refs_by_book.get(book_id, [])
         featured_bodies = [r for r in b_refs if r["relationship"] == "featured"]
-        primary_body = (featured_bodies[0] if featured_bodies else (b_refs[0] if b_refs else None))
+        primary_body = featured_bodies[0] if featured_bodies else (b_refs[0] if b_refs else None)
 
         book_rec = {
             "rank": rank,
             "slug": slug,
             "book_id": book_id,
+            "media_type": "book",
             "htid": row[1],
             "title": title,
             "author": author,
+            "creator": author,
             "pub_year": int(row[5]) if row[5] is not None else None,
             "first_pub_year": int(row[12]) if row[12] is not None else None,
             "edition_year": int(row[13]) if row[13] is not None else None,
@@ -885,25 +910,212 @@ def collect_literary_references(
             "space_page_ratio": _opt_num(row[7], 3),
             "referenced_body_count": len(b_refs),
             "featured_body_count": len(featured_bodies),
+            "referenced_rocket_count": 0,
             "total_body_mentions": int(row[9]) if row[9] is not None else None,
             "primary_body_slug": primary_body["slug"] if primary_body else None,
             "primary_body_name": primary_body["name"] if primary_body else None,
             "source": row[10],
             "hathitrust_url": row[11],
+            "wikidata_qid": None,
+            "wikidata_url": None,
+            "wikipedia_url": None,
+            "imdb_id": None,
+            "description": None,
+            "sitelinks": None,
             "bodies": b_refs,
+            "rockets": [],
         }
         books.append(book_rec)
+        dk = _norm_title_author_key(title, author)
+        if dk[0]:
+            book_by_dedup[dk] = book_rec
+            book_by_title_only[dk[0]].append(book_rec)
 
-        for r in b_refs:
-            books_by_body_id[r["body_id"]].append(
+    # Layer Wikidata media works (books supplement + films + TV series + rocket links)
+    if _table_exists(con, "wikidata_media_works"):
+        wd_body_by_qid: dict[str, list[dict]] = defaultdict(list)
+        if _table_exists(con, "wikidata_media_body_references"):
+            for br in con.execute("""
+                SELECT wikidata_qid, body_id, body_name, body_category,
+                       body_relationship, body_in_title, body_link_basis, body_ref_source
+                FROM wikidata_media_body_references
+                ORDER BY CASE WHEN body_relationship = 'featured' THEN 0 ELSE 1 END, body_name ASC
+            """).fetchall():
+                p = planet_by_body_id.get(br[1]) or planet_by_name.get(str(br[2]).lower())
+                wd_body_by_qid[br[0]].append(
+                    {
+                        "body_id": br[1],
+                        "slug": p["slug"] if p else None,
+                        "name": p["name"] if p else br[2],
+                        "category": p["category"] if p else br[3],
+                        "relationship": br[4] or "featured",
+                        "mention_count": None,
+                        "page_count": None,
+                        "confidence": None,
+                        "in_title": bool(br[5]),
+                        "source": br[7] or "Wikidata",
+                        "matched_alias": None,
+                    }
+                )
+
+        wd_rocket_by_qid: dict[str, list[dict]] = defaultdict(list)
+        if _table_exists(con, "wikidata_media_rocket_references"):
+            for rr in con.execute("""
+                SELECT wikidata_qid, rocket_name, rocket_relationship,
+                       depiction_note, rocket_link_basis, rocket_ref_source
+                FROM wikidata_media_rocket_references
+                ORDER BY rocket_name ASC
+            """).fetchall():
+                r_obj = rocket_by_name.get(rr[1]) or rocket_by_lower.get(str(rr[1]).lower())
+                wd_rocket_by_qid[rr[0]].append(
+                    {
+                        "name": r_obj["name"] if r_obj else rr[1],
+                        "slug": r_obj["slug"] if r_obj else None,
+                        "family": r_obj.get("family") if r_obj else None,
+                        "relationship": rr[2] or "featured",
+                        "depiction_note": rr[3],
+                        "link_basis": rr[4],
+                        "source": rr[5] or "Wikidata",
+                    }
+                )
+
+        for wr in con.execute("""
+            SELECT wikidata_qid, media_type, title, creator, pub_year, description,
+                   wikidata_url, wikipedia_url, imdb_id, open_library_id, sitelinks, work_source
+            FROM wikidata_media_works
+            ORDER BY sitelinks DESC, coalesce(pub_year, 9999) ASC, title ASC
+        """).fetchall():
+            qid = wr[0]
+            media_type = wr[1] or "book"
+            title = wr[2]
+            creator = wr[3] or "Unknown"
+            pub_year = int(wr[4]) if wr[4] is not None else None
+            description = wr[5]
+            wikidata_url = wr[6]
+            wikipedia_url = wr[7]
+            imdb_id = wr[8]
+            sitelinks = int(wr[10]) if wr[10] is not None else 0
+            source = wr[11] or "Wikidata"
+            w_bodies = wd_body_by_qid.get(qid, [])
+            w_rockets = wd_rocket_by_qid.get(qid, [])
+
+            # Deduplicate Wikidata books against existing HathiTrust / Modern SF books
+            existing_match: dict | None = None
+            if media_type == "book":
+                dk = _norm_title_author_key(title, creator)
+                existing_match = book_by_dedup.get(dk)
+                if existing_match is None and dk[0] and len(book_by_title_only.get(dk[0], [])) == 1:
+                    cand = book_by_title_only[dk[0]][0]
+                    if pub_year is None or cand["pub_year"] is None or abs(cand["pub_year"] - pub_year) <= 5:
+                        existing_match = cand
+
+            if existing_match is not None:
+                # Enrich existing book with Wikidata metadata + missing bodies + rocket links
+                existing_match["wikidata_qid"] = existing_match["wikidata_qid"] or qid
+                existing_match["wikidata_url"] = existing_match["wikidata_url"] or wikidata_url
+                existing_match["wikipedia_url"] = existing_match["wikipedia_url"] or wikipedia_url
+                existing_match["description"] = existing_match["description"] or description
+                existing_match["sitelinks"] = max(existing_match.get("sitelinks") or 0, sitelinks)
+                seen_bids = {r["body_id"] for r in existing_match["bodies"]}
+                for br in w_bodies:
+                    if br["body_id"] not in seen_bids:
+                        existing_match["bodies"].append(br)
+                        seen_bids.add(br["body_id"])
+                seen_rnames = {r["name"] for r in existing_match["rockets"]}
+                for rr in w_rockets:
+                    if rr["name"] not in seen_rnames:
+                        existing_match["rockets"].append(rr)
+                        seen_rnames.add(rr["name"])
+                existing_match["referenced_body_count"] = len(existing_match["bodies"])
+                existing_match["featured_body_count"] = sum(
+                    1 for r in existing_match["bodies"] if r["relationship"] == "featured"
+                )
+                existing_match["referenced_rocket_count"] = len(existing_match["rockets"])
+                if not existing_match["primary_body_name"] and existing_match["bodies"]:
+                    pb = existing_match["bodies"][0]
+                    existing_match["primary_body_slug"] = pb["slug"]
+                    existing_match["primary_body_name"] = pb["name"]
+                continue
+
+            short_title = title.split(":")[0].split(";")[0].strip()
+            suffix = f"{media_type}-{pub_year}" if pub_year else media_type
+            slug_seed = f"{short_title} {suffix}" if media_type != "book" else f"{short_title} {creator.split(',')[0].split()[-1] if creator != 'Unknown' else 'book'}"
+            slug = slugify(slug_seed[:72], book_slugs, media_type)
+
+            featured_bodies = [r for r in w_bodies if r["relationship"] == "featured"]
+            primary_body = featured_bodies[0] if featured_bodies else (w_bodies[0] if w_bodies else None)
+            work_type = "film" if media_type == "film" else "tv_series" if media_type == "tv" else "novel"
+
+            work_rec = {
+                "rank": 0,
+                "slug": slug,
+                "book_id": f"wd:{qid}",
+                "media_type": media_type,
+                "htid": None,
+                "title": title,
+                "author": creator,
+                "creator": creator,
+                "pub_year": pub_year,
+                "first_pub_year": pub_year,
+                "edition_year": pub_year,
+                "first_pub_year_source": source,
+                "work_type": work_type,
+                "page_count": None,
+                "space_page_ratio": None,
+                "referenced_body_count": len(w_bodies),
+                "featured_body_count": len(featured_bodies),
+                "referenced_rocket_count": len(w_rockets),
+                "total_body_mentions": None,
+                "primary_body_slug": primary_body["slug"] if primary_body else None,
+                "primary_body_name": primary_body["name"] if primary_body else None,
+                "source": source,
+                "hathitrust_url": None,
+                "wikidata_qid": qid,
+                "wikidata_url": wikidata_url,
+                "wikipedia_url": wikipedia_url,
+                "imdb_id": imdb_id,
+                "description": description,
+                "sitelinks": sitelinks,
+                "bodies": w_bodies,
+                "rockets": w_rockets,
+            }
+            books.append(work_rec)
+            if media_type == "book":
+                dk = _norm_title_author_key(title, creator)
+                if dk[0]:
+                    book_by_dedup[dk] = work_rec
+                    book_by_title_only[dk[0]].append(work_rec)
+
+    # Re-sort & re-rank unified media catalog
+    books.sort(
+        key=lambda b: (
+            -(b.get("total_body_mentions") or 0),
+            -(b.get("sitelinks") or 0),
+            -(b["referenced_body_count"] + b["referenced_rocket_count"]),
+            b["pub_year"] or 9999,
+            b["title"].lower(),
+        )
+    )
+    for idx, b in enumerate(books, 1):
+        b["rank"] = idx
+
+    # Build reverse indexes: body_id -> works, rocket_name -> works
+    works_by_body_id: dict[str, list[dict]] = defaultdict(list)
+    works_by_rocket_name: dict[str, list[dict]] = defaultdict(list)
+
+    for b in books:
+        for r in b["bodies"]:
+            works_by_body_id[r["body_id"]].append(
                 {
-                    "slug": slug,
-                    "title": title,
-                    "author": author,
-                    "pub_year": book_rec["pub_year"],
-                    "first_pub_year": book_rec["first_pub_year"],
-                    "edition_year": book_rec["edition_year"],
-                    "work_type": book_rec["work_type"],
+                    "slug": b["slug"],
+                    "title": b["title"],
+                    "author": b["author"],
+                    "creator": b["creator"],
+                    "media_type": b["media_type"],
+                    "pub_year": b["pub_year"],
+                    "first_pub_year": b["first_pub_year"],
+                    "edition_year": b["edition_year"],
+                    "work_type": b["work_type"],
                     "relationship": r["relationship"],
                     "mention_count": r["mention_count"],
                     "page_count": r["page_count"],
@@ -911,27 +1123,59 @@ def collect_literary_references(
                     "in_title": r["in_title"],
                     "source": r["source"],
                     "matched_alias": r["matched_alias"],
-                    "hathitrust_url": book_rec["hathitrust_url"],
+                    "hathitrust_url": b["hathitrust_url"],
+                    "wikidata_qid": b["wikidata_qid"],
+                    "wikidata_url": b["wikidata_url"],
+                    "wikipedia_url": b["wikipedia_url"],
+                    "imdb_id": b["imdb_id"],
+                    "sitelinks": b["sitelinks"],
+                }
+            )
+        for rr in b["rockets"]:
+            works_by_rocket_name[rr["name"]].append(
+                {
+                    "slug": b["slug"],
+                    "title": b["title"],
+                    "creator": b["creator"],
+                    "media_type": b["media_type"],
+                    "pub_year": b["pub_year"],
+                    "relationship": rr["relationship"],
+                    "depiction_note": rr.get("depiction_note"),
+                    "source": rr["source"],
+                    "wikidata_qid": b["wikidata_qid"],
+                    "wikidata_url": b["wikidata_url"],
+                    "wikipedia_url": b["wikipedia_url"],
+                    "imdb_id": b["imdb_id"],
+                    "hathitrust_url": b["hathitrust_url"],
+                    "sitelinks": b["sitelinks"],
                 }
             )
 
-    # Enrich every planet/moon/asteroid/comet in `planets` with its literary appearances
+    # Enrich every planet/moon/asteroid/comet in `planets` with its media appearances
     for p in planets:
         bid = p.get("body_id")
-        blist = books_by_body_id.get(bid, []) if bid else []
+        blist = works_by_body_id.get(bid, []) if bid else []
         blist.sort(
             key=lambda x: (
                 0 if x["relationship"] == "featured" else 1,
                 -(x["mention_count"] or 0),
+                -(x.get("sitelinks") or 0),
                 x["pub_year"] or 9999,
                 x["title"].lower(),
             )
         )
         years = [x["pub_year"] for x in blist if x["pub_year"] is not None]
-        p["book_count"] = len(blist)
+        n_books = sum(1 for x in blist if x["media_type"] == "book")
+        n_films = sum(1 for x in blist if x["media_type"] == "film")
+        n_tv = sum(1 for x in blist if x["media_type"] == "tv")
+        p["book_count"] = n_books
+        p["media_count"] = len(blist)
         p["literary_references"] = (
             {
-                "book_count": len(blist),
+                "book_count": n_books,
+                "film_count": n_films,
+                "tv_count": n_tv,
+                "media_count": len(blist),
                 "featured_count": sum(1 for x in blist if x["relationship"] == "featured"),
                 "total_mentions": sum(x["mention_count"] or 0 for x in blist),
                 "earliest_year": min(years) if years else None,
@@ -941,8 +1185,32 @@ def collect_literary_references(
             else None
         )
 
+    # Enrich every rocket in `rockets` with its media appearances
+    for rk in rockets or []:
+        rlist = works_by_rocket_name.get(rk["name"], [])
+        rlist.sort(
+            key=lambda x: (
+                -(x.get("sitelinks") or 0),
+                x["pub_year"] or 9999,
+                x["title"].lower(),
+            )
+        )
+        rk["media_count"] = len(rlist)
+        rk["media_references"] = (
+            {
+                "media_count": len(rlist),
+                "book_count": sum(1 for x in rlist if x["media_type"] == "book"),
+                "film_count": sum(1 for x in rlist if x["media_type"] == "film"),
+                "tv_count": sum(1 for x in rlist if x["media_type"] == "tv"),
+                "items": rlist,
+            }
+            if rlist
+            else None
+        )
+
     all_years = [b["pub_year"] for b in books if b["pub_year"] is not None]
     body_counts = defaultdict(lambda: {"slug": None, "name": "", "category": "", "books": 0, "featured": 0, "mentions": 0})
+    rocket_counts = defaultdict(lambda: {"slug": None, "name": "", "family": None, "works": 0, "books": 0, "films": 0, "tv": 0})
     for b in books:
         for r in b["bodies"]:
             if not r["slug"]:
@@ -955,6 +1223,20 @@ def collect_literary_references(
             if r["relationship"] == "featured":
                 bc["featured"] += 1
             bc["mentions"] += r["mention_count"] or 0
+        for rr in b["rockets"]:
+            if not rr["slug"]:
+                continue
+            rc = rocket_counts[rr["slug"]]
+            rc["slug"] = rr["slug"]
+            rc["name"] = rr["name"]
+            rc["family"] = rr.get("family")
+            rc["works"] += 1
+            if b["media_type"] == "book":
+                rc["books"] += 1
+            elif b["media_type"] == "film":
+                rc["films"] += 1
+            elif b["media_type"] == "tv":
+                rc["tv"] += 1
 
     sf_baseline_by_decade: list[dict[str, Any]] = []
     baseline_path = Path(__file__).resolve().parents[1] / "raw" / "literary_sf_baseline.json"
@@ -973,6 +1255,8 @@ def collect_literary_references(
                 dec_map[dk]["ol_matched"] += int(yrow.get("ol_matched") or 0)
                 dec_map[dk]["sf_classified"] += int(yrow.get("sf_classified") or 0)
             for b in books:
+                if b["media_type"] != "book":
+                    continue
                 yr = b.get("pub_year")
                 if isinstance(yr, int) and yr >= 1800:
                     dk = f"{(yr // 10) * 10}s" if yr >= 1900 else "1800s"
@@ -994,16 +1278,27 @@ def collect_literary_references(
             sf_baseline_by_decade = []
 
     top_bodies = sorted(body_counts.values(), key=lambda x: (-x["books"], -x["mentions"], x["name"]))
+    top_rockets = sorted(rocket_counts.values(), key=lambda x: (-x["works"], x["name"]))
+    n_books_total = sum(1 for b in books if b["media_type"] == "book")
+    n_films_total = sum(1 for b in books if b["media_type"] == "film")
+    n_tv_total = sum(1 for b in books if b["media_type"] == "tv")
     book_stats = {
-        "total_books": len(books),
+        "total_media": len(books),
+        "total_books": n_books_total,
+        "total_films": n_films_total,
+        "total_tv": n_tv_total,
         "hathitrust_books": sum(1 for b in books if b["source"] == "HathiTrust EF v2.5"),
-        "supplement_books": sum(1 for b in books if b["source"] != "HathiTrust EF v2.5"),
+        "supplement_books": sum(1 for b in books if b["media_type"] == "book" and b["source"] != "HathiTrust EF v2.5"),
+        "wikidata_works": sum(1 for b in books if b.get("wikidata_qid") is not None),
         "total_references": sum(len(b["bodies"]) for b in books),
+        "total_rocket_references": sum(len(b["rockets"]) for b in books),
         "total_mentions": sum(b["total_body_mentions"] or 0 for b in books),
         "distinct_bodies": len(body_counts),
+        "distinct_rockets": len(rocket_counts),
         "earliest_year": min(all_years) if all_years else None,
         "latest_year": max(all_years) if all_years else None,
         "top_bodies": top_bodies,
+        "top_rockets": top_rockets,
         "sf_baseline_by_decade": sf_baseline_by_decade,
     }
     return books, book_stats
