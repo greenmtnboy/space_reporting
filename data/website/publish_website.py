@@ -78,6 +78,7 @@ PARQUET_FILES = (
     "celestial_bodies.parquet",
     "literary_books.parquet",
     "literary_body_references.parquet",
+    "celestrak_gp.parquet",
 )
 
 PARQUET_DESCRIPTIONS = {
@@ -98,6 +99,7 @@ PARQUET_DESCRIPTIONS = {
     "celestial_bodies.parquet": "Unified consumer-facing Solar System Bodies catalog merging GCAT Worlds, NASA JPL SBDB (~1.6M bodies), DAMIT 3D shape models, and planetary mission counts.",
     "literary_books.parquet": "Curated Science Fiction novels analyzed via HathiTrust Extracted Features v2.5 (CC BY 4.0) plus modern post-2010 SF landmarks referencing Solar System bodies.",
     "literary_body_references.parquet": "Cross-reference index linking Science Fiction novels to canonical Solar System bodies (`celestial_bodies.body_id`) with disambiguated mention counts and page spreads.",
+    "celestrak_gp.parquet": "CelesTrak active satellite General Perturbations (OMM/GP) orbital elements (epoch, inclination, RAAN, eccentricity, mean motion, B*, derived apsides) refreshed once per daily cycle.",
 }
 
 ORBIT_REGIME_LABELS = {
@@ -620,8 +622,11 @@ def connect_and_register(sources: dict[str, tuple[int, int]]):
         "celestial_bodies": "celestial_bodies.parquet",
         "literary_books": "literary_books.parquet",
         "literary_body_references": "literary_body_references.parquet",
+        "celestrak_gp": "celestrak_gp.parquet",
     }
     for view, fname in views.items():
+        if fname not in sources:
+            continue
         gen, _ = sources[fname]
         url = pinned(f"{SOURCE_BASE}/{fname}", gen)
         con.execute(f"CREATE VIEW {view} AS SELECT * FROM read_parquet('{url}')")
@@ -738,9 +743,12 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         "celestial_bodies.parquet": "celestial_bodies",
         "literary_books.parquet": "literary_books",
         "literary_body_references.parquet": "literary_body_references",
+        "celestrak_gp.parquet": "celestrak_gp",
     }
     latest_data_update = started
     for fname in PARQUET_FILES:
+        if fname not in sources:
+            continue
         v = view_by_file[fname]
         gen, size_bytes = sources[fname]
         ts_col = (
@@ -754,6 +762,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
             if v == "celestial_bodies"
             else "literary_updated_through"
             if v in ("literary_books", "literary_body_references")
+            else "celestrak_gp_updated_through"
+            if v == "celestrak_gp"
             else "data_updated_through"
         )
         row_count, updated_str = con.execute(
@@ -1673,10 +1683,69 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         if len(selected_objects_raw) >= MAX_OBJECTS:
             break
 
+    # Load live CelesTrak GP orbital elements keyed by normalized NORAD catalog ID
+    gp_by_norad: dict[str, dict] = {}
+    gp_total_tracked = 0
+    gp_updated_through: str | None = None
+    if "celestrak_gp.parquet" in sources:
+        gp_rows = con.execute("""
+            SELECT
+                norad_cat_id,
+                gp_object_name,
+                gp_object_id,
+                gp_epoch::VARCHAR,
+                gp_mean_motion,
+                gp_eccentricity,
+                gp_inclination_deg,
+                gp_ra_of_asc_node_deg,
+                gp_arg_of_pericenter_deg,
+                gp_mean_anomaly_deg,
+                gp_bstar,
+                gp_rev_at_epoch,
+                gp_semi_major_axis_km,
+                gp_orbital_period_min,
+                gp_perigee_km,
+                gp_apogee_km,
+                gp_orbit_regime,
+                celestrak_gp_updated_through::VARCHAR
+            FROM celestrak_gp
+        """).fetchall()
+        gp_total_tracked = len(gp_rows)
+        for gr in gp_rows:
+            if gr[0] is None:
+                continue
+            norad_key = str(int(gr[0]))
+            if gr[17] and (gp_updated_through is None or gr[17] > gp_updated_through):
+                gp_updated_through = gr[17]
+            gp_by_norad[norad_key] = {
+                "norad_cat_id": int(gr[0]),
+                "object_name": clean_str(gr[1]),
+                "object_id": clean_str(gr[2]),
+                "epoch": gr[3],
+                "mean_motion": clean_num(gr[4], 8),
+                "eccentricity": clean_num(gr[5], 7),
+                "inclination_deg": clean_num(gr[6], 4),
+                "raan_deg": clean_num(gr[7], 4),
+                "arg_pericenter_deg": clean_num(gr[8], 4),
+                "mean_anomaly_deg": clean_num(gr[9], 4),
+                "bstar": clean_num(gr[10], 8),
+                "rev_at_epoch": clean_int(gr[11]),
+                "semi_major_axis_km": clean_num(gr[12], 2),
+                "period_min": clean_num(gr[13], 2),
+                "perigee_km": clean_num(gr[14], 1),
+                "apogee_km": clean_num(gr[15], 1),
+                "orbit_regime": clean_str(gr[16]),
+            }
+        object_stats["active_gp_tracked"] = gp_total_tracked
+        object_stats["gp_updated_through"] = gp_updated_through
+
     object_slugs: set[str] = set()
     objects = []
     for rank, row in enumerate(selected_objects_raw, 1):
         jcat = row[0]
+        satcat_clean = clean_str(row[1])
+        norad_lookup = satcat_clean.lstrip("0") if satcat_clean and satcat_clean.isdigit() else None
+        gp_rec = gp_by_norad.get(norad_lookup) if norad_lookup else None
         name = clean_str(row[4]) or jcat
         slug = slugify(f"{name}-{jcat}" if len(name) < 4 else name, object_slugs, "object")
         owner_code = clean_str(row[10])
@@ -1686,12 +1755,21 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         status_c = clean_str(row[8]) or "O"
         vname = clean_str(row[25])
         skey = clean_str(row[26])
-        objects.append(
-            {
+        perigee_val = clean_int(row[20])
+        apogee_val = clean_num(row[21], 1)
+        inc_val = clean_num(row[22], 2)
+        if gp_rec is not None:
+            if perigee_val is None and gp_rec["perigee_km"] is not None:
+                perigee_val = int(round(gp_rec["perigee_km"]))
+            if apogee_val is None and gp_rec["apogee_km"] is not None:
+                apogee_val = gp_rec["apogee_km"]
+            if inc_val is None and gp_rec["inclination_deg"] is not None:
+                inc_val = round(gp_rec["inclination_deg"], 2)
+        obj_entry = {
                 "rank": rank,
                 "slug": slug,
                 "jcat": jcat,
-                "satcat": clean_str(row[1]),
+                "satcat": satcat_clean,
                 "launch_tag": clean_str(row[2]),
                 "name": name,
                 "pl_name": clean_str(row[5]),
@@ -1716,9 +1794,9 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
                 "diameter_m": clean_num(row[17], 2),
                 "span_m": clean_num(row[18], 2),
                 "shape": clean_str(row[19]),
-                "perigee_km": clean_int(row[20]),
-                "apogee_km": clean_num(row[21], 1),
-                "inclination_deg": clean_num(row[22], 2),
+                "perigee_km": perigee_val,
+                "apogee_km": apogee_val,
+                "inclination_deg": inc_val,
                 "op_orbit": op_orb,
                 "orbit_regime": orbit_family(op_orb),
                 "orbit_regime_label": ORBIT_REGIME_LABELS.get(orbit_family(op_orb), orbit_family(op_orb)),
@@ -1730,8 +1808,10 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
                 "site_slug": site_slug_by_code.get(skey) if skey else None,
                 "mission": clean_str(row[27]),
                 "is_landmark": bool(row[28]),
-            }
-        )
+        }
+        if gp_rec is not None:
+            obj_entry["gp"] = gp_rec
+        objects.append(obj_entry)
 
     # ------------------------------------------------------------------
     # 8. Global homepage aggregates & timelines

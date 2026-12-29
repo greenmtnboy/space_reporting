@@ -1,0 +1,98 @@
+# CelesTrak General Perturbations (GP / OMM) active satellite orbital elements.
+# Source: https://celestrak.org/ (Dr. T.S. Kelso)
+# Policy: https://celestrak.org/usage-policy.php — fetched via single compressed
+#         GROUP=active&FORMAT=csv snapshot at most once per daily refresh, gated by
+#         the 107-byte jsonDir.php freshness probe.
+
+property <*>.celestrak_gp_updated_through datetime;
+
+root datasource celestrak_gp_update_info (
+    celestrak_gp_update_date: celestrak_gp_updated_through
+)
+file `ingest_celestrak_update_date.py`
+;
+
+key norad_cat_id int; # USSF / NORAD catalog number (supports 6-digit 100000+ catalog IDs)
+property norad_cat_id.satcat_str string; # String NORAD catalog ID for joining against GCAT satcat.Satcat
+property norad_cat_id.gp_object_name string; # CelesTrak / USSF object name
+property norad_cat_id.gp_object_id string; # COSPAR international designator (e.g. 1998-067A)
+property norad_cat_id.gp_epoch datetime; # Osculating element epoch (UTC)
+property norad_cat_id.gp_mean_motion float; # Mean motion (revolutions per solar day)
+property norad_cat_id.gp_eccentricity float; # Orbital eccentricity
+property norad_cat_id.gp_inclination_deg float; # Inclination (degrees)
+property norad_cat_id.gp_ra_of_asc_node_deg float; # Right Ascension of Ascending Node / RAAN (degrees)
+property norad_cat_id.gp_arg_of_pericenter_deg float; # Argument of Pericenter (degrees)
+property norad_cat_id.gp_mean_anomaly_deg float; # Mean Anomaly at epoch (degrees)
+property norad_cat_id.gp_ephemeris_type int; # OMM ephemeris type (0 = SGP4/SDP4)
+property norad_cat_id.gp_classification_type string; # Classification ('U' = unclassified)
+property norad_cat_id.gp_element_set_no int; # Element set number
+property norad_cat_id.gp_rev_at_epoch int; # Revolution number at epoch
+property norad_cat_id.gp_bstar float; # SGP4 drag term B* (1 / Earth radii)
+property norad_cat_id.gp_mean_motion_dot float; # First time derivative of mean motion (rev/day^2)
+property norad_cat_id.gp_mean_motion_ddot float; # Second time derivative of mean motion (rev/day^3)
+property norad_cat_id.gp_semi_major_axis_km float; # Derived osculating semi-major axis (km)
+property norad_cat_id.gp_orbital_period_min float; # Derived orbital period (minutes)
+property norad_cat_id.gp_perigee_km float; # Derived osculating perigee altitude above WGS-84 Earth (km)
+property norad_cat_id.gp_apogee_km float; # Derived osculating apogee altitude above WGS-84 Earth (km)
+property norad_cat_id.gp_orbit_regime string; # Derived orbital regime (LEO, SSO, MEO, GEO, GTO, HEO)
+
+metric active_tracked_satellites <- count(norad_cat_id);
+
+root datasource celestrak_gp_raw (
+    norad_cat_id: norad_cat_id,
+    satcat_str: satcat_str,
+    object_name: ?gp_object_name,
+    object_id: ?gp_object_id,
+    epoch: gp_epoch,
+    mean_motion: ?gp_mean_motion,
+    eccentricity: ?gp_eccentricity,
+    inclination_deg: ?gp_inclination_deg,
+    ra_of_asc_node_deg: ?gp_ra_of_asc_node_deg,
+    arg_of_pericenter_deg: ?gp_arg_of_pericenter_deg,
+    mean_anomaly_deg: ?gp_mean_anomaly_deg,
+    ephemeris_type: ?gp_ephemeris_type,
+    classification_type: ?gp_classification_type,
+    element_set_no: ?gp_element_set_no,
+    rev_at_epoch: ?gp_rev_at_epoch,
+    bstar: ?gp_bstar,
+    mean_motion_dot: ?gp_mean_motion_dot,
+    mean_motion_ddot: ?gp_mean_motion_ddot,
+    semi_major_axis_km: ?gp_semi_major_axis_km,
+    orbital_period_min: ?gp_orbital_period_min,
+    perigee_km: ?gp_perigee_km,
+    apogee_km: ?gp_apogee_km,
+    orbit_regime: ?gp_orbit_regime
+)
+grain (norad_cat_id)
+file `ingest_celestrak_gp.py`
+;
+
+datasource celestrak_gp (
+    norad_cat_id,
+    satcat_str,
+    ?gp_object_name,
+    ?gp_object_id,
+    gp_epoch,
+    ?gp_mean_motion,
+    ?gp_eccentricity,
+    ?gp_inclination_deg,
+    ?gp_ra_of_asc_node_deg,
+    ?gp_arg_of_pericenter_deg,
+    ?gp_mean_anomaly_deg,
+    ?gp_ephemeris_type,
+    ?gp_classification_type,
+    ?gp_element_set_no,
+    ?gp_rev_at_epoch,
+    ?gp_bstar,
+    ?gp_mean_motion_dot,
+    ?gp_mean_motion_ddot,
+    ?gp_semi_major_axis_km,
+    ?gp_orbital_period_min,
+    ?gp_perigee_km,
+    ?gp_apogee_km,
+    ?gp_orbit_regime,
+    ~celestrak_gp_updated_through
+)
+grain (norad_cat_id)
+file `https://storage.googleapis.com/trilogy_public_models/duckdb/launch_report/celestrak_gp.parquet`:`gcs://trilogy_public_models/duckdb/launch_report/celestrak_gp.parquet`
+freshness by celestrak_gp_updated_through;
