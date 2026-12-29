@@ -4,7 +4,8 @@
 #         GROUP=active&FORMAT=csv snapshot at most once per daily refresh, gated by
 #         the 107-byte jsonDir.php freshness probe.
 
-property <*>.celestrak_gp_updated_through datetime;
+# `timestamp`, not `datetime`: UTC-aware timestamps map to DuckDB TIMESTAMP WITH TIME ZONE.
+property <*>.celestrak_gp_updated_through timestamp;
 
 root datasource celestrak_gp_update_info (
     celestrak_gp_update_date: celestrak_gp_updated_through
@@ -16,7 +17,7 @@ key norad_cat_id int; # USSF / NORAD catalog number (supports 6-digit 100000+ ca
 property norad_cat_id.satcat_str string; # String NORAD catalog ID for joining against GCAT satcat.Satcat
 property norad_cat_id.gp_object_name string; # CelesTrak / USSF object name
 property norad_cat_id.gp_object_id string; # COSPAR international designator (e.g. 1998-067A)
-property norad_cat_id.gp_epoch datetime; # Osculating element epoch (UTC)
+property norad_cat_id.gp_epoch timestamp; # Osculating element epoch (UTC)
 property norad_cat_id.gp_mean_motion float; # Mean motion (revolutions per solar day)
 property norad_cat_id.gp_eccentricity float; # Orbital eccentricity
 property norad_cat_id.gp_inclination_deg float; # Inclination (degrees)
