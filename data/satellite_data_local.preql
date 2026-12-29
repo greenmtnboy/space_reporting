@@ -1,11 +1,12 @@
 import raw.satellite;
 
-copy into json `./raw_satellite_data.json` from 
-where base_category = 'P' and launch_date.year >= 2020
+copy into json `./raw_satellite_data.json` from
+where base_category = 'P'
+and launch_date.year >= 2020
+and apogee < 1000000
 select
     jcat,
     name,
-    #launch_date,
     launch_date,
     coalesce(status_end_date, current_date()) as end_date,
     owner.e_name,
@@ -13,6 +14,14 @@ select
     perigee,
     apogee,
     inc,
+    round(gp.perigee_km, 1) as gp_perigee,
+    round(gp.apogee_km, 1) as gp_apogee,
+    round(gp.inclination_deg, 2) as gp_inc,
+    round(gp.ra_of_asc_node_deg, 2) as gp_raan_deg,
+    round(gp.arg_of_pericenter_deg, 2) as gp_arg_perigee_deg,
+    round(gp.mean_anomaly_deg, 2) as gp_mean_anomaly_deg,
+    round(gp.eccentricity, 5) as gp_eccentricity,
+    gp.epoch as gp_epoch,
     launch.site.latitude,
     launch.site.longitude
 ;
