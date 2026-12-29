@@ -3,6 +3,7 @@ import organization as manufacturer;
 import organization as owner;
 import organization as state;
 import launch as launch;
+import celestrak_gp as gp;
 
 
 #auto-generated datasource from table/view satcat
@@ -112,6 +113,19 @@ MERGE first_owner into owner.code;
 MERGE first_manufacturer into manufacturer.code;
 
 property jcat.is_decommed <- status in ['R','D','C', 'E', 'F', 'OX'];
+
+# Numeric USSF / NORAD catalog ID parsed from GCAT Satcat (strips leading zeros,
+# e.g. '00900' -> 900, '25544' -> 25544; NULL for non-numeric entries like 'NNA').
+property jcat.norad_cat_id <- CASE
+    WHEN LEN(REGEXP_EXTRACT(satcat, '^([0-9]+)$', 1)) > 0
+    THEN REGEXP_EXTRACT(satcat, '^([0-9]+)$', 1)::int
+    ELSE NULL
+END;
+
+# Seamlessly blend GCAT catalog objects with live CelesTrak active GP orbital elements.
+# Union merge: GCAT contains historical/decayed objects absent from active GP, while
+# CelesTrak contains newly cataloged (and 6-digit 100000+) active objects not yet in GCAT.
+merge union norad_cat_id = gp.norad_cat_id;
 
 root datasource satcat_raw (
     JCAT: jcat,

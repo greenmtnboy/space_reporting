@@ -1,6 +1,6 @@
-# The import hub for the whole raw tree: raw.satellite imports raw.launch,
-# which pulls in vehicle -> stage -> engine plus platform, sites, organization
-# and etl.
+# The import hub for the whole raw tree: raw.satellite imports raw.launch
+# (which pulls in vehicle -> stage -> engine plus platform, sites, organization
+# and etl) as well as raw.celestrak_gp.
 #
 # Not what refreshes the tree. A file refresh builds only what the file itself
 # declares, and this one declares nothing, so `trilogy refresh refresh.preql`
@@ -9,4 +9,3 @@
 # same as `trilogy refresh data` locally. [dependencies] in trilogy.toml still
 # names the refresh by this path.
 import raw.satellite;
-import raw.celestrak_gp;
