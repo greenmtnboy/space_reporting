@@ -1,5 +1,6 @@
 import { computed, ref, type Ref } from 'vue'
 import type { Satellite, ProcessedSatellite, ActiveSatellite, SatelliteState, SatelliteStats, OrbitTypeStats } from '../types'
+import { classifyOrbitType, getEffectiveApsides } from '../utils/orbitGeometry'
 import { computeGeometries } from './useGeometryCache'
 
 // Load satellite data from public GCS bucket
@@ -10,29 +11,6 @@ const satelliteData = ref<Satellite[]>([])
 const isLoading = ref(true)
 const loadError = ref<string | null>(null)
 let loadPromise: Promise<void> | null = null
-
-// Determine orbit type based on apogee
-function getOrbitType(perigee: number, apogee: number): ProcessedSatellite['orbitType'] {
-  // Handle escape trajectories
-  if (!isFinite(apogee) || apogee < 0 || perigee < 0) {
-    return 'ESCAPE'
-  }
-
-  const avgAltitude = (perigee + apogee) / 2
-
-  // LEO: < 2000 km
-  if (avgAltitude < 2000) return 'LEO'
-
-  // MEO: 2000 - 35786 km
-  if (avgAltitude < 35786) return 'MEO'
-
-  // GEO: ~35786 km (within 500km tolerance)
-  if (avgAltitude >= 35286 && avgAltitude <= 36286) return 'GEO'
-
-  // HEO: highly elliptical orbits (large difference between perigee and apogee)
-  // or anything above GEO
-  return 'HEO'
-}
 
 // Shorten owner names for display
 function shortenOwnerName(name: string): string {
@@ -134,13 +112,16 @@ export function useSatellites(
   // All satellites processed (not filtered by range)
   const allSatellites = computed<ProcessedSatelliteWithOwner[]>(() => {
     return satelliteData.value
-      .map(s => ({
-        ...s,
-        launchTimestamp: new Date(s.launch_date).getTime(),
-        decomTimestamp: new Date(s.end_date).getTime(),
-        orbitType: getOrbitType(s.perigee, s.apogee),
-        shortenedOwner: shortenOwnerName(s.owner_e_name)
-      }))
+      .map(s => {
+        const { perigeeKm, apogeeKm } = getEffectiveApsides({ ...s, orbitType: 'LEO' })
+        return {
+          ...s,
+          launchTimestamp: new Date(s.launch_date).getTime(),
+          decomTimestamp: new Date(s.end_date).getTime(),
+          orbitType: classifyOrbitType(perigeeKm, apogeeKm),
+          shortenedOwner: shortenOwnerName(s.owner_e_name)
+        }
+      })
       .sort((a, b) => a.launchTimestamp - b.launchTimestamp)
   })
 
@@ -192,9 +173,10 @@ export function useSatellites(
 
   // Calculate ascent duration based on target orbit altitude
   function getAscentDurationMs(satellite: ProcessedSatellite): number {
+    const { perigeeKm, apogeeKm } = getEffectiveApsides(satellite)
     // Target altitude is average of perigee and apogee, capped for visualization
     const targetAltitudeKm = Math.min(
-      Math.max((Math.max(satellite.perigee, 100) + Math.min(satellite.apogee, MAX_ORBIT_ALTITUDE_KM)) / 2, 100),
+      Math.max((Math.max(perigeeKm, 100) + Math.min(apogeeKm, MAX_ORBIT_ALTITUDE_KM)) / 2, 100),
       MAX_ORBIT_ALTITUDE_KM
     )
     // Linear interpolation: LEO (400km) -> LEO_LAUNCH_DAYS, MAX_ORBIT -> MAX_LAUNCH_DAYS

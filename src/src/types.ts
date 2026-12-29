@@ -36,6 +36,15 @@ export interface Satellite {
   inc: number                     // inclination in degrees
   launch_site_latitude: number
   launch_site_longitude: number
+  // Optional live CelesTrak GP orbital elements (present for currently active tracked satellites)
+  gp_perigee?: number | null
+  gp_apogee?: number | null
+  gp_inc?: number | null
+  gp_raan_deg?: number | null
+  gp_arg_perigee_deg?: number | null
+  gp_mean_anomaly_deg?: number | null
+  gp_eccentricity?: number | null
+  gp_epoch?: string | null
 }
 
 export interface ProcessedSatellite extends Satellite {

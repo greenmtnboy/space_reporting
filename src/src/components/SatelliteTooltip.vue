@@ -27,6 +27,7 @@ function formatAltitude(km: number): string {
       <span class="tooltip-altitude">
         {{ formatAltitude(satellite.perigee) }} × {{ formatAltitude(satellite.apogee) }}
       </span>
+      <span v-if="satellite.isLiveGp" class="tooltip-gp-badge">GP</span>
     </div>
   </div>
 </template>
@@ -78,5 +79,11 @@ function formatAltitude(km: number): string {
 
 .tooltip-altitude {
   opacity: 0.8;
+}
+
+.tooltip-gp-badge {
+  color: #3ddb85;
+  font-weight: 600;
+  opacity: 0.9;
 }
 </style>

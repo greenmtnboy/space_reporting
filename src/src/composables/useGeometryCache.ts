@@ -7,6 +7,7 @@
 
 import { ref, readonly } from 'vue'
 import type { Satellite, ProcessedSatellite } from '../types'
+import { classifyOrbitType, getEffectiveApsides } from '../utils/orbitGeometry'
 import type {
   GeometryWorkerRequest,
   GeometryWorkerProgress,
@@ -91,15 +92,28 @@ export async function computeGeometries(satellites: (Satellite | ProcessedSatell
     }
 
     // Prepare satellite data for worker (only fields needed for geometry)
-    const satelliteInputs = satellites.map(s => ({
-      jcat: s.jcat,
-      perigee: s.perigee,
-      apogee: s.apogee,
-      inc: s.inc,
-      launch_site_latitude: s.launch_site_latitude,
-      launch_site_longitude: s.launch_site_longitude,
-      orbitType: 'orbitType' in s ? s.orbitType : getOrbitType(s.perigee, s.apogee)
-    }))
+    const satelliteInputs = satellites.map(s => {
+      const { perigeeKm, apogeeKm } = getEffectiveApsides({
+        ...s,
+        orbitType: 'orbitType' in s ? s.orbitType : 'LEO'
+      })
+      return {
+        jcat: s.jcat,
+        perigee: s.perigee,
+        apogee: s.apogee,
+        inc: s.inc,
+        launch_site_latitude: s.launch_site_latitude,
+        launch_site_longitude: s.launch_site_longitude,
+        orbitType: 'orbitType' in s ? s.orbitType : classifyOrbitType(perigeeKm, apogeeKm),
+        gp_perigee: s.gp_perigee ?? null,
+        gp_apogee: s.gp_apogee ?? null,
+        gp_inc: s.gp_inc ?? null,
+        gp_raan_deg: s.gp_raan_deg ?? null,
+        gp_arg_perigee_deg: s.gp_arg_perigee_deg ?? null,
+        gp_mean_anomaly_deg: s.gp_mean_anomaly_deg ?? null,
+        gp_eccentricity: s.gp_eccentricity ?? null
+      }
+    })
 
     const request: GeometryWorkerRequest = {
       type: 'compute',
@@ -110,18 +124,6 @@ export async function computeGeometries(satellites: (Satellite | ProcessedSatell
   })
 
   return computePromise
-}
-
-// Helper to determine orbit type if not already computed
-function getOrbitType(perigee: number, apogee: number): 'LEO' | 'MEO' | 'GEO' | 'HEO' | 'ESCAPE' {
-  if (!isFinite(apogee) || apogee < 0 || perigee < 0) {
-    return 'ESCAPE'
-  }
-  const avgAltitude = (perigee + apogee) / 2
-  if (avgAltitude < 2000) return 'LEO'
-  if (avgAltitude < 35786) return 'MEO'
-  if (avgAltitude >= 35286 && avgAltitude <= 36286) return 'GEO'
-  return 'HEO'
 }
 
 /**

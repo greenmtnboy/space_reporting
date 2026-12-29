@@ -1,13 +1,7 @@
 import { ref, watch, type Ref } from 'vue'
 import * as THREE from 'three'
 import type { ActiveSatellite } from '../types'
-
-// Earth radius in km (for scaling)
-const EARTH_RADIUS_KM = 6371
-// Globe radius in Three.js units
-const GLOBE_RADIUS = 1
-// Scale factor: km to Three.js units
-const KM_TO_UNITS = GLOBE_RADIUS / EARTH_RADIUS_KM
+import { getEffectiveApsides, getSatelliteMarkerPosition } from '../utils/orbitGeometry'
 
 // LOD thresholds (camera Z distance)
 // At maxZoom (z=2), we're very close - show LEO markers
@@ -26,12 +20,6 @@ const BASE_POINT_SIZE = 8   // Base size in pixels
 const MIN_POINT_SIZE = 3    // Minimum size
 const MAX_POINT_SIZE = 20   // Maximum size
 
-// Reusable objects
-const _tempVec3 = new THREE.Vector3()
-const _matrix = new THREE.Matrix4()
-const _inclinationMatrix = new THREE.Matrix4()
-const _lanMatrix = new THREE.Matrix4()
-
 export interface HoveredSatellite {
   jcat: string
   name: string
@@ -39,6 +27,7 @@ export interface HoveredSatellite {
   orbitType: string
   perigee: number
   apogee: number
+  isLiveGp: boolean
   screenPosition: { x: number; y: number }
 }
 
@@ -67,69 +56,6 @@ export function useSatelliteMarkers(
   // Mouse position
   const mouse = new THREE.Vector2()
 
-  // Simple string hash for consistent randomization (same as useOrbits)
-  function hashString(str: string): number {
-    let hash = 0
-    for (let i = 0; i < str.length; i++) {
-      hash = ((hash << 5) - hash) + str.charCodeAt(i)
-      hash = hash & hash
-    }
-    return (hash & 0xffff) / 0xffff
-  }
-
-  // Get a position on the orbit for a satellite
-  function getOrbitPosition(satellite: ActiveSatellite, angle: number = 0): THREE.Vector3 {
-    // Handle escape trajectories
-    if (satellite.orbitType === 'ESCAPE' || !isFinite(satellite.apogee) || satellite.apogee < 0) {
-      const alt = Math.max(satellite.perigee, 200) * KM_TO_UNITS
-      return latLngToVector3(
-        satellite.launch_site_latitude,
-        satellite.launch_site_longitude,
-        alt
-      )
-    }
-
-    // Calculate orbital parameters
-    const perigeeKm = Math.max(satellite.perigee, 100)
-    const apogeeKm = Math.min(satellite.apogee, 100000)
-    const semiMajorAxis = (perigeeKm + apogeeKm) / 2 + EARTH_RADIUS_KM
-    const semiMinorAxis = Math.sqrt((perigeeKm + EARTH_RADIUS_KM) * (apogeeKm + EARTH_RADIUS_KM))
-
-    const a = semiMajorAxis * KM_TO_UNITS
-    const b = semiMinorAxis * KM_TO_UNITS
-
-    // Inclination and longitude of ascending node
-    const inclination = satellite.inc * (Math.PI / 180)
-    const lanOffset = hashString(satellite.jcat) * 360
-    const longitudeOfAscendingNode = (satellite.launch_site_longitude + lanOffset) * (Math.PI / 180)
-
-    // Build transformation matrix
-    _inclinationMatrix.makeRotationX(inclination)
-    _lanMatrix.makeRotationY(longitudeOfAscendingNode)
-    _matrix.multiplyMatrices(_lanMatrix, _inclinationMatrix)
-
-    // Point on ellipse at given angle
-    const x = a * Math.cos(angle)
-    const z = b * Math.sin(angle)
-
-    _tempVec3.set(x, 0, z)
-    _tempVec3.applyMatrix4(_matrix)
-
-    return _tempVec3.clone()
-  }
-
-  function latLngToVector3(lat: number, lng: number, altitude: number): THREE.Vector3 {
-    const phi = (90 - lat) * (Math.PI / 180)
-    const theta = (lng + 180) * (Math.PI / 180)
-    const radius = GLOBE_RADIUS + altitude
-
-    return new THREE.Vector3(
-      -radius * Math.sin(phi) * Math.cos(theta),
-      radius * Math.cos(phi),
-      radius * Math.sin(phi) * Math.sin(theta)
-    )
-  }
-
   // Check if a satellite should be visible based on camera distance and orbit type
   function shouldShowMarker(satellite: ActiveSatellite, cameraZ: number): boolean {
     const threshold = LOD_THRESHOLDS[satellite.orbitType] || LOD_THRESHOLDS.LEO
@@ -138,8 +64,9 @@ export function useSatelliteMarkers(
 
   // Calculate point size based on camera distance and orbit altitude
   function calculatePointSize(satellite: ActiveSatellite, cameraZ: number): number {
+    const { apogeeKm } = getEffectiveApsides(satellite)
     // Higher orbits get slightly larger points
-    const altitudeFactor = Math.min(1 + (satellite.apogee / 50000), 2)
+    const altitudeFactor = Math.min(1 + (apogeeKm / 50000), 2)
 
     // Closer camera = larger points
     const zoomFactor = Math.max(0.5, Math.min(2, 25 / cameraZ))
@@ -163,7 +90,7 @@ export function useSatelliteMarkers(
 
     // Create points object if needed
     if (!pointsObject) {
-      const maxPoints = 10000 // Max satellites we'll support
+      const maxPoints = 30000 // Support full active + historical catalog
 
       const positions = new Float32Array(maxPoints * 3)
       const colors = new Float32Array(maxPoints * 3)
@@ -208,9 +135,8 @@ export function useSatelliteMarkers(
     const color = new THREE.Color()
 
     for (const satellite of visibleSatellites) {
-      // Use a consistent angle based on satellite ID
-      const angle = hashString(satellite.jcat) * Math.PI * 2
-      const pos = getOrbitPosition(satellite, angle)
+      if (pointIndex >= sizes.length) break
+      const pos = getSatelliteMarkerPosition(satellite)
 
       positions[pointIndex * 3] = pos.x
       positions[pointIndex * 3 + 1] = pos.y
@@ -261,13 +187,15 @@ export function useSatelliteMarkers(
       if (index !== undefined) {
         const satellite = indexToSatellite.get(index)
         if (satellite) {
+          const { perigeeKm, apogeeKm, hasGp } = getEffectiveApsides(satellite)
           hoveredSatellite.value = {
             jcat: satellite.jcat,
             name: satellite.name,
             owner: satellite.owner_e_name,
             orbitType: satellite.orbitType,
-            perigee: satellite.perigee,
-            apogee: satellite.apogee,
+            perigee: perigeeKm,
+            apogee: apogeeKm,
+            isLiveGp: hasGp,
             screenPosition: {
               x: event.clientX,
               y: event.clientY
