@@ -78,6 +78,9 @@ PARQUET_FILES = (
     "celestial_bodies.parquet",
     "literary_books.parquet",
     "literary_body_references.parquet",
+    "wikidata_media_works.parquet",
+    "wikidata_media_body_references.parquet",
+    "wikidata_media_rocket_references.parquet",
     "celestrak_gp.parquet",
 )
 
@@ -99,6 +102,9 @@ PARQUET_DESCRIPTIONS = {
     "celestial_bodies.parquet": "Unified consumer-facing Solar System Bodies catalog merging GCAT Worlds, NASA JPL SBDB (~1.6M bodies), DAMIT 3D shape models, and planetary mission counts.",
     "literary_books.parquet": "Curated Science Fiction novels analyzed via HathiTrust Extracted Features v2.5 (CC BY 4.0) plus modern post-2010 SF landmarks referencing Solar System bodies.",
     "literary_body_references.parquet": "Cross-reference index linking Science Fiction novels to canonical Solar System bodies (`celestial_bodies.body_id`) with disambiguated mention counts and page spreads.",
+    "wikidata_media_works.parquet": "Wikidata-grounded catalog of books, films, and TV series connected to Solar System bodies and real-world launch vehicles.",
+    "wikidata_media_body_references.parquet": "Cross-reference index linking Wikidata books, films, and TV series to canonical Solar System bodies (`celestial_bodies.body_id`).",
+    "wikidata_media_rocket_references.parquet": "Cross-reference index linking Wikidata books, films, and TV series to canonical GCAT launch vehicles (`lv_info.name`).",
     "celestrak_gp.parquet": "CelesTrak active satellite General Perturbations (OMM/GP) orbital elements (epoch, inclination, RAAN, eccentricity, mean motion, B*, derived apsides) refreshed once per daily cycle.",
 }
 
@@ -622,6 +628,9 @@ def connect_and_register(sources: dict[str, tuple[int, int]]):
         "celestial_bodies": "celestial_bodies.parquet",
         "literary_books": "literary_books.parquet",
         "literary_body_references": "literary_body_references.parquet",
+        "wikidata_media_works": "wikidata_media_works.parquet",
+        "wikidata_media_body_references": "wikidata_media_body_references.parquet",
+        "wikidata_media_rocket_references": "wikidata_media_rocket_references.parquet",
         "celestrak_gp": "celestrak_gp.parquet",
     }
     for view, fname in views.items():
@@ -743,6 +752,9 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         "celestial_bodies.parquet": "celestial_bodies",
         "literary_books.parquet": "literary_books",
         "literary_body_references.parquet": "literary_body_references",
+        "wikidata_media_works.parquet": "wikidata_media_works",
+        "wikidata_media_body_references.parquet": "wikidata_media_body_references",
+        "wikidata_media_rocket_references.parquet": "wikidata_media_rocket_references",
         "celestrak_gp.parquet": "celestrak_gp",
     }
     latest_data_update = started
@@ -762,6 +774,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
             if v == "celestial_bodies"
             else "literary_updated_through"
             if v in ("literary_books", "literary_body_references")
+            else "wikidata_media_updated_through"
+            if v in ("wikidata_media_works", "wikidata_media_body_references", "wikidata_media_rocket_references")
             else "celestrak_gp_updated_through"
             if v == "celestrak_gp"
             else "data_updated_through"
@@ -2046,8 +2060,8 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
         con, slugify, org_meta, org_slug_by_code, object_stats
     )
 
-    log("aggregating science fiction literary references ...")
-    books, book_stats = collect_literary_references(con, slugify, planets)
+    log("aggregating books, films, TV & rocket media references ...")
+    books, book_stats = collect_literary_references(con, slugify, planets, rockets=rockets)
 
     featured_planets = [
         {
@@ -2238,6 +2252,7 @@ def build_catalogue_index(catalogues: dict, revision: str) -> dict:
                 "first_launch": r["first_launch"],
                 "latest_launch": r["latest_launch"],
                 "variant_count": r["variant_count"],
+                "media_count": r.get("media_count", 0),
             }
             for r in catalogues["rockets"]
         ],
@@ -2345,6 +2360,7 @@ def build_catalogue_index(catalogues: dict, revision: str) -> dict:
                 "lander_count": p["lander_count"],
                 "deep_space_count": p["deep_space_count"],
                 "book_count": p.get("book_count", 0),
+                "media_count": p.get("media_count", 0),
             }
             for p in catalogues["planets"]
         ],

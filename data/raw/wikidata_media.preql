@@ -1,0 +1,163 @@
+# Consumer-facing Wikidata Media (Books, Films, TV Series) semantic model.
+#
+# Supplements the HathiTrust EF v2.5 literary corpus with Wikidata-grounded
+# books, films, and television series, blending seamlessly onto BOTH:
+#   - `celestial_bodies.body_id` (Solar System planets, moons, asteroids, comets)
+#   - `vehicle.name` (real-world launch vehicles / rockets)
+
+import celestial_bodies as body;
+import vehicle as rocket;
+
+property <*>.wikidata_media_updated_through timestamp;
+property <*>.wikidata_media_bodies_updated_through timestamp;
+property <*>.wikidata_media_rockets_updated_through timestamp;
+
+root datasource wikidata_media_update_info (
+    wikidata_media_update_date: wikidata_media_updated_through
+)
+file `ingest_wikidata_media_update_date.py`
+;
+
+root datasource wikidata_media_bodies_update_info (
+    wikidata_media_update_date: wikidata_media_bodies_updated_through
+)
+file `ingest_wikidata_media_update_date.py`
+;
+
+root datasource wikidata_media_rockets_update_info (
+    wikidata_media_update_date: wikidata_media_rockets_updated_through
+)
+file `ingest_wikidata_media_update_date.py`
+;
+
+key wikidata_qid string; # Canonical Wikidata entity ID (e.g. 'Q106428' Apollo 13)
+property wikidata_qid.media_type string; # Media format: 'book' | 'film' | 'tv'
+property wikidata_qid.title string; # Canonical English title
+property wikidata_qid.creator string; # Author (book), director (film), or creator (TV)
+property wikidata_qid.pub_year int; # First release / publication year
+property wikidata_qid.description string; # Short Wikidata description
+property wikidata_qid.wikidata_url string; # Canonical Wikidata URL
+property wikidata_qid.wikipedia_url string; # English Wikipedia article URL when present
+property wikidata_qid.imdb_id string; # IMDb identifier (P345) when present
+property wikidata_qid.open_library_id string; # Open Library work ID (P648) when present
+property wikidata_qid.sitelinks int; # Wikidata sitelinks count (notability signal)
+property wikidata_qid.referenced_body_count int; # Distinct Solar System bodies linked
+property wikidata_qid.referenced_rocket_count int; # Distinct launch vehicles linked
+property wikidata_qid.work_source string; # Source corpus ('Wikidata')
+
+key body_id string; # Canonical Solar System body_id matching celestial_bodies.body_id
+property <wikidata_qid, body_id>.body_name string;
+property <wikidata_qid, body_id>.body_category string;
+property <wikidata_qid, body_id>.body_relationship string;
+property <wikidata_qid, body_id>.body_in_title bool;
+property <wikidata_qid, body_id>.body_link_basis string;
+property <wikidata_qid, body_id>.body_ref_source string;
+
+key rocket_name string; # Canonical GCAT launch vehicle name matching vehicle.name
+property <wikidata_qid, rocket_name>.rocket_relationship string;
+property <wikidata_qid, rocket_name>.depiction_note string;
+property <wikidata_qid, rocket_name>.rocket_link_basis string;
+property <wikidata_qid, rocket_name>.rocket_ref_source string;
+
+metric media_work_count <- count(wikidata_qid);
+metric media_body_link_count <- count(body_id);
+metric media_rocket_link_count <- count(rocket_name);
+
+# Seamless blends onto Solar System bodies & GCAT launch vehicles
+merge body_id into ?body.body_id;
+merge rocket_name into ?rocket.name;
+
+root datasource wikidata_media_works_raw (
+    wikidata_qid: wikidata_qid,
+    media_type: media_type,
+    title: title,
+    creator: creator,
+    pub_year: ?pub_year,
+    description: ?description,
+    wikidata_url: wikidata_url,
+    wikipedia_url: ?wikipedia_url,
+    imdb_id: ?imdb_id,
+    open_library_id: ?open_library_id,
+    sitelinks: sitelinks,
+    referenced_body_count: referenced_body_count,
+    referenced_rocket_count: referenced_rocket_count,
+    source: work_source
+)
+grain (wikidata_qid)
+file `ingest_wikidata_media_works.py`
+;
+
+datasource wikidata_media_works (
+    wikidata_qid,
+    media_type,
+    title,
+    creator,
+    ?pub_year,
+    ?description,
+    wikidata_url,
+    ?wikipedia_url,
+    ?imdb_id,
+    ?open_library_id,
+    sitelinks,
+    referenced_body_count,
+    referenced_rocket_count,
+    work_source,
+    ~wikidata_media_updated_through
+)
+grain (wikidata_qid)
+file `https://storage.googleapis.com/trilogy_public_models/duckdb/launch_report/wikidata_media_works.parquet`:`gcs://trilogy_public_models/duckdb/launch_report/wikidata_media_works.parquet`
+freshness by wikidata_media_updated_through;
+
+root datasource wikidata_media_body_references_raw (
+    wikidata_qid: ~wikidata_qid,
+    body_id: ~body_id,
+    body_name: body_name,
+    body_category: body_category,
+    relationship: body_relationship,
+    in_title: body_in_title,
+    link_basis: body_link_basis,
+    source: body_ref_source
+)
+grain (wikidata_qid, body_id)
+file `ingest_wikidata_media_body_references.py`
+;
+
+datasource wikidata_media_body_references (
+    ~wikidata_qid,
+    ~body_id,
+    body_name,
+    body_category,
+    body_relationship,
+    body_in_title,
+    body_link_basis,
+    body_ref_source,
+    wikidata_media_updated_through: ~wikidata_media_bodies_updated_through
+)
+grain (wikidata_qid, body_id)
+file `https://storage.googleapis.com/trilogy_public_models/duckdb/launch_report/wikidata_media_body_references.parquet`:`gcs://trilogy_public_models/duckdb/launch_report/wikidata_media_body_references.parquet`
+freshness by wikidata_media_bodies_updated_through;
+
+root datasource wikidata_media_rocket_references_raw (
+    wikidata_qid: ~wikidata_qid,
+    rocket_name: ~rocket_name,
+    relationship: rocket_relationship,
+    depiction_note: ?depiction_note,
+    link_basis: rocket_link_basis,
+    source: rocket_ref_source
+)
+grain (wikidata_qid, rocket_name)
+file `ingest_wikidata_media_rocket_references.py`
+;
+
+datasource wikidata_media_rocket_references (
+    ~wikidata_qid,
+    ~rocket_name,
+    rocket_relationship,
+    ?depiction_note,
+    rocket_link_basis,
+    rocket_ref_source,
+    wikidata_media_updated_through: ~wikidata_media_rockets_updated_through
+)
+grain (wikidata_qid, rocket_name)
+file `https://storage.googleapis.com/trilogy_public_models/duckdb/launch_report/wikidata_media_rocket_references.parquet`:`gcs://trilogy_public_models/duckdb/launch_report/wikidata_media_rocket_references.parquet`
+freshness by wikidata_media_rockets_updated_through;
