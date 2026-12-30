@@ -1152,14 +1152,19 @@ def collect_literary_references(
             )
 
     # Enrich every planet/moon/asteroid/comet in `planets` with its media appearances
+    def _media_prominence(item: dict) -> float:
+        sl = float(item.get("sitelinks") or 0)
+        mc = float(item.get("mention_count") or 0)
+        m_score = math.log10(mc + 1.0) * 12.0 if mc > 0 else 0.0
+        return max(sl, m_score) + min(sl, m_score) * 0.25
+
     for p in planets:
         bid = p.get("body_id")
         blist = works_by_body_id.get(bid, []) if bid else []
         blist.sort(
             key=lambda x: (
                 0 if x["relationship"] == "featured" else 1,
-                -(x["mention_count"] or 0),
-                -(x.get("sitelinks") or 0),
+                -_media_prominence(x),
                 x["pub_year"] or 9999,
                 x["title"].lower(),
             )
