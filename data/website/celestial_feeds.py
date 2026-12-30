@@ -1163,9 +1163,8 @@ def collect_literary_references(
         blist = works_by_body_id.get(bid, []) if bid else []
         blist.sort(
             key=lambda x: (
-                0 if x["relationship"] == "featured" else 1,
+                -(x["pub_year"] if x["pub_year"] is not None else -1),
                 -_media_prominence(x),
-                x["pub_year"] or 9999,
                 x["title"].lower(),
             )
         )
@@ -1195,8 +1194,8 @@ def collect_literary_references(
         rlist = works_by_rocket_name.get(rk["name"], [])
         rlist.sort(
             key=lambda x: (
+                -(x["pub_year"] if x["pub_year"] is not None else -1),
                 -(x.get("sitelinks") or 0),
-                x["pub_year"] or 9999,
                 x["title"].lower(),
             )
         )
