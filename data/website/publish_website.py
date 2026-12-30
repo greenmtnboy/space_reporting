@@ -2063,6 +2063,47 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
     log("aggregating books, films, TV & rocket media references ...")
     books, book_stats = collect_literary_references(con, slugify, planets, rockets=rockets)
 
+    def _media_feat_score(b: dict) -> tuple:
+        return (
+            b.get("sitelinks") or 0,
+            1 if (b.get("rockets") or []) else 0,
+            b.get("total_body_mentions") or 0,
+            b.get("featured_body_count") or 0,
+        )
+
+    def _project_featured_media(b: dict) -> dict:
+        rks = b.get("rockets") or []
+        return {
+            "slug": b["slug"],
+            "title": b["title"],
+            "creator": b.get("creator") or b.get("author") or "Unknown",
+            "media_type": b.get("media_type") or "book",
+            "pub_year": b.get("pub_year"),
+            "primary_body_name": b.get("primary_body_name"),
+            "primary_body_slug": b.get("primary_body_slug"),
+            "referenced_body_count": b.get("referenced_body_count") or len(b.get("bodies") or []),
+            "referenced_rocket_count": b.get("referenced_rocket_count") or len(rks),
+            "primary_rocket_name": rks[0]["name"] if rks else None,
+            "total_body_mentions": b.get("total_body_mentions"),
+        }
+
+    top_films = sorted([b for b in books if b.get("media_type") == "film"], key=_media_feat_score, reverse=True)
+    top_books = sorted([b for b in books if (b.get("media_type") or "book") == "book"], key=_media_feat_score, reverse=True)
+    top_tv = sorted([b for b in books if b.get("media_type") == "tv"], key=_media_feat_score, reverse=True)
+    featured_media: list[dict] = []
+    seen_media_slugs: set[str] = set()
+    for idx in range(3):
+        for bucket in (top_films, top_books, top_tv):
+            if idx < len(bucket) and bucket[idx]["slug"] not in seen_media_slugs and len(featured_media) < 8:
+                seen_media_slugs.add(bucket[idx]["slug"])
+                featured_media.append(_project_featured_media(bucket[idx]))
+    for b in books:
+        if len(featured_media) >= 8:
+            break
+        if b["slug"] not in seen_media_slugs:
+            seen_media_slugs.add(b["slug"])
+            featured_media.append(_project_featured_media(b))
+
     featured_planets = [
         {
             "slug": p["slug"],
@@ -2123,12 +2164,18 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
             "pha_count": small_bodies_summary["phas"],
             "literary_books": book_stats["total_books"],
             "literary_references": book_stats["total_references"],
+            "total_media": book_stats["total_media"],
+            "total_films": book_stats["total_films"],
+            "total_tv": book_stats["total_tv"],
+            "media_rocket_references": book_stats["total_rocket_references"],
         },
         "launches_by_year": launches_by_year,
         "recent_launches": recent_launches,
         "orbit_breakdown": orbit_breakdown,
         "propellant_breakdown": propellant_breakdown,
         "small_body_classes": small_bodies_summary["orbit_classes"][:12],
+        "media_top_bodies": book_stats["top_bodies"][:10],
+        "media_top_rockets": book_stats["top_rockets"][:8],
         "site_coordinates": site_coordinates,
         "featured": {
             "planets": featured_planets,
@@ -2198,6 +2245,7 @@ def _run_queries(con, sources: dict[str, tuple[int, int]], started: str) -> tupl
                 }
                 for obj in featured_objects_list[:8]
             ],
+            "media": featured_media,
         },
         "datasets": datasets,
     }
