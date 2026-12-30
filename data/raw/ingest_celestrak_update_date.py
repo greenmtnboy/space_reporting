@@ -10,7 +10,8 @@ Strictly complies with CelesTrak Usage Policy (https://celestrak.org/usage-polic
 - Queries ONLY the ~107-byte directory listing endpoint (`jsonDir.php`) with gzip/br compression.
 - Enforces a local 1-hour minimum interval cache so repeated local runs never exceed
   CelesTrak's 1-request/hour limit for `jsonDir.php`.
-- Never retries in a loop on HTTP 403/429 responses.
+- Never retries in a loop on HTTP 403/429 responses. Transport failures and 5xx
+  are retried with bounded backoff, then fall back to the last cached mtime.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from pathlib import Path
 import pyarrow as pa
 import requests
 
-from ingest_core import emit
+from ingest_core import TransientFetchError, emit, request_with_retry
 
 CELESTRAK_JSON_DIR_URL = "https://celestrak.org/NORAD/elements/jsonDir.php"
 HEADERS = {
@@ -65,8 +66,18 @@ def fetch_celestrak_update_date(
         except Exception:
             pass
 
-    http = session or requests
-    resp = http.get(CELESTRAK_JSON_DIR_URL, headers=HEADERS, timeout=30)
+    try:
+        resp = request_with_retry(
+            "get", CELESTRAK_JSON_DIR_URL, session=session, headers=HEADERS, timeout=30
+        )
+    except TransientFetchError:
+        # Reuse the last known mtime rather than fail the refresh; at worst the
+        # catalog is rebuilt against a slightly stale freshness watermark.
+        if cache_file is not None and cache_file.is_file():
+            cached = json.loads(cache_file.read_text(encoding="utf-8"))
+            if cached.get("file_mtime"):
+                return parse_celestrak_mtime(cached["file_mtime"])
+        raise
     if resp.status_code in (403, 429):
         if cache_file is not None and cache_file.is_file():
             cached = json.loads(cache_file.read_text(encoding="utf-8"))

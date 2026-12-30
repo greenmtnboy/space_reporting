@@ -9,6 +9,9 @@
 Reads HTTP Last-Modified headers from JPL's daily bulk orbital element files
 so `trilogy refresh` only rebuilds `small_bodies.parquet` when JPL has
 published a new catalog snapshot.
+
+Each HEAD goes through `request_with_retry`, so one reset or timeout from
+ssd.jpl.nasa.gov retries with backoff instead of failing the refresh.
 """
 
 from __future__ import annotations
@@ -17,9 +20,8 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 import pyarrow as pa
-import requests
 
-from ingest_core import emit
+from ingest_core import emit, request_with_retry
 
 JPL_BULK_URLS = (
     "https://ssd.jpl.nasa.gov/dat/ELEMENTS.NUMBR.gz",
@@ -32,7 +34,9 @@ HEADERS = {"User-Agent": "space_reporting/1.0 (compendium.space)"}
 def fetch_sbdb_update_date() -> datetime:
     timestamps: list[datetime] = []
     for url in JPL_BULK_URLS:
-        resp = requests.head(url, headers=HEADERS, timeout=30, allow_redirects=True)
+        resp = request_with_retry(
+            "head", url, headers=HEADERS, timeout=30, allow_redirects=True
+        )
         resp.raise_for_status()
         lm = resp.headers.get("Last-Modified")
         if lm:

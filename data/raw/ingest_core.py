@@ -107,6 +107,66 @@ def fetch_data_update_date() -> datetime:
         return updated_at
 
 
+class TransientFetchError(RuntimeError):
+    """Every attempt at a fetch failed at the transport level."""
+
+
+# A transient transport failure (connection reset, timeout) or a 5xx is worth
+# another try; a 4xx is not. CelesTrak's usage policy forbids retrying a 403/429,
+# and the callers that can get one inspect the response themselves, so a
+# non-retryable status is handed back rather than raised on. Without this a
+# single reset from one upstream fails the whole directory refresh and throws
+# away the night's run; `ingest_celestrak_gp.py` was reproducibly dying that way
+# when issue #99 was filed.
+RETRY_STATUSES = (500, 502, 503, 504)
+# ProxyError, SSLError and both Timeout flavours subclass these two;
+# ChunkedEncodingError does not, and is what a bulk download truncated
+# mid-transfer raises.
+TRANSIENT_EXCEPTIONS = (
+    requests.ConnectionError,
+    requests.Timeout,
+    requests.exceptions.ChunkedEncodingError,
+)
+RETRY_ATTEMPTS = 4
+RETRY_BACKOFF_SECONDS = 2.0
+
+
+def request_with_retry(
+    method: str,
+    url: str,
+    *,
+    session: Any | None = None,
+    attempts: int = RETRY_ATTEMPTS,
+    backoff_seconds: float = RETRY_BACKOFF_SECONDS,
+    **kwargs: Any,
+) -> Any:
+    """
+    `requests.<method>(url, **kwargs)` with bounded exponential backoff over
+    transport errors and retryable 5xx statuses.
+
+    Returns the response as soon as one arrives with a status this does not
+    retry, so a caller's own 403/429 handling is untouched. Raises
+    ``TransientFetchError`` when every attempt failed, letting a caller fall
+    back to a cached snapshot instead of failing the refresh.
+    """
+    http = session or requests
+    last_error: str = "no attempt was made"
+    for attempt in range(1, attempts + 1):
+        try:
+            response = getattr(http, method)(url, **kwargs)
+        except TRANSIENT_EXCEPTIONS as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+        else:
+            if response.status_code not in RETRY_STATUSES:
+                return response
+            last_error = f"HTTP {response.status_code}"
+            if attempt == attempts:
+                return response
+        if attempt < attempts:
+            time.sleep(backoff_seconds * (2 ** (attempt - 1)))
+    raise TransientFetchError(f"{url} failed after {attempts} attempts ({last_error})")
+
+
 def download_tsv(file_path: str) -> io.BytesIO:
     """
     A TSV file from GCAT, fetched at most once per upstream release.

@@ -13,6 +13,9 @@ Strictly follows CelesTrak Usage Policy (https://celestrak.org/usage-policy.php)
 3. Enforces a 2-hour local disk cache guard (CelesTrak GP updates every 2 hours) so repeated
    local runs or tests never re-download the catalog inside the cooldown window.
 4. Never retries in loops on HTTP 403/429 — falls back to cached CSV or fails cleanly.
+   A reset/timeout is not a rate limit, so those retry with bounded backoff
+   (`request_with_retry`) and then fall back to the cached CSV; a single flaky
+   connection must not fail the nightly refresh.
 5. Writes once to ZSTD-compressed Parquet (via Trilogy Arrow IPC stream or `--write-parquet`),
    so downstream analytics and static website pages NEVER query CelesTrak directly.
 """
@@ -34,7 +37,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import requests
 
-from ingest_core import emit
+from ingest_core import TransientFetchError, emit, request_with_retry
 
 CELESTRAK_ACTIVE_GP_CSV_URL = "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv"
 HEADERS = {
@@ -231,8 +234,21 @@ def fetch_active_gp_csv(
         except Exception:
             pass
 
-    http = session or requests
-    resp = http.get(CELESTRAK_ACTIVE_GP_CSV_URL, headers=HEADERS, timeout=60)
+    try:
+        resp = request_with_retry(
+            "get",
+            CELESTRAK_ACTIVE_GP_CSV_URL,
+            session=session,
+            headers=HEADERS,
+            timeout=60,
+        )
+    except TransientFetchError:
+        # Every attempt was reset or timed out. A snapshot already on disk is
+        # past its 2h window but still a valid catalog, and serving a stale
+        # catalog beats failing the whole refresh on one flaky connection.
+        if csv_cache is not None and csv_cache.is_file():
+            return csv_cache.read_text(encoding="utf-8")
+        raise
     if resp.status_code in (403, 429):
         if csv_cache is not None and csv_cache.is_file():
             return csv_cache.read_text(encoding="utf-8")

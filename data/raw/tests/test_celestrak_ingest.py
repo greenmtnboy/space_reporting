@@ -6,6 +6,7 @@ Strictly offline — makes zero live HTTP requests to CelesTrak. Verifies:
   - WGS-84 derived semi-major axis, orbital period, perigee/apogee, and orbit regime
   - Local cooldown caches (1h for jsonDir.php, 2h for gp.php) to guarantee good citizenship
   - Graceful fallback on HTTP 403/429 rate-limit responses without retry loops
+  - Bounded retry over transport resets, and stale-cache fallback once they are spent
   - ZSTD Parquet v2 round-trip integrity
 """
 
@@ -18,10 +19,11 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import pyarrow as pa
 import pyarrow.parquet as pq
+import requests
 
 try:
     from trilogy import Dialects, Environment
@@ -37,6 +39,7 @@ if str(RAW_DIR) not in sys.path:
 
 import ingest_celestrak_gp
 import ingest_celestrak_update_date
+import ingest_core
 
 SAMPLE_GP_CSV = "\n".join(
     [
@@ -108,6 +111,100 @@ class TestCelesTrakIngest(unittest.TestCase):
             csv3 = ingest_celestrak_gp.fetch_active_gp_csv(cache_dir=cache_dir, min_interval_s=0, session=mock_session)
             self.assertEqual(csv3, csv1)
             self.assertEqual(mock_session.get.call_count, 2)
+
+    def test_transport_reset_retries_then_succeeds(self) -> None:
+        """A reset is not a rate limit: retry with backoff rather than fail the refresh."""
+        with tempfile.TemporaryDirectory() as tmp:
+            mock_session = MagicMock()
+            ok_resp = MagicMock()
+            ok_resp.status_code = 200
+            ok_resp.text = SAMPLE_GP_CSV
+            ok_resp.headers = {}
+            # Two resets, then the catalog comes through.
+            mock_session.get.side_effect = [
+                requests.ConnectionError("Connection aborted: reset by peer"),
+                requests.ConnectionError("Connection aborted: reset by peer"),
+                ok_resp,
+            ]
+
+            with patch.object(ingest_core.time, "sleep"):
+                csv = ingest_celestrak_gp.fetch_active_gp_csv(
+                    cache_dir=Path(tmp),
+                    min_interval_s=7200,
+                    session=mock_session,
+                )
+
+            self.assertIn("101844", csv)
+            self.assertEqual(mock_session.get.call_count, 3)
+
+    def test_transport_reset_falls_back_to_stale_cache(self) -> None:
+        """Once every attempt is reset, a stale catalog on disk beats failing the refresh."""
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_dir = Path(tmp)
+            mock_session = MagicMock()
+            ok_resp = MagicMock()
+            ok_resp.status_code = 200
+            ok_resp.text = SAMPLE_GP_CSV
+            ok_resp.headers = {}
+            mock_session.get.return_value = ok_resp
+
+            # Seed the cache, then let the 2h window lapse.
+            seeded = ingest_celestrak_gp.fetch_active_gp_csv(
+                cache_dir=cache_dir, min_interval_s=7200, session=mock_session
+            )
+
+            mock_session.get.side_effect = requests.ConnectionError("reset by peer")
+            with patch.object(ingest_core.time, "sleep"):
+                served = ingest_celestrak_gp.fetch_active_gp_csv(
+                    cache_dir=cache_dir, min_interval_s=0, session=mock_session
+                )
+
+            self.assertEqual(served, seeded)
+            # Bounded, not a loop: one seeding call plus exactly RETRY_ATTEMPTS.
+            self.assertEqual(
+                mock_session.get.call_count, 1 + ingest_core.RETRY_ATTEMPTS
+            )
+
+    def test_transport_reset_without_cache_raises_transient(self) -> None:
+        """With nothing cached there is nothing to serve, so the failure surfaces."""
+        with tempfile.TemporaryDirectory() as tmp:
+            mock_session = MagicMock()
+            mock_session.get.side_effect = requests.ConnectionError("reset by peer")
+
+            with patch.object(ingest_core.time, "sleep"):
+                with self.assertRaises(ingest_core.TransientFetchError):
+                    ingest_celestrak_gp.fetch_active_gp_csv(
+                        cache_dir=Path(tmp), min_interval_s=7200, session=mock_session
+                    )
+
+    def test_rate_limit_is_never_retried(self) -> None:
+        """CelesTrak usage policy: a 403/429 gets exactly one request, never a retry."""
+        with tempfile.TemporaryDirectory() as tmp:
+            mock_session = MagicMock()
+            for status in (403, 429):
+                mock_session.get.reset_mock()
+                rate_resp = MagicMock()
+                rate_resp.status_code = status
+                mock_session.get.return_value = rate_resp
+
+                with self.assertRaises(RuntimeError):
+                    ingest_celestrak_gp.fetch_active_gp_csv(
+                        cache_dir=Path(tmp), min_interval_s=7200, session=mock_session
+                    )
+                self.assertEqual(mock_session.get.call_count, 1)
+
+    def test_request_with_retry_retries_5xx_and_returns_last_response(self) -> None:
+        mock_session = MagicMock()
+        server_error = MagicMock()
+        server_error.status_code = 503
+        mock_session.get.return_value = server_error
+
+        resp = ingest_core.request_with_retry(
+            "get", "https://example.invalid/x", session=mock_session, backoff_seconds=0
+        )
+
+        self.assertEqual(resp.status_code, 503)
+        self.assertEqual(mock_session.get.call_count, ingest_core.RETRY_ATTEMPTS)
 
     def test_jsondir_probe_parse_and_1h_cache(self) -> None:
         dt = ingest_celestrak_update_date.parse_celestrak_mtime("2026-12-29 02:05:29 UTC")
