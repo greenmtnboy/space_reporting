@@ -13,13 +13,14 @@
 # The fifth job, space-on-failure, runs only when the refresh fails and opens
 # an `auto-fix` issue (data/on_failure.py); a Claude Code routine answers it
 # (README "Failure handling"). It reads the org secret
-# SPACE_REPORTING_GITHUB_TOKEN through a job-level `secret_env`, which is
-# fine under plain `jobs:write`: the platform's envelope freeze guards the
-# secrets of an *existing* job, and a job the sync creates is unrestricted.
-# TRILOGY_CLOUD_TOKEN is therefore an org-wide token carrying `jobs:write`,
-# `schedules:write`, `workspaces:write` and `jobs:delete` (for --prune).
-# Org-wide, not job-pinned, because this is a shared-workspace deploy and
-# the platform refuses job-pinned tokens on every workspace write.
+# SPACE_REPORTING_GITHUB_TOKEN through a job-level `secret_env`.
+#
+# No Trilogy token is stored in GitHub. The org trusts this repository's
+# workflows when they run in the `prod` environment on main, so the CLI trades
+# the identity GitHub signs for the run for a deploy token that lasts an hour
+# and reaches only what this repository deploys. `trilogy cloud --org
+# trilogy-data github list` shows the trust; `github trust data --environment
+# prod --prune` recreates it.
 
 name: Cloud Sync
 
@@ -38,6 +39,8 @@ on:
 
 permissions:
   contents: read
+  # Lets the CLI ask GitHub for the identity token it deploys with.
+  id-token: write
 
 # One sync at a time. Two pushes in quick succession would otherwise race on
 # the same jobs, and the loser's content would win.
@@ -47,14 +50,13 @@ concurrency:
 
 env:
   SYNC_ROOT: data
-  # data/trilogy.toml's [cloud] block names the org (trilogy-data, the prod
-  # org); TRILOGY_CLOUD_API defaults to production. The token lives in the
-  # prod environment (see the job's `environment:` binding), not in repo
-  # secrets.
-  TRILOGY_CLOUD_TOKEN: ${{ secrets.TRILOGY_CLOUD_TOKEN }}
+  # Named here because the token exchange needs it, and the CLI reads
+  # `[cloud].org` only from a trilogy.toml at or above the working directory.
+  TRILOGY_CLOUD_ORG: trilogy-data
+  # 0.3.612 deploys with the workflow's GitHub identity.
   # 0.3.563 supports [parquet] defaults in trilogy.toml (parquet_version = "v2",
   # compression = "zstd") together with [dependencies] and `call` outputs.
-  TRILOGY_CLI: 'pytrilogy>=0.3.563'
+  TRILOGY_CLI: 'pytrilogy>=0.3.612'
   # pytrilogy publishes real platform wheels only for cp311-cp313; pin an
   # interpreter that has wheels so uv never falls back to a source build.
   TRILOGY_CLI_PYTHON: '3.13'
@@ -63,9 +65,8 @@ jobs:
   sync:
     name: Sync pipeline jobs
     runs-on: ubuntu-24.04
-    # The prod environment's deployment branch policy allows only main, so a
-    # workflow_dispatch from any other branch cannot reach
-    # TRILOGY_CLOUD_TOKEN (the run fails at job start).
+    # What the org's trust names, and its deployment branch policy allows only
+    # main: a workflow_dispatch from any other branch fails at job start.
     environment: prod
     steps:
       - name: Checkout
@@ -83,10 +84,10 @@ jobs:
         run: uv tool install --python "$TRILOGY_CLI_PYTHON" "$TRILOGY_CLI"
 
       - name: Show what would change
-        run: trilogy cloud sync "$SYNC_ROOT" --dry-run
+        run: trilogy cloud --org "$TRILOGY_CLOUD_ORG" sync "$SYNC_ROOT" --dry-run
 
       - name: Sync
         if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
         # --prune deletes jobs whose directory is gone, which is what makes a
         # deleted model directory actually leave the cloud.
-        run: trilogy cloud sync "$SYNC_ROOT" --prune
+        run: trilogy cloud --org "$TRILOGY_CLOUD_ORG" sync "$SYNC_ROOT" --prune
