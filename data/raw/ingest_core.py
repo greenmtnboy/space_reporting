@@ -46,18 +46,29 @@ UPDATE_DATE_TTL_SECONDS = 30 * 60
 
 
 @contextmanager
-def cache_lock(name: str) -> Iterator[None]:
+def cache_lock(name: str, directory: Path | None = None) -> Iterator[None]:
     """
     Serialize cache fills across the refresh's parallel scripts, so two that
-    need the same file do not both fetch it. Without fcntl (Windows) this only
-    costs a duplicate fetch; writes are atomic either way.
+    need the same file do not both fetch it.
     """
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    with open(CACHE_DIR / f"{name}.lock", "w") as handle:
+    directory = directory or CACHE_DIR
+    directory.mkdir(parents=True, exist_ok=True)
+    with open(directory / f"{name}.lock", "w") as handle:
         try:
             import fcntl
         except ImportError:
-            yield
+            import msvcrt
+
+            while True:
+                try:
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:  # held by another process
+                    time.sleep(0.1)
+            try:
+                yield
+            finally:
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
             return
         fcntl.flock(handle, fcntl.LOCK_EX)
         try:
@@ -105,6 +116,64 @@ def fetch_data_update_date() -> datetime:
         updated_at = parse_data_update_date(r.text)
         write_atomic(cached, updated_at.isoformat().encode())
         return updated_at
+
+
+class TransientFetchError(RuntimeError):
+    """Every attempt at a fetch failed at the transport level."""
+
+
+# A transient transport failure (connection reset, timeout) or a 5xx is worth
+# another try; a 4xx is not, and is handed back for the caller to inspect.
+# Without this a single reset from one upstream fails the whole directory
+# refresh and throws away the night's run. Never use it for celestrak.org,
+# whose usage policy forbids retrying: that goes through `celestrak_http`.
+RETRY_STATUSES = (500, 502, 503, 504)
+# ProxyError, SSLError and both Timeout flavours subclass these two;
+# ChunkedEncodingError does not, and is what a bulk download truncated
+# mid-transfer raises.
+TRANSIENT_EXCEPTIONS = (
+    requests.ConnectionError,
+    requests.Timeout,
+    requests.exceptions.ChunkedEncodingError,
+)
+RETRY_ATTEMPTS = 4
+RETRY_BACKOFF_SECONDS = 2.0
+
+
+def request_with_retry(
+    method: str,
+    url: str,
+    *,
+    session: Any | None = None,
+    attempts: int = RETRY_ATTEMPTS,
+    backoff_seconds: float = RETRY_BACKOFF_SECONDS,
+    **kwargs: Any,
+) -> Any:
+    """
+    `requests.<method>(url, **kwargs)` with bounded exponential backoff over
+    transport errors and retryable 5xx statuses.
+
+    Returns the response as soon as one arrives with a status this does not
+    retry. Raises
+    ``TransientFetchError`` when every attempt failed, letting a caller fall
+    back to a cached snapshot instead of failing the refresh.
+    """
+    http = session or requests
+    last_error: str = "no attempt was made"
+    for attempt in range(1, attempts + 1):
+        try:
+            response = getattr(http, method)(url, **kwargs)
+        except TRANSIENT_EXCEPTIONS as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+        else:
+            if response.status_code not in RETRY_STATUSES:
+                return response
+            last_error = f"HTTP {response.status_code}"
+            if attempt == attempts:
+                return response
+        if attempt < attempts:
+            time.sleep(backoff_seconds * (2 ** (attempt - 1)))
+    raise TransientFetchError(f"{url} failed after {attempts} attempts ({last_error})")
 
 
 def download_tsv(file_path: str) -> io.BytesIO:

@@ -10,9 +10,10 @@ Strictly follows CelesTrak Usage Policy (https://celestrak.org/usage-policy.php)
 1. Single bulk request (`GROUP=active&FORMAT=csv`) — CSV is ~3x smaller than JSON and
    supports 6-digit NORAD catalog numbers (100000+, introduced 2026-07-11) without TLE overflow.
 2. Requests HTTP compression (`Accept-Encoding: gzip, deflate`) with an explicit User-Agent.
-3. Enforces a 2-hour local disk cache guard (CelesTrak GP updates every 2 hours) so repeated
-   local runs or tests never re-download the catalog inside the cooldown window.
-4. Never retries in loops on HTTP 403/429 — falls back to cached CSV or fails cleanly.
+3. Attempts the download at most once every 2 hours (CelesTrak GP updates every 2 hours),
+   and serves the local disk cache in between.
+4. Never retries. Any failure leaves the cached CSV untouched, and a published build fails
+   rather than pair that CSV with a directory timestamp newer than it (see `celestrak_http`).
 5. Writes once to ZSTD-compressed Parquet (via Trilogy Arrow IPC stream or `--write-parquet`),
    so downstream analytics and static website pages NEVER query CelesTrak directly.
 """
@@ -34,14 +35,18 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import requests
 
-from ingest_core import emit
+from celestrak_http import (
+    BULK,
+    BULK_MIN_INTERVAL_S,
+    CelesTrakUnavailable,
+    celestrak_get,
+    celestrak_lock,
+    log,
+)
+from ingest_celestrak_update_date import cached_file_mtime
+from ingest_core import emit, write_atomic
 
 CELESTRAK_ACTIVE_GP_CSV_URL = "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv"
-HEADERS = {
-    "User-Agent": "space_reporting/1.0 (+https://compendium.space; celestrak-compliant-batch)",
-    "Accept-Encoding": "gzip, deflate",
-}
-GP_MIN_INTERVAL_S = 7200  # CelesTrak GP updates once every 2 hours
 DEFAULT_CACHE_DIR = Path(
     os.environ.get("SPACE_REPORTING_CACHE_DIR")
     or os.environ.get("GCAT_CACHE_DIR")
@@ -215,58 +220,77 @@ def parse_celestrak_gp_csv(csv_text: str) -> pa.Table:
 
 def fetch_active_gp_csv(
     *,
-    cache_dir: Path | None = DEFAULT_CACHE_DIR,
-    min_interval_s: int = GP_MIN_INTERVAL_S,
+    cache_dir: Path = DEFAULT_CACHE_DIR,
+    min_interval_s: int = BULK_MIN_INTERVAL_S,
     session: requests.Session | None = None,
+    allow_stale: bool = False,
 ) -> str:
-    """Download CelesTrak `GROUP=active&FORMAT=csv` once per 2h window using local disk cache."""
-    csv_cache = (cache_dir / "celestrak_active_gp.csv") if cache_dir is not None else None
-    meta_cache = (cache_dir / "celestrak_active_gp.meta.json") if cache_dir is not None else None
-    now = time.time()
+    """The active GP catalog as CSV, downloaded at most once per `min_interval_s`.
 
-    if csv_cache is not None and meta_cache is not None and csv_cache.is_file() and meta_cache.is_file():
-        try:
-            meta = json.loads(meta_cache.read_text(encoding="utf-8"))
-            age = now - float(meta.get("fetched_at", 0.0))
-            if 0.0 <= age < min_interval_s:
+    A published build stamps these rows with the directory's `FILE_MTIME`. So by
+    default a cached CSV is returned only if it was downloaded after that time,
+    and otherwise this raises `CelesTrakUnavailable`. `allow_stale` is for callers
+    that publish no watermark, and accepts any cached CSV.
+    """
+    csv_cache = cache_dir / "celestrak_active_gp.csv"
+    meta_cache = cache_dir / "celestrak_active_gp.meta.json"
+
+    with celestrak_lock(cache_dir):
+        fetched_at: float | None = None
+        if csv_cache.is_file():
+            try:
+                fetched_at = float(json.loads(meta_cache.read_text(encoding="utf-8"))["fetched_at"])
+            except (OSError, ValueError, KeyError, TypeError):
+                fetched_at = 0.0  # a CSV of unknown age
+        directory_mtime = cached_file_mtime(cache_dir)
+
+        if fetched_at is not None and 0.0 <= time.time() - fetched_at < min_interval_s:
+            if allow_stale or directory_mtime is None or fetched_at >= directory_mtime.timestamp():
                 return csv_cache.read_text(encoding="utf-8")
-        except Exception:
-            pass
+            raise CelesTrakUnavailable(
+                f"cached GP catalog predates the directory timestamp {directory_mtime}, and the "
+                f"{min_interval_s}s download interval has not passed"
+            )
 
-    http = session or requests
-    try:
-        resp = http.get(CELESTRAK_ACTIVE_GP_CSV_URL, headers=HEADERS, timeout=60)
-    except requests.RequestException:
-        if csv_cache is not None and csv_cache.is_file():
-            return csv_cache.read_text(encoding="utf-8")
-        raise
-    if resp.status_code in (403, 429):
-        if csv_cache is not None and csv_cache.is_file():
-            return csv_cache.read_text(encoding="utf-8")
-        raise RuntimeError(
-            f"CelesTrak gp.php returned HTTP {resp.status_code}; respecting rate limit without retry."
-        )
-    resp.raise_for_status()
-    text = resp.text
-    if "NORAD_CAT_ID" not in text[:500]:
-        raise RuntimeError("CelesTrak response did not look like a valid GP CSV header")
+        requested_at = time.time()
+        try:
+            resp = celestrak_get(
+                BULK,
+                CELESTRAK_ACTIVE_GP_CSV_URL,
+                cache_dir=cache_dir,
+                min_interval_s=min_interval_s,
+                timeout=60,
+                session=session,
+            )
+            text = resp.text
+            if "NORAD_CAT_ID" not in text[:500]:
+                raise CelesTrakUnavailable(f"gp.php 200 was not a GP CSV: {text[:300]!r}")
+        except CelesTrakUnavailable as exc:
+            if fetched_at is not None and (
+                allow_stale
+                or (directory_mtime is not None and fetched_at >= directory_mtime.timestamp())
+            ):
+                log(f"serving the cached GP catalog: {exc}")
+                return csv_cache.read_text(encoding="utf-8")
+            raise
 
-    if csv_cache is not None and meta_cache is not None:
-        csv_cache.parent.mkdir(parents=True, exist_ok=True)
-        csv_cache.write_text(text, encoding="utf-8")
-        meta_cache.write_text(
+        # CSV first: if the second write is lost, the new CSV only looks older than it is.
+        data = text.encode("utf-8")
+        write_atomic(csv_cache, data)
+        write_atomic(
+            meta_cache,
             json.dumps(
                 {
-                    "fetched_at": now,
+                    # When the request began: the file may change while it downloads.
+                    "fetched_at": requested_at,
                     "url": CELESTRAK_ACTIVE_GP_CSV_URL,
-                    "bytes": len(text.encode("utf-8")),
+                    "bytes": len(data),
                     "last_modified": resp.headers.get("Last-Modified"),
                 },
                 indent=2,
-            ),
-            encoding="utf-8",
+            ).encode("utf-8"),
         )
-    return text
+        return text
 
 
 def main() -> None:
@@ -283,7 +307,10 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    csv_text = fetch_active_gp_csv(cache_dir=Path(args.cache_dir))
+    # A local Parquet carries no watermark column, so a stale catalog is fine there.
+    csv_text = fetch_active_gp_csv(
+        cache_dir=Path(args.cache_dir), allow_stale=args.write_parquet is not None
+    )
     table = parse_celestrak_gp_csv(csv_text)
 
     if args.write_parquet:
