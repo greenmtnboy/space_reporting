@@ -46,18 +46,29 @@ UPDATE_DATE_TTL_SECONDS = 30 * 60
 
 
 @contextmanager
-def cache_lock(name: str) -> Iterator[None]:
+def cache_lock(name: str, directory: Path | None = None) -> Iterator[None]:
     """
     Serialize cache fills across the refresh's parallel scripts, so two that
-    need the same file do not both fetch it. Without fcntl (Windows) this only
-    costs a duplicate fetch; writes are atomic either way.
+    need the same file do not both fetch it.
     """
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    with open(CACHE_DIR / f"{name}.lock", "w") as handle:
+    directory = directory or CACHE_DIR
+    directory.mkdir(parents=True, exist_ok=True)
+    with open(directory / f"{name}.lock", "w") as handle:
         try:
             import fcntl
         except ImportError:
-            yield
+            import msvcrt
+
+            while True:
+                try:
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:  # held by another process
+                    time.sleep(0.1)
+            try:
+                yield
+            finally:
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
             return
         fcntl.flock(handle, fcntl.LOCK_EX)
         try:
@@ -112,12 +123,10 @@ class TransientFetchError(RuntimeError):
 
 
 # A transient transport failure (connection reset, timeout) or a 5xx is worth
-# another try; a 4xx is not. CelesTrak's usage policy forbids retrying a 403/429,
-# and the callers that can get one inspect the response themselves, so a
-# non-retryable status is handed back rather than raised on. Without this a
-# single reset from one upstream fails the whole directory refresh and throws
-# away the night's run; `ingest_celestrak_gp.py` was reproducibly dying that way
-# when issue #99 was filed.
+# another try; a 4xx is not, and is handed back for the caller to inspect.
+# Without this a single reset from one upstream fails the whole directory
+# refresh and throws away the night's run. Never use it for celestrak.org,
+# whose usage policy forbids retrying: that goes through `celestrak_http`.
 RETRY_STATUSES = (500, 502, 503, 504)
 # ProxyError, SSLError and both Timeout flavours subclass these two;
 # ChunkedEncodingError does not, and is what a bulk download truncated
@@ -145,7 +154,7 @@ def request_with_retry(
     transport errors and retryable 5xx statuses.
 
     Returns the response as soon as one arrives with a status this does not
-    retry, so a caller's own 403/429 handling is untouched. Raises
+    retry. Raises
     ``TransientFetchError`` when every attempt failed, letting a caller fall
     back to a cached snapshot instead of failing the refresh.
     """

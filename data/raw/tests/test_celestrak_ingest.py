@@ -4,14 +4,15 @@ Strictly offline — makes zero live HTTP requests to CelesTrak. Verifies:
   - CSV parsing including 6-digit NORAD catalog numbers (100000+, post 2026-07-11)
   - Deduplication by norad_cat_id keeping the latest epoch
   - WGS-84 derived semi-major axis, orbital period, perigee/apogee, and orbit regime
-  - Local cooldown caches (1h for jsonDir.php, 2h for gp.php) to guarantee good citizenship
-  - Graceful fallback on HTTP 403/429 rate-limit responses without retry loops
-  - Bounded retry over transport resets, and stale-cache fallback once they are spent
+  - One request per call, and a minimum interval between attempts (1h jsonDir.php, 2h gp.php)
+  - A cooldown shared by both endpoints after any non-200 response
+  - A failed download never publishes an old catalog under a newer directory timestamp
   - ZSTD Parquet v2 round-trip integrity
 """
 
 from __future__ import annotations
 
+import io
 import re
 import shutil
 import sys
@@ -37,6 +38,7 @@ RAW_DIR = Path(__file__).resolve().parents[1]
 if str(RAW_DIR) not in sys.path:
     sys.path.insert(0, str(RAW_DIR))
 
+import celestrak_http
 import ingest_celestrak_gp
 import ingest_celestrak_update_date
 import ingest_core
@@ -54,6 +56,182 @@ SAMPLE_GP_CSV = "\n".join(
         "SENTINEL-NEXT,2026-188A,2026-12-29T02:00:00.000000,14.57100000,0.0001500,98.1800,210.5000,89.5000,270.5000,0,U,101844,999,120,0.0000210,0.0000012,0",
     ]
 )
+
+
+OLD_MTIME = "2026-12-29 02:05:29 UTC"
+NEW_MTIME = "2026-12-30 02:05:29 UTC"
+
+
+def response(status: int = 200, text: str = SAMPLE_GP_CSV, mtime: str = OLD_MTIME, **headers: str) -> MagicMock:
+    resp = MagicMock(status_code=status, text=text, headers=headers)
+    resp.json.return_value = [{"FILE_NAME": "gp-data.csv", "FILE_MTIME": mtime}]
+    return resp
+
+
+class TestCelesTrakRequests(unittest.TestCase):
+    """Each test drives both scripts against a fake session and a fake clock."""
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.cache_dir = Path(tmp.name)
+        self.session = MagicMock()
+        self.now = datetime(2026, 12, 29, 3, 0, tzinfo=timezone.utc).timestamp()
+        for patcher in (
+            patch("time.time", lambda: self.now),
+            patch("time.sleep", side_effect=AssertionError("CelesTrak code must not wait and retry")),
+            patch("sys.stderr", new_callable=io.StringIO),
+            # Nothing here may reach the network, whatever the code under test does.
+            patch.object(requests.Session, "request", side_effect=AssertionError("live request")),
+        ):
+            started = patcher.start()
+            self.addCleanup(patcher.stop)
+            if isinstance(started, io.StringIO):
+                self.stderr = started
+
+    def probe(self, outcome: object = None) -> datetime:
+        self.session.get.side_effect = [outcome]
+        return ingest_celestrak_update_date.fetch_celestrak_update_date(
+            cache_dir=self.cache_dir, session=self.session
+        )
+
+    def bulk(self, outcome: object = None, **kwargs: bool) -> str:
+        self.session.get.side_effect = [outcome]
+        return ingest_celestrak_gp.fetch_active_gp_csv(
+            cache_dir=self.cache_dir, session=self.session, **kwargs
+        )
+
+    def requests_made(self) -> int:
+        return self.session.get.call_count
+
+    def catalog_files(self) -> dict[str, bytes]:
+        return {
+            p.name: p.read_bytes()
+            for p in self.cache_dir.iterdir()
+            if p.name.startswith(("celestrak_active_gp", "celestrak_jsondir"))
+        }
+
+    def warm(self) -> None:
+        """A good probe and download, then enough time for both to be due again."""
+        self.probe(response())
+        self.bulk(response())
+        self.now += 86400
+        self.session.reset_mock()
+
+    def test_one_request_per_http_error(self) -> None:
+        for status in (301, 302, 304, 400, 403, 404, 429, 500, 502, 503, 504):
+            for fetch in (self.probe, self.bulk):
+                with self.subTest(status=status, fetch=fetch.__name__):
+                    (self.cache_dir / celestrak_http.STATE_FILE).unlink(missing_ok=True)
+                    self.session.reset_mock()
+                    with self.assertRaisesRegex(celestrak_http.CelesTrakUnavailable, f"HTTP {status}"):
+                        fetch(response(status, "Forbidden: too many requests"))
+                    self.assertEqual(self.requests_made(), 1)
+                    self.assertIs(self.session.get.call_args.kwargs["allow_redirects"], False)
+                    self.assertIn("too many requests", self.stderr.getvalue())
+
+    def test_http_error_cools_down_both_endpoints(self) -> None:
+        for status in (500, 503):
+            for first, second in ((self.probe, self.bulk), (self.bulk, self.probe)):
+                with self.subTest(status=status, first=first.__name__):
+                    (self.cache_dir / celestrak_http.STATE_FILE).unlink(missing_ok=True)
+                    self.session.reset_mock()
+                    with self.assertRaises(celestrak_http.CelesTrakUnavailable):
+                        first(response(status))
+                    self.now += celestrak_http.ERROR_COOLDOWN_S - 1
+                    with self.assertRaisesRegex(celestrak_http.CelesTrakUnavailable, "cooling down"):
+                        second(response())
+                    self.assertEqual(self.requests_made(), 1)
+                    self.now += 2
+                    second(response())
+                    self.assertEqual(self.requests_made(), 2)
+                    for name in self.catalog_files():
+                        (self.cache_dir / name).unlink()
+
+    def test_longer_retry_after_extends_the_cooldown(self) -> None:
+        with self.assertRaises(celestrak_http.CelesTrakUnavailable):
+            self.probe(response(503, **{"Retry-After": "5400"}))
+        self.now += 5399
+        with self.assertRaisesRegex(celestrak_http.CelesTrakUnavailable, "cooling down"):
+            self.bulk(response())
+        self.assertEqual(self.requests_made(), 1)
+
+    def test_transport_reset_still_uses_up_the_interval(self) -> None:
+        for fetch, interval_s in ((self.probe, 3600), (self.bulk, 7200)):
+            with self.subTest(fetch=fetch.__name__):
+                self.session.reset_mock()
+                with self.assertRaisesRegex(celestrak_http.CelesTrakUnavailable, "transport failure"):
+                    fetch(requests.ConnectionError("reset by peer"))
+                self.now += interval_s - 1
+                with self.assertRaisesRegex(celestrak_http.CelesTrakUnavailable, "not requested"):
+                    fetch(response())
+                self.assertEqual(self.requests_made(), 1)
+                self.now += 2
+                fetch(response())
+                self.assertEqual(self.requests_made(), 2)
+
+    def test_failures_leave_a_warm_cache_untouched(self) -> None:
+        self.warm()
+        before = self.catalog_files()
+        for failure in (response(503), response(200, "<html>not a catalog</html>"), requests.Timeout("slow")):
+            with self.subTest(failure=failure):
+                (self.cache_dir / celestrak_http.STATE_FILE).unlink()
+                self.assertEqual(self.bulk(failure, allow_stale=True), SAMPLE_GP_CSV)
+                self.assertEqual(self.catalog_files(), before)
+        bad_listing = response()
+        bad_listing.json.return_value = []
+        for failure in (response(503), bad_listing, requests.Timeout("slow")):
+            with self.subTest(probe_failure=failure):
+                (self.cache_dir / celestrak_http.STATE_FILE).unlink()
+                self.assertEqual(
+                    self.probe(failure), ingest_celestrak_update_date.parse_celestrak_mtime(OLD_MTIME)
+                )
+                self.assertEqual(self.catalog_files(), before)
+
+    def test_cached_within_interval_makes_no_request(self) -> None:
+        self.probe(response())
+        self.bulk(response())
+        self.now += 3599
+        self.probe()
+        self.assertEqual(self.bulk(), SAMPLE_GP_CSV)
+        self.assertEqual(self.requests_made(), 2)
+
+    def test_newer_directory_then_failed_bulk_is_not_published(self) -> None:
+        for failure in (response(503), response(403), requests.ConnectionError("reset by peer")):
+            with self.subTest(failure=failure):
+                self.cache_dir.joinpath(celestrak_http.STATE_FILE).unlink(missing_ok=True)
+                self.now = datetime(2026, 12, 29, 3, 0, tzinfo=timezone.utc).timestamp()
+                for name in self.catalog_files():
+                    (self.cache_dir / name).unlink()
+                self.warm()
+                newer = self.probe(response(mtime=NEW_MTIME))
+                self.assertEqual(newer, ingest_celestrak_update_date.parse_celestrak_mtime(NEW_MTIME))
+                before = self.catalog_files()
+
+                with self.assertRaises(celestrak_http.CelesTrakUnavailable):
+                    self.bulk(failure)
+                # Trying again at once is refused locally, and still not published.
+                with self.assertRaises(celestrak_http.CelesTrakUnavailable):
+                    self.bulk(response())
+                self.assertEqual(self.requests_made(), 2)
+                self.assertEqual(self.bulk(allow_stale=True), SAMPLE_GP_CSV)
+                self.assertEqual(self.catalog_files(), before)
+
+    def test_failed_bulk_may_publish_a_catalog_newer_than_the_directory(self) -> None:
+        self.warm()
+        self.assertEqual(self.bulk(response(503)), SAMPLE_GP_CSV)
+
+    def test_probe_holds_while_the_catalog_cannot_be_downloaded(self) -> None:
+        """Otherwise a good 90-minute-old catalog would be refused for its newer timestamp."""
+        self.probe(response())
+        self.bulk(response())
+        self.now += 5400
+        self.assertEqual(
+            self.probe(response(mtime=NEW_MTIME)),
+            ingest_celestrak_update_date.parse_celestrak_mtime(OLD_MTIME),
+        )
+        self.assertEqual(self.bulk(), SAMPLE_GP_CSV)
+        self.assertEqual(self.requests_made(), 2)
 
 
 class TestCelesTrakIngest(unittest.TestCase):
@@ -83,115 +261,6 @@ class TestCelesTrakIngest(unittest.TestCase):
         self.assertEqual(s6["object_name"], "SENTINEL-NEXT")
         self.assertEqual(s6["orbit_regime"], "SSO")
         self.assertTrue(680.0 < s6["perigee_km"] < 730.0)
-
-    def test_gp_cache_guard_and_rate_limit_fallback(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            cache_dir = Path(tmp)
-            mock_session = MagicMock()
-            ok_resp = MagicMock()
-            ok_resp.status_code = 200
-            ok_resp.text = SAMPLE_GP_CSV
-            ok_resp.headers = {"Last-Modified": "Tue, 29 Dec 2026 02:05:29 GMT"}
-            mock_session.get.return_value = ok_resp
-
-            # First call hits network once
-            csv1 = ingest_celestrak_gp.fetch_active_gp_csv(cache_dir=cache_dir, min_interval_s=7200, session=mock_session)
-            self.assertIn("101844", csv1)
-            self.assertEqual(mock_session.get.call_count, 1)
-
-            # Second call inside 2-hour window must NOT hit network
-            csv2 = ingest_celestrak_gp.fetch_active_gp_csv(cache_dir=cache_dir, min_interval_s=7200, session=mock_session)
-            self.assertEqual(csv1, csv2)
-            self.assertEqual(mock_session.get.call_count, 1)
-
-            # Even if window expires and CelesTrak returns 429, fall back to cached CSV without retrying
-            rate_resp = MagicMock()
-            rate_resp.status_code = 429
-            mock_session.get.return_value = rate_resp
-            csv3 = ingest_celestrak_gp.fetch_active_gp_csv(cache_dir=cache_dir, min_interval_s=0, session=mock_session)
-            self.assertEqual(csv3, csv1)
-            self.assertEqual(mock_session.get.call_count, 2)
-
-    def test_transport_reset_retries_then_succeeds(self) -> None:
-        """A reset is not a rate limit: retry with backoff rather than fail the refresh."""
-        with tempfile.TemporaryDirectory() as tmp:
-            mock_session = MagicMock()
-            ok_resp = MagicMock()
-            ok_resp.status_code = 200
-            ok_resp.text = SAMPLE_GP_CSV
-            ok_resp.headers = {}
-            # Two resets, then the catalog comes through.
-            mock_session.get.side_effect = [
-                requests.ConnectionError("Connection aborted: reset by peer"),
-                requests.ConnectionError("Connection aborted: reset by peer"),
-                ok_resp,
-            ]
-
-            with patch.object(ingest_core.time, "sleep"):
-                csv = ingest_celestrak_gp.fetch_active_gp_csv(
-                    cache_dir=Path(tmp),
-                    min_interval_s=7200,
-                    session=mock_session,
-                )
-
-            self.assertIn("101844", csv)
-            self.assertEqual(mock_session.get.call_count, 3)
-
-    def test_transport_reset_falls_back_to_stale_cache(self) -> None:
-        """Once every attempt is reset, a stale catalog on disk beats failing the refresh."""
-        with tempfile.TemporaryDirectory() as tmp:
-            cache_dir = Path(tmp)
-            mock_session = MagicMock()
-            ok_resp = MagicMock()
-            ok_resp.status_code = 200
-            ok_resp.text = SAMPLE_GP_CSV
-            ok_resp.headers = {}
-            mock_session.get.return_value = ok_resp
-
-            # Seed the cache, then let the 2h window lapse.
-            seeded = ingest_celestrak_gp.fetch_active_gp_csv(
-                cache_dir=cache_dir, min_interval_s=7200, session=mock_session
-            )
-
-            mock_session.get.side_effect = requests.ConnectionError("reset by peer")
-            with patch.object(ingest_core.time, "sleep"):
-                served = ingest_celestrak_gp.fetch_active_gp_csv(
-                    cache_dir=cache_dir, min_interval_s=0, session=mock_session
-                )
-
-            self.assertEqual(served, seeded)
-            # Bounded, not a loop: one seeding call plus exactly RETRY_ATTEMPTS.
-            self.assertEqual(
-                mock_session.get.call_count, 1 + ingest_core.RETRY_ATTEMPTS
-            )
-
-    def test_transport_reset_without_cache_raises_transient(self) -> None:
-        """With nothing cached there is nothing to serve, so the failure surfaces."""
-        with tempfile.TemporaryDirectory() as tmp:
-            mock_session = MagicMock()
-            mock_session.get.side_effect = requests.ConnectionError("reset by peer")
-
-            with patch.object(ingest_core.time, "sleep"):
-                with self.assertRaises(ingest_core.TransientFetchError):
-                    ingest_celestrak_gp.fetch_active_gp_csv(
-                        cache_dir=Path(tmp), min_interval_s=7200, session=mock_session
-                    )
-
-    def test_rate_limit_is_never_retried(self) -> None:
-        """CelesTrak usage policy: a 403/429 gets exactly one request, never a retry."""
-        with tempfile.TemporaryDirectory() as tmp:
-            mock_session = MagicMock()
-            for status in (403, 429):
-                mock_session.get.reset_mock()
-                rate_resp = MagicMock()
-                rate_resp.status_code = status
-                mock_session.get.return_value = rate_resp
-
-                with self.assertRaises(RuntimeError):
-                    ingest_celestrak_gp.fetch_active_gp_csv(
-                        cache_dir=Path(tmp), min_interval_s=7200, session=mock_session
-                    )
-                self.assertEqual(mock_session.get.call_count, 1)
 
     def test_request_with_retry_retries_5xx_and_returns_last_response(self) -> None:
         mock_session = MagicMock()

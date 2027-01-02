@@ -8,10 +8,8 @@
 
 Strictly complies with CelesTrak Usage Policy (https://celestrak.org/usage-policy.php):
 - Queries ONLY the ~107-byte directory listing endpoint (`jsonDir.php`) with gzip/br compression.
-- Enforces a local 1-hour minimum interval cache so repeated local runs never exceed
-  CelesTrak's 1-request/hour limit for `jsonDir.php`.
-- Never retries in a loop on HTTP 403/429 responses. Transport failures and 5xx
-  are retried with bounded backoff, then fall back to the last cached mtime.
+- Attempts that query at most once an hour, CelesTrak's limit for `jsonDir.php`.
+- Never retries. On any failure the previous timestamp stands (see `celestrak_http`).
 """
 
 from __future__ import annotations
@@ -25,16 +23,25 @@ from pathlib import Path
 import pyarrow as pa
 import requests
 
-from ingest_core import TransientFetchError, emit, request_with_retry
+from celestrak_http import (
+    BULK,
+    BULK_MIN_INTERVAL_S,
+    DIRECTORY,
+    DIRECTORY_MIN_INTERVAL_S,
+    CelesTrakUnavailable,
+    attempted_within,
+    celestrak_get,
+    celestrak_lock,
+    log,
+)
+from ingest_core import emit, write_atomic
 
 CELESTRAK_JSON_DIR_URL = "https://celestrak.org/NORAD/elements/jsonDir.php"
-HEADERS = {
-    "User-Agent": "space_reporting/1.0 (+https://compendium.space; celestrak-compliant-batch)",
-    "Accept-Encoding": "gzip, deflate",
-}
-PROBE_MIN_INTERVAL_S = 3600  # CelesTrak policy: max 1 query/hour for jsonDir.php
+DIRECTORY_CACHE = "celestrak_jsondir_cache.json"
 DEFAULT_CACHE_DIR = Path(
-    os.environ.get("SPACE_REPORTING_CACHE_DIR") or (Path.home() / ".cache" / "space_reporting")
+    os.environ.get("SPACE_REPORTING_CACHE_DIR")
+    or os.environ.get("GCAT_CACHE_DIR")
+    or (Path.home() / ".cache" / "space_reporting")
 )
 
 
@@ -47,69 +54,70 @@ def parse_celestrak_mtime(raw: str) -> datetime:
     return dt.replace(tzinfo=timezone.utc)
 
 
+def _read_cache(cache_dir: Path) -> tuple[float, datetime] | None:
+    """(fetched_at, file_mtime) of the last good directory listing, if there is one."""
+    try:
+        cached = json.loads((cache_dir / DIRECTORY_CACHE).read_text(encoding="utf-8"))
+        return float(cached["fetched_at"]), parse_celestrak_mtime(cached["file_mtime"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def cached_file_mtime(cache_dir: Path) -> datetime | None:
+    cached = _read_cache(cache_dir)
+    return cached[1] if cached else None
+
+
 def fetch_celestrak_update_date(
     *,
-    cache_dir: Path | None = DEFAULT_CACHE_DIR,
-    min_interval_s: int = PROBE_MIN_INTERVAL_S,
+    cache_dir: Path = DEFAULT_CACHE_DIR,
+    min_interval_s: int = DIRECTORY_MIN_INTERVAL_S,
     session: requests.Session | None = None,
 ) -> datetime:
-    """Return latest CelesTrak GP update timestamp (UTC), honoring the 1h local cache guard."""
-    cache_file = (cache_dir / "celestrak_jsondir_cache.json") if cache_dir is not None else None
-    now = time.time()
+    """Latest CelesTrak GP update time (UTC), queried at most once per `min_interval_s`."""
+    with celestrak_lock(cache_dir):
+        cached = _read_cache(cache_dir)
+        if cached is not None:
+            fetched_at, previous = cached
+            if 0.0 <= time.time() - fetched_at < min_interval_s:
+                return previous
+            # The catalog cannot be downloaded again yet, so a newer timestamp would
+            # only be one that no build can satisfy.
+            if attempted_within(BULK, BULK_MIN_INTERVAL_S, cache_dir):
+                return previous
 
-    if cache_file is not None and cache_file.is_file():
         try:
-            cached = json.loads(cache_file.read_text(encoding="utf-8"))
-            age = now - float(cached.get("fetched_at", 0.0))
-            if 0.0 <= age < min_interval_s and cached.get("file_mtime"):
-                return parse_celestrak_mtime(cached["file_mtime"])
-        except Exception:
-            pass
+            resp = celestrak_get(
+                DIRECTORY,
+                CELESTRAK_JSON_DIR_URL,
+                cache_dir=cache_dir,
+                min_interval_s=min_interval_s,
+                timeout=30,
+                session=session,
+            )
+            try:
+                entries = resp.json()
+                latest = max(parse_celestrak_mtime(e["FILE_MTIME"]) for e in entries if e.get("FILE_MTIME"))
+            except (ValueError, TypeError, AttributeError) as exc:
+                raise CelesTrakUnavailable(f"jsonDir.php 200 had no usable FILE_MTIME: {exc}") from exc
+        except CelesTrakUnavailable as exc:
+            if cached is None:
+                raise
+            log(f"keeping the previous directory timestamp {cached[1]}: {exc}")
+            return cached[1]
 
-    try:
-        resp = request_with_retry(
-            "get", CELESTRAK_JSON_DIR_URL, session=session, headers=HEADERS, timeout=30
-        )
-    except TransientFetchError:
-        # Reuse the last known mtime rather than fail the refresh; at worst the
-        # catalog is rebuilt against a slightly stale freshness watermark.
-        if cache_file is not None and cache_file.is_file():
-            cached = json.loads(cache_file.read_text(encoding="utf-8"))
-            if cached.get("file_mtime"):
-                return parse_celestrak_mtime(cached["file_mtime"])
-        raise
-    if resp.status_code in (403, 429):
-        if cache_file is not None and cache_file.is_file():
-            cached = json.loads(cache_file.read_text(encoding="utf-8"))
-            if cached.get("file_mtime"):
-                return parse_celestrak_mtime(cached["file_mtime"])
-        raise RuntimeError(
-            f"CelesTrak jsonDir.php returned HTTP {resp.status_code}; respecting rate limit without retry."
-        )
-    resp.raise_for_status()
-    entries = resp.json()
-    if not isinstance(entries, list) or not entries:
-        raise RuntimeError("CelesTrak jsonDir.php returned unexpected empty payload")
-
-    mtimes = [parse_celestrak_mtime(e["FILE_MTIME"]) for e in entries if e.get("FILE_MTIME")]
-    if not mtimes:
-        raise RuntimeError("CelesTrak jsonDir.php payload lacked FILE_MTIME")
-    latest = max(mtimes)
-
-    if cache_file is not None:
-        cache_file.parent.mkdir(parents=True, exist_ok=True)
-        cache_file.write_text(
+        write_atomic(
+            cache_dir / DIRECTORY_CACHE,
             json.dumps(
                 {
-                    "fetched_at": now,
+                    "fetched_at": time.time(),
                     "file_mtime": latest.strftime("%Y-%m-%d %H:%M:%S UTC"),
                     "entries": entries,
                 },
                 indent=2,
-            ),
-            encoding="utf-8",
+            ).encode("utf-8"),
         )
-    return latest
+        return latest
 
 
 if __name__ == "__main__":
