@@ -34,5 +34,29 @@
         "matched_alias": "Obéron"
       }
     ]
+  },
+  {
+    "book_id": "wd:Q131461557",
+    "title": "On the North Pole of Pluto",
+    "author": "Kim Stanley Robinson",
+    "author_sort": "Robinson, Kim Stanley",
+    "pub_year": 1980,
+    "work_type": "short_story",
+    "source": "Orbit 21 (Harper & Row, 1980)",
+    "external_url": "https://s3.us-west-1.wasabisys.com/luminist/EB/I-J-K/Knight_ed%20-%20Orbit%2021.pdf#page=182",
+    "bodies": [
+      {
+        "body_id": "gcat:009:Pluto",
+        "relationship": "featured",
+        "in_title": true,
+        "matched_alias": "Pluto"
+      },
+      {
+        "body_id": "gcat:901:Charon",
+        "relationship": "mentioned",
+        "in_title": false,
+        "matched_alias": "Charon"
+      }
+    ]
   }
 ]

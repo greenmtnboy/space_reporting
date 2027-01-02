@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21",
+  "updated_at": "2027-01-01",
   "scope_policy": {
     "included_work_types": [
       "novel",
@@ -503,17 +503,18 @@
     {
       "body_id": "gcat:901:Charon",
       "body_name": "Charon",
-      "book_id": "ht:uc1.b3462561",
-      "title": "The Infinity Link",
-      "author": "Jeffrey A. Carver",
-      "year": 1984,
-      "work_type": "novel",
+      "book_id": "wd:Q131461557",
+      "title": "On the North Pole of Pluto",
+      "author": "Kim Stanley Robinson",
+      "year": 1980,
+      "work_type": "short_story",
       "matched_alias": "Charon",
       "verification_status": "primary_text_verified",
-      "primary_source": "HathiTrust EF v2.5 (uc1.b3462561), pp. 238 & 468",
-      "source_url": "https://babel.hathitrust.org/cgi/pt?id=uc1.b3462561",
-      "pr": 86,
-      "notes": "p. 238 explicitly pairs Charon with Pluto, JPL, Jet Propulsion Laboratory, Voyager, Galileo, Mars, and Jupiter. Co-1984 work: Kim Stanley Robinson's Icehenge."
+      "primary_source": "Orbit 21, ed. Damon Knight (Harper & Row, 1980, first edition, ISBN 0-06-012426-1), p. 164 (PDF p. 182); copyright page at PDF p. 8",
+      "quote": "Low in the sky hung the little crescent of Charon, Pluto's moon",
+      "source_url": "https://s3.us-west-1.wasabisys.com/luminist/EB/I-J-K/Knight_ed%20-%20Orbit%2021.pdf#page=182",
+      "pr": 104,
+      "notes": "A named reference, not a landing on Charon. Novella, classified as short_story. Supersedes Jeffrey A. Carver's The Infinity Link (1984). Kim Stanley Robinson's novel Icehenge (1984, wd:Q3233818) is a later version of this novella."
     }
   ],
   "ruled_out_and_caveats": [
@@ -661,6 +662,21 @@
       "primary_source": "Pre-discovery coinage (1960)",
       "evidence": "Refers to a hypothetical tenth planet rather than Pluto's moon (discovered June 1978); automatically excluded by discovery_year=1978.",
       "pr": 89
+    },
+    {
+      "id": "carver-1984-infinity-link-later-charon",
+      "body_ids": [
+        "gcat:901:Charon"
+      ],
+      "title": "The Infinity Link",
+      "author": "Jeffrey A. Carver",
+      "claimed_year": 1984,
+      "verified_year": 1984,
+      "disposition": "superseded_later_example",
+      "verification_status": "primary_text_verified",
+      "primary_source": "HathiTrust EF v2.5 (uc1.b3462561), pp. 238 & 468",
+      "evidence": "Verified later named reference (ht:uc1.b3462561): p. 238 explicitly pairs Charon with Pluto, JPL, Jet Propulsion Laboratory, Voyager, Galileo, Mars, and Jupiter. Superseded as the earliest by Kim Stanley Robinson's On the North Pole of Pluto (1980).",
+      "pr": 104
     },
     {
       "id": "verne-1865-combined-edition",

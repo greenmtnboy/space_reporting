@@ -785,6 +785,37 @@ class VisitedCometAliasRegressionTest(unittest.TestCase):
             dict.fromkeys(expected, 1891),
         )
 
+    def test_charon_earliest_mention_reaches_the_feed(self):
+        import literary_core
+
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(literary_core, "_cache_dir", return_value=Path(tmp)),
+            patch.object(literary_core, "load_post45_hathitrust_sf", return_value=[]),
+            patch("urllib.request.urlopen") as workset,
+        ):
+            workset.return_value.read.return_value = b""
+            books, refs = literary_core.build_literary_tables()
+
+        # The published models rename these two columns.
+        books = books.rename_columns(["book_source" if c == "source" else c for c in books.column_names])
+        refs = refs.rename_columns(
+            [{"source": "ref_source", "page_count": "ref_page_count"}.get(c, c) for c in refs.column_names]
+        )
+        con = duckdb.connect(":memory:")
+        con.register("literary_books", books)
+        con.register("literary_body_references", refs)
+        charon = {"body_id": "gcat:901:Charon", "slug": "charon", "name": "Charon", "category": "Moon"}
+        works, _ = collect_literary_references(con, _slugify, [charon])
+
+        naming_charon = [w for w in works if any(r["body_id"] == "gcat:901:Charon" for r in w["bodies"])]
+        first = min(naming_charon, key=lambda w: w["first_pub_year"])
+        ledger = {r["body_id"]: r for r in load_literary_provenance()["earliest_mentions"]}["gcat:901:Charon"]
+        self.assertEqual((first["book_id"], first["first_pub_year"]), ("wd:Q131461557", 1980))
+        self.assertEqual((ledger["book_id"], ledger["year"]), ("wd:Q131461557", 1980))
+        # The novella and the 1984 novel that reworks it stay separate works.
+        self.assertEqual([w["first_pub_year"] for w in works if w["book_id"] == "wd:Q3233818"], [1984])
+
     def test_ef_fetch_falls_back_to_second_host_and_caches(self):
         import literary_core
 
